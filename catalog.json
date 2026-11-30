@@ -1,5 +1,5 @@
 {
-  "catalog_version": "2026.11.30.regional-preview1",
+  "catalog_version": "2026.11.30.regional-portraits1",
   "updated": "2026-11-30",
   "packs": [
     {
@@ -3639,7 +3639,7 @@
       "id": "united_states_ca_1y",
       "name": "United States · California",
       "country_code": "US",
-      "version": "2026.11.29.regional-preview1",
+      "version": "2026.11.30.regional-portraits1",
       "period_start": "2025-01-01",
       "period_end": "2026-11-18",
       "observation_count": 781428,
@@ -3811,21 +3811,66 @@
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
       "landcover_license": "CC BY 4.0",
-      "species_photo_count": 0,
-      "species_photo_bytes": 0,
+      "species_photo_count": 777,
+      "species_photo_bytes": 45566022,
       "first_observation_date": "2025-01-01",
       "last_observation_date": "2026-11-18",
       "bird_species_count": 629,
       "mammal_species_count": 181,
-      "size_bytes": 77652465,
-      "uncompressed_size_bytes": 261681152,
-      "sha256": "a6b9d084453fa01b6e580b2145c8362420571fc4c064880f22a5686227e799ad",
-      "sqlite_sha256": "654f291dfd21c15c7859c31e9638782a48b74dff6843ca97ed1a7f05cad0301a",
+      "size_bytes": 124271202,
+      "uncompressed_size_bytes": 310558720,
+      "sha256": "b62f9d60ae0b417d535cee1c2f924fc6e5e3391580a5b879f6ffb13ddafa7dd8",
+      "sqlite_sha256": "f9c35bb23c9c1b6391fe5450fec95bf3ee5470f300fa499aed73956e4332d573",
       "file_name": "united_states_ca_1y.sqlite3.zip",
       "archive": "zip",
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.11.29.regional-preview1.united_states_ca_1y/united_states_ca_1y.sqlite3.zip"
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.11.30.regional-portraits1.united_states_ca_1y/united_states_ca_1y.sqlite3.zip",
+      "portrait_policy": "portrait-v2",
+      "species_photo_summary": {
+        "policy": "portrait-v2",
+        "species": 810,
+        "photos": 777,
+        "misses": 33,
+        "photo_bytes_added": 45566022,
+        "max_photo_bytes": 96000,
+        "preserved": 0,
+        "api_lookups": 683,
+        "preparation": {
+          "cached": 616,
+          "selected": 161,
+          "no-photo": 33,
+          "deferred": 0,
+          "not_attempted": 0
+        }
+      },
+      "species_photo_policy": "portrait-v2",
+      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
+      "portrait_coverage": {
+        "bird_species": 629,
+        "mammal_species": 181,
+        "total_species": 810,
+        "portrait_v2_count": 777,
+        "curated_count": 21,
+        "automatic_count": 756,
+        "no_acceptable_portrait": 33,
+        "retryable_unresolved": 0,
+        "unresolved_species": [],
+        "coverage_percent": 95.9,
+        "photo_payload_bytes": 45566022,
+        "licences": {
+          "cc0": 13,
+          "cc-by": 113,
+          "cc-by-sa": 8,
+          "cc-by-nc": 632,
+          "cc-by-nc-sa": 11
+        },
+        "providers": {
+          "inaturalist": 768,
+          "wikimedia": 9
+        }
+      },
+      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97"
     }
   ]
 }
