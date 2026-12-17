@@ -14,4 +14,33 @@ jobs:
           persist-credentials: false
       - run: python3 -B pilot/future/lab/recent/build_recent_layer.py search JO --snapshot-only --through "$(date -u +%F)" --out "$RUNNER_TEMP/weekly"
       - run: python3 -B pilot/check_weekly.py "$RUNNER_TEMP/weekly"
+      - name: Replay completed GBIF bulk request
+        run: |
+          curl --fail --retry 3 'https://api.gbif.org/v1/occurrence/download/request/0004735-261214114630708.zip' -o "$RUNNER_TEMP/gbif-week.zip"
+          python3 -B pilot/future/lab/recent/build_recent_layer.py bulk AM AR AU BE BI CZ DE ES FR GA GE GR IN IT JO NL NP NZ PL PT TH TR VN --from-tsv "$RUNNER_TEMP/gbif-week.zip" --snapshot-only --window-end 2026-12-16 --through 2026-12-16 --out "$RUNNER_TEMP/bulk"
+          python3 -B pilot/check_weekly.py "$RUNNER_TEMP/bulk" 23
+  preview-signing:
+    needs: weekly
+    runs-on: ubuntu-latest
+    environment: saola-catalogue-preview-pilot
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -B pilot/check_signing.py "$RUNNER_TEMP" prepare
+      - shell: pwsh
+        env:
+          SAOLA_PREVIEW_CATALOGUE_PEM: ${{ secrets.SAOLA_PREVIEW_CATALOGUE_PEM }}
+        run: ./pilot/sign_preview.ps1 -Snapshot $env:RUNNER_TEMP
+      - run: python3 -B pilot/check_signing.py "$RUNNER_TEMP" verify
+  landpacks:
+    needs: preview-signing
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -B pilot/check_landpacks.py "$RUNNER_TEMP"
 
