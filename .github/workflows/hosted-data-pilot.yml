@@ -16,7 +16,7 @@ jobs:
       - run: python3 -B pilot/check_weekly.py "$RUNNER_TEMP/weekly"
       - name: Replay completed GBIF bulk request
         run: |
-          curl --fail --retry 3 'https://api.gbif.org/v1/occurrence/download/request/0004735-261214114630708.zip' -o "$RUNNER_TEMP/gbif-week.zip"
+          curl --fail --location --silent --show-error --retry 3 'https://api.gbif.org/v1/occurrence/download/request/0004735-261214114630708.zip' -o "$RUNNER_TEMP/gbif-week.zip"
           python3 -B pilot/future/lab/recent/build_recent_layer.py bulk AM AR AU BE BI CZ DE ES FR GA GE GR IN IT JO NL NP NZ PL PT TH TR VN --from-tsv "$RUNNER_TEMP/gbif-week.zip" --snapshot-only --window-end 2026-12-16 --through 2026-12-16 --out "$RUNNER_TEMP/bulk"
           python3 -B pilot/check_weekly.py "$RUNNER_TEMP/bulk" 23
   preview-signing:

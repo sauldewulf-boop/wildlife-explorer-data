@@ -380,30 +380,71 @@ def bulk_row(row: dict) -> dict | None:
     return {**row, 'classKey': class_key}
 
 
+def gbif_json(url, payload=None, authorization=None):
+    """Use only the official HTTPS origin for authenticated requests."""
+    target = urllib.parse.urlsplit(url)
+    if target.scheme != 'https' or target.netloc != 'api.gbif.org':
+        raise ValueError('Unexpected GBIF API origin')
+    headers = dict(UA)
+    if authorization:
+        headers['Authorization'] = authorization
+    if payload is not None:
+        headers['Content-Type'] = 'application/json'
+
+    class RejectRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+
+    opener = urllib.request.build_opener(RejectRedirect)
+    request = urllib.request.Request(url,json.dumps(payload).encode() if payload is not None else None,headers)
+    try:
+        with opener.open(request,timeout=60) as response:
+            data = response.read(2_000_001)
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(f'GBIF HTTP {error.code}') from None
+    if len(data)>2_000_000:
+        raise ValueError('GBIF API response too large')
+    try:
+        return json.loads(data)
+    except ValueError:
+        return data.decode().strip()
+
+
+def gbif_account():
+    import base64
+    import os
+    user = os.environ.get('SAOLA_GBIF_USERNAME','')
+    password = os.environ.get('SAOLA_GBIF_PASSWORD','')
+    email = os.environ.get('WILDLIFE_GBIF_EMAIL','').strip()
+    if not (user or password) and os.name == 'nt':
+        sys.path.insert(0,str(ROOT/'pipeline'))
+        import request_ebird_grid_summary as gbif
+        store = gbif.credential_module()
+        user,password = store.read_windows_generic_credential(store.DEFAULT_CREDENTIAL_TARGET)
+    if not user or not password or not email:
+        raise SystemExit('GBIF account and WILDLIFE_GBIF_EMAIL required to submit a download')
+    auth = base64.b64encode(f'{user}:{password}'.encode()).decode('ascii')
+    return user,email,'Basic '+auth
+
+
 def sql_flow(countries: list[str], start: dt.date, end: dt.date, a) -> None:
-    """Submit / poll / fetch one GBIF SQL download, reusing the pipeline's credential helper."""
-    sys.path.insert(0, str(ROOT / 'pipeline'))
-    import request_ebird_grid_summary as gbif   # json_request + credential_module (Windows credential)
+    """Submit, poll and fetch a GBIF download."""
     state = OUT / a.source / f"{'-'.join(countries)}_{end.isoformat()}.json"
     state.parent.mkdir(parents=True, exist_ok=True)
     if a.submit:
         if state.exists():
             raise SystemExit(f'Already submitted: {state}')
-        module = gbif.credential_module()
-        user, password = module.read_windows_generic_credential(module.DEFAULT_CREDENTIAL_TARGET)
-        email = __import__('os').environ.get('WILDLIFE_GBIF_EMAIL', '').strip()
-        if not user or not password or not email:
-            raise SystemExit('GBIF Windows credential or WILDLIFE_GBIF_EMAIL unavailable')
+        user, email, authorization = gbif_account()
         payload = ({'format': 'SIMPLE_CSV', 'predicate': bulk_predicate(countries, start, end)} if a.source == 'bulk'
                    else {'format': 'SQL_TSV_ZIP', 'sql': sql_request(countries, start, end)})
         payload.update({'creator': user, 'notificationAddresses': [email], 'sendNotification': False})
-        key = gbif.json_request('https://api.gbif.org/v1/occurrence/download/request', payload, module.basic_auth_header(user, password))
+        key = gbif_json('https://api.gbif.org/v1/occurrence/download/request',payload,authorization)
         if not isinstance(key, str) or not re.fullmatch(r'[0-9A-Za-z-]+', key):
             raise SystemExit(f'Unexpected GBIF download key: {key}')
         _save_cache(state, {'download_key': key, 'countries': countries, 'window_end': end.isoformat()})
         print('Submitted GBIF SQL download:', key); return
     key = json.loads(state.read_text(encoding='utf-8'))['download_key']
-    meta = gbif.json_request(f'https://api.gbif.org/v1/occurrence/download/{key}')
+    meta = gbif_json(f'https://api.gbif.org/v1/occurrence/download/{key}')
     print('GBIF status:', meta.get('status'), 'records:', meta.get('totalRecords'))
     if a.download:
         if meta.get('status') != 'SUCCEEDED':
