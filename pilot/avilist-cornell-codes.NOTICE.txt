@@ -1,0 +1,2 @@
+AviList v2026 scientific names and Cornell eBird code crosswalk.
+AviList is distributed under CC BY 4.0. Reference https://doi.org/10.2173/avilist.v2026

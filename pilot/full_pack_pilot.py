@@ -22,6 +22,8 @@ if os.getenv('SAOLA_REPLAY_GE') == 'true':
     stage.mkdir(parents=True,exist_ok=True)
     (stage/'request.json').write_text(json.dumps(request),encoding='utf8')
     print('Replaying verified Georgia GBIF request',request['download_key'],flush=True)
+shutil.copyfile(Path(__file__).with_name('avilist-cornell-codes.json'),
+                root/'future/pipeline/avilist-cornell-codes.json')
 sys.path[:0] = [str(root/'future/pipeline'),str(workspace/'pipeline')]
 import request_ebird_grid_summary as gbif
 
