@@ -1,0 +1,78 @@
+name: SAOLA scheduled resume pilot
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: saola-scheduled-resume-pilot
+  cancel-in-progress: false
+jobs:
+  resume:
+    runs-on: ubuntu-latest
+    environment: saola-scheduled-pilot
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5f0388f
+          path: pilot-code
+          sparse-checkout: |
+            pilot/future/lab/recent
+            pilot/future/pipeline/catalog_auth.py
+            pilot/check_weekly.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Find a previous runner's checkpoint
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/saola/scheduled_resume.py
+      - name: Submit once and then exit
+        if: steps.state.outputs.action == 'start'
+        env:
+          SAOLA_GBIF_USERNAME: ${{ secrets.SAOLA_GBIF_USERNAME }}
+          SAOLA_GBIF_PASSWORD: ${{ secrets.SAOLA_GBIF_PASSWORD }}
+          WILDLIFE_GBIF_EMAIL: ${{ secrets.WILDLIFE_GBIF_EMAIL }}
+        run: |
+          day=$(date -u +%F)
+          python3 -B pilot-code/pilot/future/lab/recent/build_recent_layer.py bulk --submit JO --window-end "$day"
+          cp "pilot-code/pilot/outputs/lab/recent/bulk/JO_${day}.json" "$RUNNER_TEMP/request.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.state.outputs.action == 'start'
+        with:
+          name: saola-jo-checkpoint-v1
+          path: ${{ runner.temp }}/request.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Validate the resumed archive and eBird layer
+        if: steps.state.outputs.action == 'resume'
+        id: archive
+        env:
+          EBIRD_API_KEY: ${{ secrets.EBIRD_API_KEY }}
+        run: |
+          builder=pilot-code/pilot/future/lab/recent/build_recent_layer.py
+          status=$(python3 -B "$builder" bulk --status JO --window-end "$WINDOW_END")
+          echo "$status"
+          if [[ "$status" != *SUCCEEDED* ]]; then
+            [[ "$status" != *FAILED* && "$status" != *CANCELLED* && "$status" != *KILLED* ]]
+            exit
+          fi
+          python3 -B "$builder" bulk --download JO --window-end "$WINDOW_END"
+          python3 -B "$builder" bulk JO --ebird --snapshot-only --window-end "$WINDOW_END" --through "$WINDOW_END" --from-tsv "pilot-code/pilot/outputs/lab/recent/bulk/JO_${WINDOW_END}.zip" --out "$RUNNER_TEMP/combined"
+          python3 -B pilot-code/pilot/check_weekly.py "$RUNNER_TEMP/combined"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "eBird" in d["layers"][0]["sources"]' "$RUNNER_TEMP/combined/manifest.json"
+          printf '%s\n' "$GITHUB_EVENT_NAME" > "$RUNNER_TEMP/finished.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.state.outputs.action == 'resume'
+        with:
+          name: saola-jo-finished-v1
+          path: ${{ runner.temp }}/finished.txt
+          retention-days: 7
+          if-no-files-found: ignore
+
