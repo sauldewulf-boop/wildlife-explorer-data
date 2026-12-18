@@ -44,3 +44,40 @@ jobs:
           persist-credentials: false
       - run: python3 -B pilot/check_landpacks.py "$RUNNER_TEMP"
 
+  provider-acquisition:
+    runs-on: ubuntu-latest
+    environment: saola-catalogue-preview-pilot
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Request a fresh Jordan GBIF archive
+        env:
+          SAOLA_GBIF_USERNAME: ${{ secrets.SAOLA_GBIF_USERNAME }}
+          SAOLA_GBIF_PASSWORD: ${{ secrets.SAOLA_GBIF_PASSWORD }}
+          WILDLIFE_GBIF_EMAIL: ${{ secrets.WILDLIFE_GBIF_EMAIL }}
+        run: |
+          echo "WINDOW_END=$(date -u +%F)" >> "$GITHUB_ENV"
+          python3 -B pilot/future/lab/recent/build_recent_layer.py bulk --submit JO --window-end "$(date -u +%F)"
+      - name: Wait for GBIF and fetch the finished archive
+        run: |
+          for i in $(seq 1 36); do
+            status=$(python3 -B pilot/future/lab/recent/build_recent_layer.py bulk --status JO --window-end "$WINDOW_END")
+            echo "$status"
+            case "$status" in
+              *SUCCEEDED*)
+                python3 -B pilot/future/lab/recent/build_recent_layer.py bulk --download JO --window-end "$WINDOW_END"
+                exit 0 ;;
+              *FAILED*|*CANCELLED*|*KILLED*) exit 1 ;;
+            esac
+            sleep 35
+          done
+          exit 1
+      - name: Acquire eBird and validate the combined layer
+        env:
+          EBIRD_API_KEY: ${{ secrets.EBIRD_API_KEY }}
+        run: |
+          python3 -B pilot/future/lab/recent/build_recent_layer.py bulk JO --ebird --snapshot-only --window-end "$WINDOW_END" --through "$WINDOW_END" --from-tsv "pilot/outputs/lab/recent/bulk/JO_${WINDOW_END}.zip" --out "$RUNNER_TEMP/combined"
+          python3 -B pilot/check_weekly.py "$RUNNER_TEMP/combined"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["ebird_coverage"]=="active-public-hotspots"; assert "eBird" in d["layers"][0]["sources"]' "$RUNNER_TEMP/combined/manifest.json"
