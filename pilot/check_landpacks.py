@@ -9,14 +9,11 @@ import zipfile
 
 pilot = Path(__file__).parent
 sys.path.insert(0,str(pilot/'future/lab/recent'))
-from publish_recent_layer import app_accepts
+from preview_reader import load_preview
 from planning import select_night
-import json
 
 root = Path(sys.argv[1])
-trust = json.loads((pilot/'catalog-trust.json').read_bytes())['public_key']
-with urlopen('https://raw.githubusercontent.com/sauldewulf-boop/wildlife-explorer-data/preview/catalog.json',timeout=40) as response:
-    manifest = app_accepts(response.read(2_000_001),trust,'preview',0)
+manifest = load_preview()
 rows = {p['id']:p for p in manifest['packs']}
 plan = dict(started=[],jobs={key:dict(state='queued') for key in rows})
 today = dt.date.today()
