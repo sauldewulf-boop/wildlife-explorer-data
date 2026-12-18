@@ -81,3 +81,37 @@ jobs:
           python3 -B pilot/future/lab/recent/build_recent_layer.py bulk JO --ebird --snapshot-only --window-end "$WINDOW_END" --through "$WINDOW_END" --from-tsv "pilot/outputs/lab/recent/bulk/JO_${WINDOW_END}.zip" --out "$RUNNER_TEMP/combined"
           python3 -B pilot/check_weekly.py "$RUNNER_TEMP/combined"
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["ebird_coverage"]=="active-public-hotspots"; assert "eBird" in d["layers"][0]["sources"]' "$RUNNER_TEMP/combined/manifest.json"
+  georgia-refresh:
+    runs-on: ubuntu-latest
+    environment: saola-catalogue-preview-pilot
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install requests numpy pillow openpyxl shapely pyproj pyshp rasterio
+          "$RUNNER_TEMP/venv/bin/python" -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - shell: pwsh
+        env:
+          SAOLA_PACK_INPUT_KEY: ${{ secrets.SAOLA_PACK_INPUT_KEY }}
+        run: ./pilot/unpack_inputs.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'pack')
+      - name: Build and package Georgia with the standard refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAOLA_GBIF_USERNAME: ${{ secrets.SAOLA_GBIF_USERNAME }}
+          SAOLA_GBIF_PASSWORD: ${{ secrets.SAOLA_GBIF_PASSWORD }}
+          WILDLIFE_GBIF_EMAIL: ${{ secrets.WILDLIFE_GBIF_EMAIL }}
+          EBIRD_API_KEY: ${{ secrets.EBIRD_API_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pack/ebird-cache"
+          export SAOLA_EBIRD_CACHE="$RUNNER_TEMP/pack/ebird-cache"
+          "$RUNNER_TEMP/venv/bin/python" -B pilot/full_pack_pilot.py "$RUNNER_TEMP/pack"
+      - name: Independently validate the completed pack archive
+        run: |
+          root="$RUNNER_TEMP/pack"
+          workspace="$root/outputs/next-phase/country-staging/hosted"
+          version="$(cat "$root/latest-stage.txt")"
+          "$RUNNER_TEMP/venv/bin/python" -B pilot/full_pack_qa.py "$root" "$workspace" "$version"
+

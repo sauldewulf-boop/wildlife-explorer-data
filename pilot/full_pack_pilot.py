@@ -1,0 +1,36 @@
+"""Run the standard Georgia staging pipeline on a disposable hosted runner."""
+import base64
+import datetime as dt
+import os
+from pathlib import Path
+import runpy
+import shutil
+import sys
+from types import SimpleNamespace
+
+root = Path(sys.argv[1]).resolve()
+version = dt.date.today().strftime('%Y.%m.%d')+'.hosted1'
+workspace = root/'outputs/next-phase/country-staging/hosted'
+workspace.mkdir(parents=True,exist_ok=True)
+for path in ('pipeline','data/generated/mobile_packs'):
+    shutil.copytree(root/path, workspace/path, dirs_exist_ok=True)
+sys.path[:0] = [str(root/'future/pipeline'),str(workspace/'pipeline')]
+import request_ebird_grid_summary as gbif
+
+def get_credentials(_):
+    return os.environ['SAOLA_GBIF_USERNAME'],os.environ['SAOLA_GBIF_PASSWORD']
+
+def basic_auth(username,password):
+    return 'Basic '+base64.b64encode(f'{username}:{password}'.encode()).decode('ascii')
+
+gbif.credential_module = lambda: SimpleNamespace(
+    DEFAULT_CREDENTIAL_TARGET='hosted',
+    read_windows_generic_credential=get_credentials,
+    basic_auth_header=basic_auth)
+sys.argv = [str(root/'future/pipeline/run_staged_updater.py'),
+            '--workspace',str(workspace),'--catalog-branch','preview','--no-publish',
+            '--only','GE','--version',version,'--wait']
+(root/'latest-stage.txt').write_text(version,encoding='ascii')
+os.chdir(workspace)
+runpy.run_path(sys.argv[0],run_name='__main__')
+
