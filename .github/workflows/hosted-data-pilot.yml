@@ -103,6 +103,7 @@ jobs:
       - shell: pwsh
         env:
           SAOLA_PACK_INPUT_KEY: ${{ secrets.SAOLA_PACK_SEEDED_KEY }}
+          SAOLA_LUXEMBOURG_SEED_KEY: ${{ matrix.scope == 'LU' && secrets.SAOLA_LUXEMBOURG_SEED_KEY || '' }}
           SAOLA_GAMBIA_TAXONOMY_KEY: ${{ contains(github.event.head_commit.message, '[replay-gm]') && secrets.SAOLA_GAMBIA_TAXONOMY_KEY || '' }}
         run: ./pilot/unpack_inputs.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'pack')
       - name: Validate the proposed country and state plans against GBIF

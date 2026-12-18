@@ -20,6 +20,21 @@ try {
             [IO.File]::WriteAllBytes((Join-Path $Destination 'data/generated/mobile_packs/taxonomy_cache.json'),$decoded)
         } finally { $reader.Dispose(); [Array]::Clear($other); [Array]::Clear($decoded) }
     }
+    if ($env:SAOLA_LUXEMBOURG_SEED_KEY) {
+        $other=[Convert]::FromBase64String($env:SAOLA_LUXEMBOURG_SEED_KEY)
+        $seed=[IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'luxembourg-reference-seed.enc'))
+        $decoded=[byte[]]::new($seed.Length-28)
+        $encrypted=[byte[]]::new($seed.Length-28)
+        [Array]::Copy($seed,28,$encrypted,0,$encrypted.Length)
+        $reader=[Security.Cryptography.AesGcm]::new($other,16)
+        try {
+            $reader.Decrypt($seed[0..11],$encrypted,$seed[12..27],$decoded,$null)
+            $out=Join-Path $env:RUNNER_TEMP 'saola-scope-seed.zip'
+            [IO.File]::WriteAllBytes($out,$decoded)
+            Expand-Archive -LiteralPath $out -DestinationPath $Destination -Force
+            Remove-Item -LiteralPath $out
+        } finally { $reader.Dispose(); [Array]::Clear($other); [Array]::Clear($decoded) }
+    }
 } finally {
     $aes.Dispose()
     [Array]::Clear($key)
