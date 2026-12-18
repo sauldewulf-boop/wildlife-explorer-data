@@ -14,7 +14,14 @@ import update_all_country_packs as updater
 from portrait_pack_updates import source_pack
 
 scope = os.getenv('SAOLA_PACK_SCOPE','GE')
-packid = {'GE':'ge_1y','GM':'gambia_1y'}[scope]
+from expansion_scopes import COUNTRIES, REGIONS
+if scope in COUNTRIES:
+    packid = COUNTRIES[scope][1]
+elif scope in REGIONS:
+    packid = f'united_states_{scope.split("-")[1].lower()}_1y'
+else:
+    assert scope=='GE'
+    packid = 'ge_1y'
 stage = updater.STAGE/version/packid
 meta = json.loads((stage/(packid+'.json')).read_bytes())
 receipt = json.loads((stage/'validated.json').read_bytes())

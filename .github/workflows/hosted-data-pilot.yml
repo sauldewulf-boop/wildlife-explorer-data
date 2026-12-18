@@ -84,6 +84,11 @@ jobs:
           python3 -B pilot/check_weekly.py "$RUNNER_TEMP/combined"
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["ebird_coverage"]=="active-public-hotspots"; assert "eBird" in d["layers"][0]["sources"]' "$RUNNER_TEMP/combined/manifest.json"
   georgia-refresh:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scope: ${{ fromJSON(contains(github.event.head_commit.message, '[expansion-wave]') && '["TW","US-WY","US-MT","US-CO","ZA","BZ","LU"]' || (contains(github.event.head_commit.message, '[gambia]') && '["GM"]' || '["GE"]')) }}
     runs-on: ubuntu-latest
     environment: saola-catalogue-preview-pilot
     timeout-minutes: 120
@@ -109,7 +114,7 @@ jobs:
         if: "!contains(github.event.head_commit.message, '[expansion]')"
         env:
           GH_TOKEN: ${{ github.token }}
-          SAOLA_PACK_SCOPE: ${{ contains(github.event.head_commit.message, '[gambia]') && 'GM' || 'GE' }}
+          SAOLA_PACK_SCOPE: ${{ matrix.scope }}
           SAOLA_REPLAY_GE: ${{ contains(github.event.head_commit.message, '[replay-pack]') }}
           SAOLA_GBIF_USERNAME: ${{ secrets.SAOLA_GBIF_USERNAME }}
           SAOLA_GBIF_PASSWORD: ${{ secrets.SAOLA_GBIF_PASSWORD }}
@@ -120,20 +125,21 @@ jobs:
           export SAOLA_EBIRD_CACHE="$RUNNER_TEMP/pack/ebird-cache"
           "$RUNNER_TEMP/venv/bin/python" -B pilot/full_pack_pilot.py "$RUNNER_TEMP/pack"
       - name: Save resumable GBIF request and diagnostic reports
-        if: always() && contains(github.event.head_commit.message, '[gambia]')
+        if: always() && matrix.scope != 'GE'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: gambia-refresh-checkpoint
+          name: pack-refresh-checkpoint-${{ matrix.scope }}
           path: |
-            ${{ runner.temp }}/pack/outputs/next-phase/country-staging/hosted/data/generated/gbif_bulk/country_summary_updates/*/gambia_1y/request.json
-            ${{ runner.temp }}/pack/outputs/next-phase/country-staging/hosted/data/generated/gbif_bulk/country_summary_updates/*/gambia_1y/taxonomy-label-review.json
-            ${{ runner.temp }}/pack/outputs/next-phase/country-staging/hosted/data/generated/gbif_bulk/country_summary_updates/*/gambia_1y/taxonomy-unresolved.json
+            ${{ runner.temp }}/pack/outputs/next-phase/country-staging/hosted/data/generated/gbif_bulk/country_summary_updates/*/*_1y/request.json
+            ${{ runner.temp }}/pack/outputs/next-phase/country-staging/hosted/data/generated/gbif_bulk/country_summary_updates/*/*_1y/taxonomy-label-review.json
+            ${{ runner.temp }}/pack/outputs/next-phase/country-staging/hosted/data/generated/gbif_bulk/country_summary_updates/*/*_1y/taxonomy-unresolved.json
+            ${{ runner.temp }}/pack/outputs/next-phase/country-staging/hosted/data/generated/gbif_bulk/country_summary_updates/*/*_1y/taxonomy-report.json
           retention-days: 7
           if-no-files-found: ignore
       - name: Independently validate the completed pack archive
         if: "!contains(github.event.head_commit.message, '[expansion]')"
         env:
-          SAOLA_PACK_SCOPE: ${{ contains(github.event.head_commit.message, '[gambia]') && 'GM' || 'GE' }}
+          SAOLA_PACK_SCOPE: ${{ matrix.scope }}
         run: |
           root="$RUNNER_TEMP/pack"
           workspace="$root/outputs/next-phase/country-staging/hosted"
