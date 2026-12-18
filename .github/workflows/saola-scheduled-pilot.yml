@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 5f0388f
+          ref: 5f0388f23fa81beba3ab9aa221035aa420b0c499
           path: pilot-code
           sparse-checkout: |
             pilot/future/lab/recent
