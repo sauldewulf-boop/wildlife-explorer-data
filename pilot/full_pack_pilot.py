@@ -15,10 +15,12 @@ workspace = root/'outputs/next-phase/country-staging/hosted'
 workspace.mkdir(parents=True,exist_ok=True)
 for path in ('pipeline','data/generated/mobile_packs'):
     shutil.copytree(root/path, workspace/path, dirs_exist_ok=True)
-if os.getenv('SAOLA_REPLAY_GE') == 'true':
-    request = json.loads(Path(__file__).with_name('georgia-replay-request.json').read_bytes())
+scope = os.getenv('SAOLA_PACK_SCOPE','GE')
+if os.getenv('SAOLA_REPLAY_GE') == 'true' or os.getenv('SAOLA_REPLAY_GAMBIA') == 'true':
+    replay = {'GE':'georgia-replay-request.json','GM':'gambia-replay-request.json'}
+    request = json.loads(Path(__file__).with_name(replay[scope]).read_bytes())
     request['version'] = version
-    stage = workspace/'data/generated/gbif_bulk/country_summary_updates'/version/'ge_1y'
+    stage = workspace/'data/generated/gbif_bulk/country_summary_updates'/version/request['pack_id']
     stage.mkdir(parents=True,exist_ok=True)
     (stage/'request.json').write_text(json.dumps(request),encoding='utf8')
     print('Replaying verified Georgia GBIF request',request['download_key'],flush=True)
