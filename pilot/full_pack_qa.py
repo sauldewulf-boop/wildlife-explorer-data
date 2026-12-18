@@ -9,7 +9,7 @@ version = sys.argv[3]
 sys.path[:0] = [str(root/'future/pipeline'),str(workspace/'pipeline')]
 from country_stage_qa import inspect, require_bound_qa
 from canonical_taxonomy import require_ready, reference
-from pack_endemism import compare
+from pack_endemism import compare, supported
 import update_all_country_packs as updater
 from portrait_pack_updates import source_pack
 
@@ -36,6 +36,9 @@ if old:
     assert receipt['previous_sha256'] == old['sha256']
 with sqlite3.connect((stage/(packid+'.sqlite3')).resolve().as_uri()+'?mode=ro',uri=True) as db:
     if scope=='GE':
+        compare(db,data['countries'][scope],reference()[1],{})
+    elif scope=='LU':
+        assert scope in supported(data,{})
         compare(db,data['countries'][scope],reference()[1],{})
     else:
         print('New country requires reviewed endemism before publication.')

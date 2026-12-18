@@ -16,8 +16,8 @@ workspace.mkdir(parents=True,exist_ok=True)
 for path in ('pipeline','data/generated/mobile_packs'):
     shutil.copytree(root/path, workspace/path, dirs_exist_ok=True)
 scope = os.getenv('SAOLA_PACK_SCOPE','GE')
-if os.getenv('SAOLA_REPLAY_GE') == 'true' or os.getenv('SAOLA_REPLAY_GAMBIA') == 'true':
-    replay = {'GE':'georgia-replay-request.json','GM':'gambia-replay-request.json'}
+if os.getenv('SAOLA_REPLAY_GE') == 'true' or os.getenv('SAOLA_REPLAY_GAMBIA') == 'true' or scope=='LU':
+    replay = {'GE':'georgia-replay-request.json','GM':'gambia-replay-request.json','LU':'luxembourg-replay-request.json'}
     request = json.loads(Path(__file__).with_name(replay[scope]).read_bytes())
     request['version'] = version
     stage = workspace/'data/generated/gbif_bulk/country_summary_updates'/version/request['pack_id']
@@ -27,11 +27,13 @@ if os.getenv('SAOLA_REPLAY_GE') == 'true' or os.getenv('SAOLA_REPLAY_GAMBIA') ==
 shutil.copyfile(Path(__file__).with_name('avilist-cornell-codes.json'),
                 root/'future/pipeline/avilist-cornell-codes.json')
 shutil.copyfile(Path(__file__).with_name('expansion_scopes.py'),root/'future/pipeline/expansion_scopes.py')
+for name in ('national_source.py','run_staged_updater.py','pack_endemism.py'):
+    shutil.copyfile(Path(__file__).with_name(name),root/'future/pipeline'/name)
+shutil.copyfile(Path(__file__).with_name('scope-endemics.js'),root/'future/preview/country-endemics-data.js')
 sys.path[:0] = [str(root/'future/pipeline'),str(workspace/'pipeline')]
 import request_ebird_grid_summary as gbif
 import update_all_country_packs as updater
-from expansion_scopes import SCOPES, install
-install(updater)
+from expansion_scopes import SCOPES
 scope = os.getenv('SAOLA_PACK_SCOPE','GE')
 assert scope in ('GE',*SCOPES)
 
