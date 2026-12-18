@@ -97,7 +97,7 @@ jobs:
           "$RUNNER_TEMP/venv/bin/python" -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
       - shell: pwsh
         env:
-          SAOLA_PACK_INPUT_KEY: ${{ secrets.SAOLA_PACK_INPUT_KEY }}
+          SAOLA_PACK_INPUT_KEY: ${{ secrets.SAOLA_PACK_SEEDED_KEY }}
         run: ./pilot/unpack_inputs.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'pack')
       - name: Build and package Georgia with the standard refresh
         env:
