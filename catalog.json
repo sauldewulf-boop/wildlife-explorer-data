@@ -1,4 +1,4 @@
-{"_saola_signature":"jPU3yJVC5h6rhvjz59QfT2T9zHpaQtHMz3muN6riBCPOgm6ZVVptEii1qs3fTQv9hdSQF3nTXUjRDtDdHUZtrYANtPgdRbcESYkXXaf/OyrI+qJfdvs6RZyyh0qyBxktpJVO+WHbyOpY07CoAbIWSkxwx9GY8Wt7feKCtl8JYxzXNvkHR2mBf6E0FK7K0FDbi7HMwtnAK6T59gKSDbXArC2/nC7TADzhewwXg8fZmgw/4b4ex0aYzO3dIrbyy+AGKqkYRQ62iN9ytn/8L4JjPK5dPjGzbvtFwN53qHULGBNX76q06Oha4StCq6WB4MqhnP3plp9IiIC40nxq0IqtR2EGIn1m7V9wOcWfakvGEp0lse7hZod0CvRB8gkESObgC1VrZjFhwJlvgHuCZD/1BZrPRD5xc6X3Jg3EN1Clq0jrWbrtOoIEsR1OoS1sehIOQXp2JZAJYImoU+tt/DqOePk/nZSiKGKz4Xfd0Zelieuc9qioj6p2bc2PvcefWEsw",
+{"_saola_signature":"nW1tldSo4QtSMniKQ+pKtqizq9MQuYLDjRTt1ugoS2VduXgTT+Y1yYxDVvo7oTQkUXcpNAaV9XoYEV9Cz5btH35X8BEE3INk4ZDrIprWOTOsOoxGDIPU8jgdjQ7iUmRFwvoEKRfSSPMs4g2ct++Lp9z+O7e81sOmFLZVrPZFBTzpzYonTPlUKP6sK79n3uzxST06JOO2klo2EilU7yMNT5HXF+/On3/qLDiqwalK0itOiSYZuWv5JvPJsTpFnC8gbTb3Xn2c/juIQ82esTjOPZ66EhwCP5H0BoyBiIwEpYqWaAyphw7WAQUyjBWagYvhOMPaGp9ZXCrmlpiSvA30bPTrFFyES8sEZOGcbD+PNrzDdx89/7tXpq1pO/Mw2o1S6axKhCdmvVGAt1OSDKryV2/l6TL2rqhP2flmOW1QRunAuO7UBYRnfj3WTkILbYKqTaHX+VQsZiKyRQk8kmdcDnrl23jGIv6NeXe7m1Kyxl0XG0KH0ibGTdBh3/asj4xj",
   "catalog_version": "2026.12.18.hosted1",
   "updated": "2026-12-18",
   "packs": [
@@ -4441,6 +4441,255 @@
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
       "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.12.18.hosted1.united_states_wy_1y/united_states_wy_1y.sqlite3.zip"
+    },
+    {
+      "id": "belize_1y",
+      "name": "Belize",
+      "country_code": "BZ",
+      "version": "2026.12.18.hosted1",
+      "period_start": "2025-01-01",
+      "period_end": "2026-12-17",
+      "observation_count": 113532,
+      "south": 15.881249999999985,
+      "west": -89.204415,
+      "north": 18.598992,
+      "east": -86.993485,
+      "regions_enabled": false,
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v2",
+      "bird_observations": 112556,
+      "mammal_observations": 976,
+      "species_count": 622,
+      "source_counts": {
+        "ebird": 534245,
+        "inaturalist": 13813,
+        "observation": 11,
+        "ebird_recent": 433
+      },
+      "source_ebird_occurrences": 534245,
+      "source_gbif_sql_download_key": "0007905-261214114630708",
+      "source_gbif_sql_doi": "10.15468/dl.gv8hnb",
+      "summary_resolution_degrees": 0.1,
+      "ebird_summary_approximate_locations": true,
+      "location_precision_note": "Approximate species/month/grid-cell display locations, not individual sighting coordinates. Habitat placement is an inference, not a verified sighting.",
+      "taxonomy_unmatched_species_count": 0,
+      "taxonomy_resolution": "Exact GBIF backbone species/synonyms, or exact current Catalogue of Life species ID/name/class with release-specific synonyms; no fuzzy matching",
+      "common_name_sources": {
+        "birds": "IOC 15.2",
+        "mammals": "MDD 2.5"
+      },
+      "common_name_review": {
+        "bird_curated": 553,
+        "bird_fallback": 4,
+        "mammal_curated": 65,
+        "mammal_fallback": 0,
+        "changed_species": 618,
+        "unchanged_species": 4,
+        "taxon_corrections": 0
+      },
+      "geospatial_display_cleaned": true,
+      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
+      "exact_english_fallback": [
+        {
+          "species_id": "gbif:2480296",
+          "scientific_name": "Charadrius collaris",
+          "english_name": "Collared Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2480302",
+          "scientific_name": "Charadrius wilsonia",
+          "english_name": "Wilson's Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2481066",
+          "scientific_name": "Milvago chimachima",
+          "english_name": "Yellow-headed Caracara",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:5230697",
+          "scientific_name": "Habia fuscicauda",
+          "english_name": "Red-throated Ant-tanager",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        }
+      ],
+      "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
+      "taxonomy_reference_recovery": {
+        "policy": "exact-gbif-and-published-archived-xr-v1",
+        "species": 0,
+        "report": "taxonomy-reference-recovery.json"
+      },
+      "national_source_review": "79a2e520f5a6c85543c93ca5fa922750cd033688b21bcbbf2faac800f8a1640f",
+      "recent_ebird": {
+        "added": 433,
+        "taxonomy": 11,
+        "overlap": 6,
+        "region": "BZ",
+        "fetched": "2026-12-18",
+        "received": 452
+      },
+      "observation_sources": [
+        {
+          "provider": "ebird",
+          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "title": "EOD – eBird Observation Dataset",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "represented_occurrences": 534245
+        },
+        {
+          "provider": "observation",
+          "dataset_key": "8a863029-f435-446a-821e-275f4f641165",
+          "title": "Observation.org, Nature data from around the World",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
+          "represented_occurrences": 11
+        },
+        {
+          "provider": "inaturalist",
+          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "title": "iNaturalist Research-grade Observations",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "represented_occurrences": 13813
+        },
+        {
+          "provider": "ebird_recent",
+          "title": "eBird, Cornell Lab of Ornithology",
+          "source_url": "https://ebird.org",
+          "license_url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/",
+          "represented_occurrences": 433
+        }
+      ],
+      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
+      "canonical_taxonomy": {
+        "policy": "current-reference-label-review-v2",
+        "reference": [
+          "AviList v2026",
+          "Mammal Diversity Database 2.5"
+        ],
+        "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+        "blockers": 0,
+        "documented_no_english": 0,
+        "report_sha256": "454e7e39e7744c072aadd63bcd75dee7e8796b8bbd9bd161e10019b008f35e5a"
+      },
+      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
+      "display_quality_counts": {
+        "habitat_approximation": 3432,
+        "freshwater": 696,
+        "hidden_unresolved": 2575,
+        "marine": 1376
+      },
+      "introduced_species_review": {
+        "parser_version": 3,
+        "country_code": "BZ",
+        "names": [
+          "columba livia",
+          "lonchura malacca",
+          "passer domesticus",
+          "procyon lotor",
+          "streptopelia decaocto"
+        ],
+        "ambiguous_not_hidden": [
+          "Rattus spp. Fischer von Waldheim, 1803"
+        ],
+        "dataset_key": "bfee7c90-f429-4a53-b7d8-227bef85ff39",
+        "source": "https://www.gbif.org/dataset/bfee7c90-f429-4a53-b7d8-227bef85ff39",
+        "title": "Global Register of Introduced and Invasive Species - Belize",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "fetched": "2026-12-18",
+        "native_range_conflicts_not_hidden": [],
+        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
+        "hidden_rows": 822
+      },
+      "hybrid_review": {
+        "taxa": 0,
+        "source_occurrences": 0
+      },
+      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
+      "landcover_license": "CC BY 4.0",
+      "species_photo_summary": {
+        "policy": "portrait-v2",
+        "species": 622,
+        "photos": 610,
+        "misses": 12,
+        "photo_bytes_added": 33987396,
+        "max_photo_bytes": 96000,
+        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+        "identity_quarantines": [],
+        "preserved": 0,
+        "api_lookups": 1098,
+        "preparation": {
+          "cached": 276,
+          "selected": 334,
+          "no-photo": 12,
+          "deferred": 0,
+          "not_attempted": 0
+        }
+      },
+      "portrait_coverage": {
+        "bird_species": 557,
+        "mammal_species": 65,
+        "total_species": 622,
+        "portrait_v2_count": 610,
+        "curated_count": 6,
+        "automatic_count": 604,
+        "no_acceptable_portrait": 12,
+        "retryable_unresolved": 0,
+        "unresolved_species": [],
+        "coverage_percent": 98.1,
+        "photo_payload_bytes": 33987396,
+        "licences": {
+          "cc0": 10,
+          "cc-by": 92,
+          "cc-by-sa": 4,
+          "cc-by-nc": 498,
+          "cc-by-nc-sa": 6
+        },
+        "providers": {
+          "inaturalist": 607,
+          "wikimedia": 3
+        }
+      },
+      "portrait_policy": "portrait-v2",
+      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
+      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
+      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
+      "marine_family_compatibility": {
+        "policy": "exact-marine-family-compatibility-v1",
+        "family_aliases": {
+          "Pelecanoididae": "Procellariidae",
+          "Hyperoodontidae": "Ziphiidae"
+        },
+        "additional_families": [
+          "Stercorariidae"
+        ],
+        "references": {
+          "Pelecanoididae": "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=174664",
+          "Hyperoodontidae": "https://www.marinespecies.org/aphia.php?id=136986&p=taxdetails",
+          "Stercorariidae": "https://www.allaboutbirds.org/guide/browse/taxonomy/Stercorariidae",
+          "pelagic_skua_evidence": "https://www.birds.cornell.edu/ccb/welcome-aboard-the-rv-jaeger/"
+        },
+        "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
+      },
+      "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
+      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+      "species_photo_count": 610,
+      "species_photo_bytes": 31099026,
+      "first_observation_date": "2025-01-01",
+      "last_observation_date": "2026-12-17",
+      "bird_species_count": 557,
+      "mammal_species_count": 65,
+      "size_bytes": 45346860,
+      "uncompressed_size_bytes": 76689408,
+      "sha256": "1bbd95d16ffd532e7a615a15ce47b3de4f2774b385c3d00baae8a5e0b31f370e",
+      "sqlite_sha256": "7514fef8a4a4943ef8c848d7ee4550848ddb3b41585c92f171ad25ae1c2af1e9",
+      "file_name": "belize_1y.sqlite3.zip",
+      "archive": "zip",
+      "ebird_summary_overview": true,
+      "ebird_summary_species_table": true,
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.12.18.hosted1.belize_1y/belize_1y.sqlite3.zip"
     }
   ]
 }
