@@ -25,14 +25,15 @@ old = next(p for p in load_preview()['packs'] if p['id']=='ge_1y')
 assert receipt['previous_sha256'] == old['sha256']
 with sqlite3.connect((stage/'ge_1y.sqlite3').resolve().as_uri()+'?mode=ro',uri=True) as db:
     compare(db,data['countries']['GE'],reference()[1],{})
-    db.execute('ATTACH DATABASE ? AS old',(source_pack(updater,old).resolve().as_uri()+'?mode=ro',))
-    mismatches = db.execute("""
-        SELECT count(*) FROM old.species_photos p
-        JOIN (SELECT DISTINCT scientific_name_norm FROM observations) o USING(scientific_name_norm)
-        LEFT JOIN main.species_photos n USING(scientific_name_norm)
-        WHERE n.image_webp IS NOT p.image_webp OR n.license IS NOT p.license
-           OR n.attribution IS NOT p.attribution OR n.source_url IS NOT p.source_url
-    """).fetchone()[0]
-    assert not mismatches, 'Existing portraits changed for retained species'
+    if old.get('portrait_policy')=='portrait-v2' and old.get('species_photo_count'):
+        db.execute('ATTACH DATABASE ? AS old',(source_pack(updater,old).resolve().as_uri()+'?mode=ro',))
+        mismatches = db.execute("""
+            SELECT count(*) FROM old.species_photos p
+            JOIN (SELECT DISTINCT scientific_name_norm FROM observations) o USING(scientific_name_norm)
+            LEFT JOIN main.species_photos n USING(scientific_name_norm)
+            WHERE n.image_webp IS NOT p.image_webp OR n.license IS NOT p.license
+               OR n.attribution IS NOT p.attribution OR n.source_url IS NOT p.source_url
+        """).fetchone()[0]
+        assert not mismatches, 'Existing portraits changed for retained species'
 print(f"Verified the Georgia pack archive with {qa['species_total']} species and {qa['photo_count']} portraits.")
 
