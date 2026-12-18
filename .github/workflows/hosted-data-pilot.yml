@@ -99,7 +99,14 @@ jobs:
         env:
           SAOLA_PACK_INPUT_KEY: ${{ secrets.SAOLA_PACK_SEEDED_KEY }}
         run: ./pilot/unpack_inputs.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'pack')
+      - name: Validate the proposed country and state plans against GBIF
+        if: contains(github.event.head_commit.message, '[expansion]')
+        run: |
+          root="$RUNNER_TEMP/pack"
+          cp pilot/expansion_scopes.py "$root/future/pipeline/"
+          "$RUNNER_TEMP/venv/bin/python" -B pilot/check_expansion.py "$root"
       - name: Build and package Georgia with the standard refresh
+        if: "!contains(github.event.head_commit.message, '[expansion]')"
         env:
           GH_TOKEN: ${{ github.token }}
           SAOLA_REPLAY_GE: ${{ contains(github.event.head_commit.message, '[replay-pack]') }}
@@ -112,6 +119,7 @@ jobs:
           export SAOLA_EBIRD_CACHE="$RUNNER_TEMP/pack/ebird-cache"
           "$RUNNER_TEMP/venv/bin/python" -B pilot/full_pack_pilot.py "$RUNNER_TEMP/pack"
       - name: Independently validate the completed pack archive
+        if: "!contains(github.event.head_commit.message, '[expansion]')"
         run: |
           root="$RUNNER_TEMP/pack"
           workspace="$root/outputs/next-phase/country-staging/hosted"

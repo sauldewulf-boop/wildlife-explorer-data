@@ -24,8 +24,14 @@ if os.getenv('SAOLA_REPLAY_GE') == 'true':
     print('Replaying verified Georgia GBIF request',request['download_key'],flush=True)
 shutil.copyfile(Path(__file__).with_name('avilist-cornell-codes.json'),
                 root/'future/pipeline/avilist-cornell-codes.json')
+shutil.copyfile(Path(__file__).with_name('expansion_scopes.py'),root/'future/pipeline/expansion_scopes.py')
 sys.path[:0] = [str(root/'future/pipeline'),str(workspace/'pipeline')]
 import request_ebird_grid_summary as gbif
+import update_all_country_packs as updater
+from expansion_scopes import SCOPES, install
+install(updater)
+scope = os.getenv('SAOLA_PACK_SCOPE','GE')
+assert scope in ('GE',*SCOPES)
 
 def get_credentials(_):
     return os.environ['SAOLA_GBIF_USERNAME'],os.environ['SAOLA_GBIF_PASSWORD']
@@ -39,7 +45,7 @@ gbif.credential_module = lambda: SimpleNamespace(
     basic_auth_header=basic_auth)
 sys.argv = [str(root/'future/pipeline/run_staged_updater.py'),
             '--workspace',str(workspace),'--catalog-branch','preview','--no-publish',
-            '--only','GE','--version',version,'--wait']
+            '--only',scope,'--version',version,'--wait']
 (root/'latest-stage.txt').write_text(version,encoding='ascii')
 os.chdir(workspace)
 runpy.run_path(sys.argv[0],run_name='__main__')
