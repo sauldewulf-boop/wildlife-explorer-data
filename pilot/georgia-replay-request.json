@@ -1,0 +1,10 @@
+{
+  "download_key": "0006331-261214114630708",
+  "country_code": "GE",
+  "pack_id": "ge_1y",
+  "grid": 20,
+  "ebird_year": 2025,
+  "other_first_year": 2025,
+  "sql": "SELECT datasetKey, \"class\" AS taxon_class, speciesKey, species, \"year\", \"month\", FLOOR(decimalLatitude * 20) AS lat_grid, FLOOR(decimalLongitude * 20) AS lon_grid, AVG(decimalLatitude) AS latitude, AVG(decimalLongitude) AS longitude, COUNT(*) AS occurrence_count, MIN(eventDate) AS first_date, MAX(eventDate) AS last_date FROM occurrence WHERE countryCode = 'GE' AND datasetKey IN ('4fa7b334-ce0d-4e88-aaae-2e0c138d049e','8a863029-f435-446a-821e-275f4f641165','50c9509d-22c7-4a22-a47d-8c48425ef4a7','e7cbb0ed-04c6-44ce-ac86-ebe49f4efb28','280674cb-42f8-4959-b6aa-eee663157965') AND speciesKey IS NOT NULL AND decimalLatitude IS NOT NULL AND decimalLongitude IS NOT NULL AND \"month\" IS NOT NULL AND ((datasetKey = '4fa7b334-ce0d-4e88-aaae-2e0c138d049e' AND \"year\" = 2025) OR (((datasetKey='8a863029-f435-446a-821e-275f4f641165' AND \"class\" IN ('Aves','Mammalia')) OR (datasetKey='50c9509d-22c7-4a22-a47d-8c48425ef4a7' AND \"class\" IN ('Aves','Mammalia'))) AND \"year\" >= 2025 AND \"year\" <= 2026 AND \"class\" IN ('Aves','Mammalia'))) GROUP BY datasetKey, \"class\", speciesKey, species, \"year\", \"month\", FLOOR(decimalLatitude * 20), FLOOR(decimalLongitude * 20)",
+  "version": "2026.12.17.monthly1"
+}

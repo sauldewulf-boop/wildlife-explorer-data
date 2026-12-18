@@ -102,6 +102,7 @@ jobs:
       - name: Build and package Georgia with the standard refresh
         env:
           GH_TOKEN: ${{ github.token }}
+          SAOLA_REPLAY_GE: ${{ contains(github.event.head_commit.message, '[replay-pack]') }}
           SAOLA_GBIF_USERNAME: ${{ secrets.SAOLA_GBIF_USERNAME }}
           SAOLA_GBIF_PASSWORD: ${{ secrets.SAOLA_GBIF_PASSWORD }}
           WILDLIFE_GBIF_EMAIL: ${{ secrets.WILDLIFE_GBIF_EMAIL }}
