@@ -1,0 +1,11 @@
+name: SAOLA native timer control
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions: {}
+jobs:
+  timer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "$GITHUB_EVENT_NAME" = schedule
