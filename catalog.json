@@ -1,4 +1,4 @@
-{"_saola_signature":"SuJBuUUrXa6EDqoiphtkdYSOfhCIplXUCJHV+j0/AOiH8aB5f0kTiapilTVwSKyuH3mI7eH2LKYym6BuHMjNZ5E+y2DKeSO6XiuBW0JRbtE4AfJTP1rD82Z+g8Fh8Tp2E9mxF6ooGoFi2RKWKiOpEoUDPc17rmMAWGJXdJqHFDqKaXST+nKBLa6gdCrP+HKTQmngX6l/RtUcnRhtBKLK++BC1BjjvKUHRlZCjtF8r/LM391tdukHpP3P5F38gXeYaGIIKfwer+bWXHxdVMnwbCcbwrTqZEf0kTwf/82cu4js70e/ha/fvvcMq5q95GUtTRT7rAeftm9/ylF+J73H2hG0bRwi2vxY8+TApC/npCZMA/e3FiQCDhFlc46N7xSIa1clQ8+Vpg4ku8r4qxSKMuKOswMx3sGwoxBwBp2rxmyvSd8ln6Y855Cf2n18oF/0KfxdR4VgnabT5ZQODTANzMCvwfPrUQ2uW7p1atb6brHxXdYTQilGjgZL9bDYZGSk",
+{"_saola_signature":"jPU3yJVC5h6rhvjz59QfT2T9zHpaQtHMz3muN6riBCPOgm6ZVVptEii1qs3fTQv9hdSQF3nTXUjRDtDdHUZtrYANtPgdRbcESYkXXaf/OyrI+qJfdvs6RZyyh0qyBxktpJVO+WHbyOpY07CoAbIWSkxwx9GY8Wt7feKCtl8JYxzXNvkHR2mBf6E0FK7K0FDbi7HMwtnAK6T59gKSDbXArC2/nC7TADzhewwXg8fZmgw/4b4ex0aYzO3dIrbyy+AGKqkYRQ62iN9ytn/8L4JjPK5dPjGzbvtFwN53qHULGBNX76q06Oha4StCq6WB4MqhnP3plp9IiIC40nxq0IqtR2EGIn1m7V9wOcWfakvGEp0lse7hZod0CvRB8gkESObgC1VrZjFhwJlvgHuCZD/1BZrPRD5xc6X3Jg3EN1Clq0jrWbrtOoIEsR1OoS1sehIOQXp2JZAJYImoU+tt/DqOePk/nZSiKGKz4Xfd0Zelieuc9qioj6p2bc2PvcefWEsw",
   "catalog_version": "2026.12.18.hosted1",
   "updated": "2026-12-18",
   "packs": [
@@ -4129,6 +4129,318 @@
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
       "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.12.18.hosted1.luxembourg_1y/luxembourg_1y.sqlite3.zip"
+    },
+    {
+      "id": "united_states_wy_1y",
+      "name": "United States · Wyoming",
+      "country_code": "US",
+      "version": "2026.12.18.hosted1",
+      "period_start": "2025-01-01",
+      "period_end": "2026-12-17",
+      "observation_count": 146617,
+      "south": 40.956249999999955,
+      "west": -111.05625000000005,
+      "north": 45.00338,
+      "east": -104.052417,
+      "regions_enabled": false,
+      "country_name": "United States",
+      "region_name": "Wyoming",
+      "region_code": "US-WY",
+      "region_gid": "USA.51_1",
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v2",
+      "bird_observations": 140114,
+      "mammal_observations": 6503,
+      "species_count": 433,
+      "source_counts": {
+        "ebird": 408781,
+        "inaturalist": 34139,
+        "observation": 125,
+        "ebird_recent": 130
+      },
+      "source_ebird_occurrences": 408781,
+      "source_gbif_sql_download_key": "0007816-261214114630708",
+      "source_gbif_sql_doi": "10.15468/dl.v52xbz",
+      "summary_resolution_degrees": 0.1,
+      "ebird_summary_approximate_locations": true,
+      "location_precision_note": "Approximate species/month/grid-cell display locations, not individual sighting coordinates. Habitat placement is an inference, not a verified sighting.",
+      "taxonomy_unmatched_species_count": 0,
+      "taxonomy_resolution": "Exact GBIF backbone species/synonyms, or exact current Catalogue of Life species ID/name/class with release-specific synonyms; no fuzzy matching",
+      "common_name_sources": {
+        "birds": "IOC 15.2",
+        "mammals": "MDD 2.5"
+      },
+      "common_name_review": {
+        "bird_curated": 363,
+        "bird_fallback": 2,
+        "mammal_curated": 67,
+        "mammal_fallback": 1,
+        "changed_species": 430,
+        "unchanged_species": 3,
+        "taxon_corrections": 0
+      },
+      "geospatial_display_cleaned": true,
+      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
+      "exact_english_fallback": [
+        {
+          "species_id": "gbif:2480292",
+          "scientific_name": "Charadrius montanus",
+          "english_name": "Mountain Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:5229864",
+          "scientific_name": "Icterus bullockii",
+          "english_name": "Bullock's Oriole",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:6066824",
+          "scientific_name": "Erethizon dorsatus",
+          "english_name": "North American Porcupine",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        }
+      ],
+      "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
+      "taxonomy_reference_recovery": {
+        "policy": "exact-gbif-and-published-archived-xr-v1",
+        "species": 0,
+        "report": "taxonomy-reference-recovery.json"
+      },
+      "national_source_review": "ff0c5ed3e8a2bb53ce2e344e7bbe52820992699e40c7358439936570a05f0643",
+      "recent_ebird": {
+        "added": 130,
+        "taxonomy": 5,
+        "overlap": 1,
+        "region": "US-WY",
+        "fetched": "2026-12-18",
+        "received": 137
+      },
+      "observation_sources": [
+        {
+          "provider": "ebird",
+          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "title": "EOD – eBird Observation Dataset",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "represented_occurrences": 408781
+        },
+        {
+          "provider": "observation",
+          "dataset_key": "8a863029-f435-446a-821e-275f4f641165",
+          "title": "Observation.org, Nature data from around the World",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
+          "represented_occurrences": 125
+        },
+        {
+          "provider": "inaturalist",
+          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "title": "iNaturalist Research-grade Observations",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "represented_occurrences": 34139
+        },
+        {
+          "provider": "ebird_recent",
+          "title": "eBird, Cornell Lab of Ornithology",
+          "source_url": "https://ebird.org",
+          "license_url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/",
+          "represented_occurrences": 130
+        }
+      ],
+      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
+      "canonical_taxonomy": {
+        "policy": "current-reference-label-review-v2",
+        "reference": [
+          "AviList v2026",
+          "Mammal Diversity Database 2.5"
+        ],
+        "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+        "blockers": 0,
+        "documented_no_english": 0,
+        "report_sha256": "7cd654f5b364f3360a02ee612c7dd05e4491ef6ca1785e82565b704397f7e477"
+      },
+      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
+      "display_quality_counts": {
+        "freshwater": 6455,
+        "habitat_approximation": 7151,
+        "marine": 1233,
+        "hidden_unresolved": 29
+      },
+      "introduced_species_review": {
+        "parser_version": 3,
+        "country_code": "US",
+        "names": [
+          "acridotheres tristis",
+          "agapornis personatus",
+          "agapornis roseicollis",
+          "alopochen aegyptiaca",
+          "amazona aestiva",
+          "amazona albifrons",
+          "amazona amazonica",
+          "amazona autumnalis",
+          "amazona finschi",
+          "amazona ochrocephala",
+          "amazona oratrix",
+          "amazona viridigenalis",
+          "ammotragus lervia",
+          "antilope cervicapra",
+          "ara ararauna",
+          "ara severus",
+          "aratinga acuticaudata",
+          "aratinga erythrogenys",
+          "aratinga finschi",
+          "aratinga leucophthalma",
+          "aratinga mitrata",
+          "aratinga wagleri",
+          "bos taurus",
+          "boselaphus tragocamelus",
+          "brotogeris chiriri",
+          "brotogeris versicolurus",
+          "capra hircus",
+          "cervus nippon",
+          "chlorocebus sabaeus",
+          "cygnus olor",
+          "dama dama",
+          "dasyprocta leporina",
+          "equus asinus",
+          "equus caballus",
+          "felis catus",
+          "hydrochoerus hydrochaeris",
+          "icterus pectoralis",
+          "lepus europaeus",
+          "lonchura malacca",
+          "lonchura punctulata",
+          "macaca mulatta",
+          "melopsittacus undulatus",
+          "mus musculus",
+          "myiopsitta monachus",
+          "myocastor coypus",
+          "nandayus nenday",
+          "oryx gazella",
+          "passer montanus",
+          "phacochoerus africanus",
+          "porphyrio porphyrio",
+          "psittacula krameri",
+          "pycnonotus jocosus",
+          "rattus norvegicus",
+          "rattus rattus",
+          "rusa unicolor",
+          "sciurus aureogaster",
+          "spilopelia chinensis",
+          "streptopelia decaocto",
+          "sturnus vulgaris",
+          "tragelaphus strepsiceros"
+        ],
+        "ambiguous_not_hidden": [
+          "Alectoris chukar",
+          "Axis axis",
+          "Canis lupus familiaris",
+          "Columba livia",
+          "Molossus milleri",
+          "Oryctolagus cuniculus",
+          "Passer domesticus",
+          "Perdix perdix",
+          "Phasianus colchicus",
+          "Sus scrofa",
+          "Tetraogallus himalayensis"
+        ],
+        "dataset_key": "32ad19ed-6b89-447a-9242-795c0897f345",
+        "source": "https://www.gbif.org/dataset/32ad19ed-6b89-447a-9242-795c0897f345",
+        "title": "Global Register of Introduced and Invasive Species - United States (Contiguous) (ver.2.0, 2022)",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "fetched": "2026-11-30",
+        "native_range_conflicts_not_hidden": [],
+        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
+        "hidden_rows": 3368
+      },
+      "hybrid_review": {
+        "taxa": 0,
+        "source_occurrences": 0
+      },
+      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
+      "landcover_license": "CC BY 4.0",
+      "species_photo_summary": {
+        "policy": "portrait-v2",
+        "species": 433,
+        "photos": 431,
+        "misses": 2,
+        "photo_bytes_added": 25538868,
+        "max_photo_bytes": 96000,
+        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+        "identity_quarantines": [],
+        "preserved": 0,
+        "api_lookups": 100,
+        "preparation": {
+          "cached": 403,
+          "selected": 28,
+          "no-photo": 2,
+          "deferred": 0,
+          "not_attempted": 0
+        }
+      },
+      "portrait_coverage": {
+        "bird_species": 365,
+        "mammal_species": 68,
+        "total_species": 433,
+        "portrait_v2_count": 431,
+        "curated_count": 8,
+        "automatic_count": 423,
+        "no_acceptable_portrait": 2,
+        "retryable_unresolved": 0,
+        "unresolved_species": [],
+        "coverage_percent": 99.5,
+        "photo_payload_bytes": 25538868,
+        "licences": {
+          "cc0": 7,
+          "cc-by": 54,
+          "cc-by-sa": 3,
+          "cc-by-nc": 360,
+          "cc-by-nc-sa": 7
+        },
+        "providers": {
+          "inaturalist": 427,
+          "wikimedia": 4
+        }
+      },
+      "portrait_policy": "portrait-v2",
+      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
+      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
+      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
+      "marine_family_compatibility": {
+        "policy": "exact-marine-family-compatibility-v1",
+        "family_aliases": {
+          "Pelecanoididae": "Procellariidae",
+          "Hyperoodontidae": "Ziphiidae"
+        },
+        "additional_families": [
+          "Stercorariidae"
+        ],
+        "references": {
+          "Pelecanoididae": "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=174664",
+          "Hyperoodontidae": "https://www.marinespecies.org/aphia.php?id=136986&p=taxdetails",
+          "Stercorariidae": "https://www.allaboutbirds.org/guide/browse/taxonomy/Stercorariidae",
+          "pelagic_skua_evidence": "https://www.birds.cornell.edu/ccb/welcome-aboard-the-rv-jaeger/"
+        },
+        "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
+      },
+      "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
+      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+      "species_photo_count": 431,
+      "species_photo_bytes": 23502870,
+      "first_observation_date": "2025-01-01",
+      "last_observation_date": "2026-12-17",
+      "bird_species_count": 365,
+      "mammal_species_count": 68,
+      "size_bytes": 38736341,
+      "uncompressed_size_bytes": 78319616,
+      "sha256": "5870ec80d6b16fab2805d62d9299830c6c25339d7c33412cf1e7446d687e883c",
+      "sqlite_sha256": "510173225550f5b715bdc157125f288147c57293ba9b78424ef5ba6a79252900",
+      "file_name": "united_states_wy_1y.sqlite3.zip",
+      "archive": "zip",
+      "ebird_summary_overview": true,
+      "ebird_summary_species_table": true,
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.12.18.hosted1.united_states_wy_1y/united_states_wy_1y.sqlite3.zip"
     }
   ]
 }
