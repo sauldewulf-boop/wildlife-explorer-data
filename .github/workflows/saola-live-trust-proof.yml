@@ -1,0 +1,30 @@
+name: SAOLA live trust proof
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    environment: saola-catalogue-live-signing
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5f0388f23fa81beba3ab9aa221035aa420b0c499
+          path: pilot-code
+          sparse-checkout: |
+            pilot/future/lab/recent
+            pilot/future/pipeline/catalog_auth.py
+            pilot/catalog-trust.json
+            pilot/hosted-preview-key.txt
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 -B .github/saola/verify_live_proof.py "$RUNNER_TEMP" prepare
+      - shell: pwsh
+        env:
+          SAOLA_LIVE_CATALOGUE_PEM: ${{ secrets.SAOLA_LIVE_CATALOGUE_PEM }}
+        run: ./.github/saola/sign_live_proof.ps1 -Directory $env:RUNNER_TEMP
+      - run: python3 -B .github/saola/verify_live_proof.py "$RUNNER_TEMP" verify
