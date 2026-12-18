@@ -1,0 +1,12 @@
+name: SAOLA checkpoint completion signal
+on: workflow_dispatch
+permissions:
+  actions: read
+jobs:
+  verify-checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api 'repos/${{ github.repository }}/actions/runs/50265591512/artifacts' --jq '.artifacts[] | select(.name=="saola-jo-checkpoint-v1" and .expired==false) | .id' | grep -Eq '^[0-9]+$'

@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '3,13,23,33,43,53 * * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['SAOLA checkpoint completion signal']
+    branches: [main]
+    types: [completed]
 permissions:
   contents: read
   actions: read
@@ -11,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resume:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment: saola-scheduled-pilot
     timeout-minutes: 12
