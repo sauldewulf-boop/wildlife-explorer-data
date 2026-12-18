@@ -69,7 +69,7 @@ jobs:
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "eBird" in d["layers"][0]["sources"]' "$RUNNER_TEMP/combined/manifest.json"
           printf '%s\n' "$GITHUB_EVENT_NAME" > "$RUNNER_TEMP/finished.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: steps.state.outputs.action == 'resume'
+        if: steps.state.outputs.action == 'resume' && github.event_name == 'schedule'
         with:
           name: saola-jo-finished-v1
           path: ${{ runner.temp }}/finished.txt
