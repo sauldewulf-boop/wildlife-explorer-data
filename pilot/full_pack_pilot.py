@@ -34,6 +34,19 @@ sys.path[:0] = [str(root/'future/pipeline'),str(workspace/'pipeline')]
 import request_ebird_grid_summary as gbif
 import update_all_country_packs as updater
 from expansion_scopes import SCOPES
+import catalog_auth
+sys.path.insert(0,str(Path(__file__).with_name('future')/'lab/recent'))
+from publish_recent_layer import app_accepts
+
+original_authenticate = catalog_auth.authenticated
+
+def authenticate_catalogue(channel, raw):
+    if not catalog_auth.HEADER.match(raw):
+        return original_authenticate(channel, raw)
+    trust = json.loads(catalog_auth.TRUST.read_bytes())['public_key']
+    return app_accepts(raw, trust, channel, 0)
+
+catalog_auth.authenticated = authenticate_catalogue
 scope = os.getenv('SAOLA_PACK_SCOPE','GE')
 assert scope in ('GE',*SCOPES)
 
