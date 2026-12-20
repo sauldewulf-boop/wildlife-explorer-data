@@ -19,14 +19,15 @@ permissions:
   contents: read
   actions: read
 env:
-  SAOLA_TEST: ${{ inputs.mode == 'probe' && '1' || '0' }}
+  SAOLA_TEST: ${{ (inputs.mode == 'probe' || vars.SAOLA_HOSTED_UPDATES == 'validation') && '1' || '0' }}
+  WEEKLY_TRIAL: ${{ vars.SAOLA_HOSTED_UPDATES == 'validation' && 'resume' || '' }}
   CHANNEL: ${{ inputs.channel || (startsWith(github.event.schedule, '17 ') && 'weekly' || 'monthly') }}
 concurrency:
   group: saola96-${{ inputs.channel || (startsWith(github.event.schedule, '17 ') && 'weekly' || 'monthly') }}-${{ inputs.mode || 'scheduled' }}
   cancel-in-progress: false
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/main' && (inputs.mode == 'probe' || vars.SAOLA_HOSTED_UPDATES == 'enabled')
+    if: github.ref == 'refs/heads/main' && (inputs.mode == 'probe' || vars.SAOLA_HOSTED_UPDATES == 'enabled' || (vars.SAOLA_HOSTED_UPDATES == 'validation' && startsWith(github.event.schedule, '17 ')))
     runs-on: ubuntu-latest
     environment: saola-scheduled-pilot
     timeout-minutes: 340
@@ -54,6 +55,7 @@ jobs:
           SAOLA_GBIF_USERNAME: ${{ secrets.SAOLA_GBIF_USERNAME }}
           SAOLA_GBIF_PASSWORD: ${{ secrets.SAOLA_GBIF_PASSWORD }}
           WILDLIFE_GBIF_EMAIL: ${{ secrets.WILDLIFE_GBIF_EMAIL }}
+          SAOLA_GE_REPLAY_RECEIPTS: ${{ env.SAOLA_TEST == '1' && env.CHANNEL == 'monthly' && secrets.SAOLA_GE_REPLAY_RECEIPTS || '' }}
           EBIRD_API_KEY: ${{ secrets.EBIRD_API_KEY }}
         run: |
           cd "$RUNNER_TEMP/pack"
@@ -129,6 +131,16 @@ jobs:
           cd "$RUNNER_TEMP/pack"
           python -B "$GITHUB_WORKSPACE/.github/saola/runner.py" "$CHANNEL" restore
           python -B "$GITHUB_WORKSPACE/.github/saola/runner.py" "$CHANNEL" verify
+      - name: Record a completed weekly trial
+        if: env.SAOLA_TEST == '1' && env.CHANNEL == 'weekly'
+        run: echo validated > "$RUNNER_TEMP/checked.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: env.SAOLA_TEST == '1' && env.CHANNEL == 'weekly'
+        with:
+          path: ${{ runner.temp }}/checked.txt
+          name: verified-weekly-96
+          retention-days: 7
+          if-no-files-found: error
       - name: Sign, publish and read back the hosted catalogue only
         if: env.SAOLA_TEST == '0' && vars.SAOLA_HOSTED_UPDATES == 'enabled' && github.ref == 'refs/heads/main'
         env:

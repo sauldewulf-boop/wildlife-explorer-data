@@ -51,10 +51,17 @@ def run(channel, *args, pending=False):
                            'expired','match','permission','download','metadata','disk','HTTP 4','HTTP 5',
                            'public','rate limit','review','SQL','BIRD','QA','No such file','Windows','endemic']
                 print('Context', [term for term in reasons if term in line],flush=True)
+            if re.fullmatch(r'[A-Z]{2}: [0-9]+/[0-9]+ hotspots saved\s*',line) and count < 10:
+                print(line.rstrip(),flush=True)
+                count += 1
             if re.match(r'^[A-Za-z]+(?:Error|Exception):', line):
                 detail = line.split(':')[0][:50]
         result = child.wait()
     if result and not (pending and result == 3):
+        if channel=='monthly' and PLAN.exists():
+            for path in STAGES.glob('*/*/portrait-coverage.json'):
+                coverage=json.loads(path.read_bytes())
+                print('Unresolved portrait count',int(coverage.get('retryable_unresolved',0)),flush=True)
         raise SystemExit(f'{channel} {args[0]} failed ({result} {detail}). Keep the encrypted checkpoint.')
     return result
 
@@ -70,8 +77,23 @@ def job(plan):
 
 def acquire(channel):
     if channel == 'weekly':
+        if TEST and os.getenv('WEEKLY_TRIAL') == 'resume':
+            # Finish only the existing all-country request. A timer may never create a new trial.
+            records = list((STATE/'bulk').glob('*_2026-12-20.json'))
+            if dt.date.today() > dt.date(2026,12,26):
+                print('One-off validation window ended')
+                return False
+            if len(records) != 1:
+                raise SystemExit('The trial checkpoint is missing')
+            repo = os.environ['GITHUB_REPOSITORY']
+            result = json.loads(subprocess.check_output(['gh', 'api',
+                f'repos/{repo}/actions/artifacts?name=verified-weekly-96']))
+            if any(not a['expired'] and a['workflow_run']['head_branch'] == 'main'
+                   for a in result['artifacts']):
+                print('Weekly validation already complete.')
+                return False
         run(channel, 'acquire', '--state', STATE, '--build', BUILD,
-            *(['--test', '--budget-minutes', '1'] if TEST else []))
+            *(['--test', '--budget-minutes', '195' if os.getenv('WEEKLY_TRIAL') == 'resume' else '1'] if TEST else []))
         return (BUILD / 'manifest.json').is_file()
     Path('ebird-cache').mkdir(exist_ok=True)
     os.environ['SAOLA_EBIRD_CACHE'] = str(Path('ebird-cache').resolve())
@@ -86,6 +108,18 @@ def acquire(channel):
         replay = json.loads(Path('georgia-replay-request.json').read_bytes())
         if item['id'] != 'ge_1y' or replay['pack_id'] != item['id'] or replay['country_code'] != 'GE':
             raise ValueError('Replay must match the Georgia test')
+        # Reuse completed lookups under the same seven-day policy as the desktop cache.
+        # They must never displace a real photograph or turn a provider failure into a miss.
+        import sqlite3, time
+        from contextlib import closing
+        receipts = json.loads(os.environ.pop('SAOLA_GE_REPLAY_RECEIPTS','') or '[]')
+        with closing(sqlite3.connect('data/generated/mobile_packs/species_photo_cache_v2.sqlite3')) as db, db:
+            for name, review, ts in receipts:
+                if review.get('reason') != 'no_acceptable_candidate' or not 0 <= time.time()-ts < 7*86400:
+                    continue
+                db.execute("INSERT OR IGNORE INTO portraits(name,review,checked_at) VALUES(?,?,?)",
+                           (name,json.dumps(review),ts))
+            print('Current cached searches restored',db.total_changes,flush=True)
         replay['version'] = item['version']
         saved = STATE / 'stages' / item['version'] / item['id'] / 'request.json'
         saved.parent.mkdir(parents=True, exist_ok=True)
