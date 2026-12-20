@@ -1,0 +1,139 @@
+name: SAOLA staged updates
+run-name: SAOLA ${{ inputs.channel || github.event.schedule }} / ${{ inputs.mode || 'scheduled' }}
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options: [weekly, monthly]
+        required: true
+      mode:
+        type: choice
+        options: [probe, scheduled]
+        default: probe
+        required: true
+  schedule:
+    - cron: '17 1,7,13,19 * * *'
+    - cron: '43 2,8,14,20 * * *'
+permissions:
+  contents: read
+  actions: read
+env:
+  SAOLA_TEST: ${{ inputs.mode == 'probe' && '1' || '0' }}
+  CHANNEL: ${{ inputs.channel || (startsWith(github.event.schedule, '17 ') && 'weekly' || 'monthly') }}
+concurrency:
+  group: saola96-${{ inputs.channel || (startsWith(github.event.schedule, '17 ') && 'weekly' || 'monthly') }}-${{ inputs.mode || 'scheduled' }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && (inputs.mode == 'probe' || vars.SAOLA_HOSTED_UPDATES == 'enabled')
+    runs-on: ubuntu-latest
+    environment: saola-scheduled-pilot
+    timeout-minutes: 340
+    outputs:
+      ready: ${{ steps.collect.outputs.ready }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: .github/saola
+          persist-credentials: false
+      - name: Locate previous encrypted state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/saola/previous.py
+      - name: Check runtime and resume
+        shell: pwsh
+        env:
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: ./.github/saola/runtime.ps1 init
+      - run: bash .github/saola/dependencies.sh acquire
+      - name: Acquire and check data
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAOLA_GBIF_USERNAME: ${{ secrets.SAOLA_GBIF_USERNAME }}
+          SAOLA_GBIF_PASSWORD: ${{ secrets.SAOLA_GBIF_PASSWORD }}
+          WILDLIFE_GBIF_EMAIL: ${{ secrets.WILDLIFE_GBIF_EMAIL }}
+          EBIRD_API_KEY: ${{ secrets.EBIRD_API_KEY }}
+        run: |
+          cd "$RUNNER_TEMP/pack"
+          python -B "$GITHUB_WORKSPACE/.github/saola/runner.py" "$CHANNEL" acquire
+      - name: Prepare checkpoint
+        if: always() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure')
+        id: checkpoint
+        run: |
+          cd "$RUNNER_TEMP/pack"
+          python -B "$GITHUB_WORKSPACE/.github/saola/runner.py" "$CHANNEL" checkpoint
+      - name: Encrypt state
+        id: save
+        if: always() && steps.checkpoint.outcome == 'success'
+        shell: pwsh
+        env:
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: ./.github/saola/runtime.ps1 save
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.save.outcome == 'success'
+        with:
+          path: ${{ runner.temp }}/checkpoint.enc
+          name: state-${{ env.CHANNEL }}-${{ env.SAOLA_TEST }}-v1
+          retention-days: 3
+          if-no-files-found: error
+          compression-level: 0
+      - name: Seal verified data
+        if: steps.collect.outputs.ready == 'true'
+        shell: pwsh
+        env:
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: ./.github/saola/runtime.ps1 seal
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.collect.outputs.ready == 'true'
+        with:
+          path: ${{ runner.temp }}/candidate.enc
+          name: candidate
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+  verify:
+    needs: prepare
+    if: needs.prepare.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: saola-hosted-catalogue
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    environment: saola-catalogue-live-signing
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: .github/saola
+          persist-credentials: false
+      - name: Fetch this run's encrypted candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" -n candidate -D "$RUNNER_TEMP"
+      - name: Authenticate candidate
+        shell: pwsh
+        env:
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: |
+          ./.github/saola/runtime.ps1 init
+          ./.github/saola/runtime.ps1 restore
+      - run: bash .github/saola/dependencies.sh verify
+      - name: Recheck transferred data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/pack"
+          python -B "$GITHUB_WORKSPACE/.github/saola/runner.py" "$CHANNEL" restore
+          python -B "$GITHUB_WORKSPACE/.github/saola/runner.py" "$CHANNEL" verify
+      - name: Sign, publish and read back the hosted catalogue only
+        if: env.SAOLA_TEST == '0' && vars.SAOLA_HOSTED_UPDATES == 'enabled' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAOLA_LIVE_CATALOGUE_PEM: ${{ secrets.SAOLA_LIVE_CATALOGUE_PEM }}
+        run: |
+          cd "$RUNNER_TEMP/pack"
+          python -B "$GITHUB_WORKSPACE/.github/saola/runner.py" "$CHANNEL" publish
