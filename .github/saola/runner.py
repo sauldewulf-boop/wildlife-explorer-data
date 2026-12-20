@@ -40,6 +40,17 @@ def run(channel, *args, pending=False):
                 if count < 40:
                     print(line.rstrip(), flush=True)
                 count += 1
+            frame = re.match(r'^  File ".*/([a-zA-Z0-9_]+[.]py)", line ([0-9]+)', line)
+            if frame:
+                print('Location',frame[1],frame[2],flush=True)
+            if 'FAILED:' in line or 'Error:' in line or 'AviList' in line:
+                reasons = ['GBIF','portrait','image','scope','unresolved','taxonomy','AviList','synonym',
+                           'HTTP','timed out','species','archive','missing','No module named','key','stage',
+                           'version','release','checksum','database','photo','installer','source','bird',
+                           'data','torch','catalogue','credentials','provider','normalization','expected',
+                           'expired','match','permission','download','metadata','disk','HTTP 4','HTTP 5',
+                           'public','rate limit','review','SQL','BIRD','QA','No such file','Windows','endemic']
+                print('Context', [term for term in reasons if term in line],flush=True)
             if re.match(r'^[A-Za-z]+(?:Error|Exception):', line):
                 detail = line.split(':')[0][:50]
         result = child.wait()
@@ -62,6 +73,8 @@ def acquire(channel):
         run(channel, 'acquire', '--state', STATE, '--build', BUILD,
             *(['--test', '--budget-minutes', '1'] if TEST else []))
         return (BUILD / 'manifest.json').is_file()
+    Path('ebird-cache').mkdir(exist_ok=True)
+    os.environ['SAOLA_EBIRD_CACHE'] = str(Path('ebird-cache').resolve())
     run(channel, '--plan', '--state', STATE, *(['--only', 'GE'] if TEST else []))
     plan = json.loads(PLAN.read_bytes())
     if not plan['current']:
