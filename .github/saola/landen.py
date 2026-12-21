@@ -25,10 +25,31 @@ RUN = int(os.environ.get('GITHUB_RUN_ID', '0'))
 
 
 def codes(text):
-    parts = list(dict.fromkeys(re.split(r'[\s,;]+', text.strip(' ,;\t\r\n').upper()))) if text.strip(' ,;\t\r\n') else []
-    if any(v not in ISO for v in parts):
-        raise SystemExit('Gebruik alleen geldige tweelettercodes, bijvoorbeeld DK SE NO.')
-    return parts
+    valid, skipped = {}, {}
+    for pos, part in enumerate(re.findall(r'[^\s,;]+', text), 1):
+        cc = part.upper()
+        if part.isascii() and cc in ISO:
+            valid[cc] = None
+        else:
+            # Only echo short, harmless codes into public Markdown and runner commands.
+            label = cc if re.fullmatch(r'[A-Za-z0-9_-]{1,12}', part) else f'invoer {pos}'
+            skipped[label] = None
+    return list(valid), list(skipped)
+
+
+def report_skipped(skipped, requested):
+    labels = ', '.join(skipped[:50])
+    if len(skipped) > 50:
+        labels += f' en nog {len(skipped) - 50}'
+    print('::warning title=Landcodes overgeslagen::Ongeldige landcodes overgeslagen: ' + labels)
+    with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf8') as f:
+        print('## Overgeslagen invoer\n', file=f)
+        print('Ongeldige landcodes overgeslagen: ' + ', '.join(skipped) + '.\n', file=f)
+        print('Gebruik ISO-landcodes van twee letters, bijvoorbeeld SE voor Zweden.\n', file=f)
+        if requested:
+            print('Geldige codes voor controle: ' + ', '.join(requested) + '.', file=f)
+        else:
+            print('Geen geldige codes. De wachtrij is ongewijzigd.', file=f)
 
 
 def output(key, value):
@@ -83,7 +104,17 @@ def summary(state, title):
 
 
 def intake():
-    requested = codes(os.environ.get('LANDEN',''))
+    text = os.environ.get('LANDEN', '')
+    requested, skipped = codes(text)
+    # Only an empty field or a scheduled run should resume without a valid code.
+    if text.strip() and not requested and not skipped:
+        skipped = ['geen landcode tussen de scheidingstekens']
+    if skipped:
+        report_skipped(skipped, requested)
+        if not requested:
+            output('work', 'false')
+            output('save', 'false')
+            return
     state = last()
     # Dry runs have an independent index and cannot start or alter real work.
     if PROBE and requested:
