@@ -1,0 +1,134 @@
+name: SAOLA landenwachtrij
+run-name: ${{ inputs.controle && 'SAOLA planningsproef' || (github.event_name == 'schedule' && 'SAOLA wachtrij hervatten' || 'SAOLA nieuwe landen') }}
+on:
+  workflow_dispatch:
+    inputs:
+      landen:
+        description: 'Landcodes, bijvoorbeeld DK SE NO. Laat leeg om de wachtrij te hervatten.'
+        type: string
+        required: false
+      controle:
+        description: 'Alleen de planning testen. Geen echte aanvragen.'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '36 */2 * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: saola-country-queue-${{ inputs.controle && 'test' || 'work' }}
+  queue: max
+env:
+  CHECK_ONLY: ${{ inputs.controle && 'true' || 'false' }}
+  INDEX: ${{ inputs.controle && 'saola-proef' || 'saola-landen' }}
+  CHANNEL: monthly
+  SAOLA_TEST: '1'
+jobs:
+  landen:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sauldewulf-boop/wildlife-explorer-data'
+    runs-on: ubuntu-latest
+    environment: saola-scheduled-pilot
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: .github/saola/landen.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Wachtrij ophalen en landcodes controleren
+        id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANDEN: ${{ inputs.landen }}
+        run: python3 -B .github/saola/landen.py intake
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.list.outputs.save == 'true'
+        with:
+          name: ${{ env.INDEX }}-lijst
+          path: ${{ runner.temp }}/landen.json
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: steps.list.outputs.work == 'true'
+        with:
+          sparse-checkout: .github/saola
+          persist-credentials: false
+          path: full
+      - name: Vastgelegde omgeving controleren
+        if: steps.list.outputs.work == 'true'
+        shell: pwsh
+        env:
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: ./full/.github/saola/runtime.ps1 init
+      - name: Alle drie de ondertekende catalogussen controleren
+        if: steps.list.outputs.work == 'true'
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANDEN: ${{ inputs.landen }}
+        run: python3 -B .github/saola/landen.py select
+      - name: Controlepunt herstellen
+        if: steps.pick.outputs.cc != ''
+        shell: pwsh
+        env:
+          CC: ${{ steps.pick.outputs.cc }}
+          VERSION: ${{ steps.pick.outputs.version }}
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: ./full/.github/saola/landen-state.ps1 open
+      - name: Bestaande hulpmiddelen voor landpacks laden
+        if: steps.pick.outputs.cc != ''
+        run: bash full/.github/saola/dependencies.sh ${{ inputs.controle && 'verify' || 'acquire' }}
+      - name: Land voorbereiden en gegevens controleren
+        if: steps.pick.outputs.cc != ''
+        id: check
+        env:
+          CC: ${{ steps.pick.outputs.cc }}
+          SAOLA_GBIF_USERNAME: ${{ !inputs.controle && secrets.SAOLA_GBIF_USERNAME || '' }}
+          SAOLA_GBIF_PASSWORD: ${{ !inputs.controle && secrets.SAOLA_GBIF_PASSWORD || '' }}
+          WILDLIFE_GBIF_EMAIL: ${{ !inputs.controle && secrets.WILDLIFE_GBIF_EMAIL || '' }}
+          EBIRD_API_KEY: ${{ !inputs.controle && secrets.EBIRD_API_KEY || '' }}
+        run: python -B full/.github/saola/landen.py run
+      - name: Landgegevens bewaren
+        if: steps.pick.outputs.cc != ''
+        env:
+          CC: ${{ steps.pick.outputs.cc }}
+        run: python3 -B .github/saola/landen.py checkpoint
+      - name: Gegevens versleutelen
+        if: steps.pick.outputs.cc != ''
+        shell: pwsh
+        env:
+          CC: ${{ steps.pick.outputs.cc }}
+          VERSION: ${{ steps.pick.outputs.version }}
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: ./full/.github/saola/landen-state.ps1 seal
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.pick.outputs.cc != ''
+        with:
+          name: ${{ env.INDEX }}-data-${{ steps.pick.outputs.cc }}
+          path: ${{ runner.temp }}/data.enc
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
+          compression-level: 0
+      - name: Resultaten per land
+        if: steps.list.outputs.work == 'true'
+        id: summary
+        env:
+          CC: ${{ steps.pick.outputs.cc }}
+          RESULT: ${{ steps.check.outputs.status }}
+        run: python3 -B .github/saola/landen.py finish
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.list.outputs.work == 'true'
+        with:
+          name: ${{ env.INDEX }}-stand
+          path: ${{ runner.temp }}/landen.json
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
+      - name: Meld geblokkeerd land zonder rest van de wachtrij te stoppen
+        if: steps.summary.outputs.blocked == 'true'
+        run: |
+          echo '::error::Controle nodig. Bekijk de stap Land voorbereiden. De andere landen gaan automatisch verder.'
+          exit 1
