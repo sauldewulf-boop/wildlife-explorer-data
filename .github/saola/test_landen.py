@@ -34,8 +34,15 @@ class IntakeTest(unittest.TestCase):
         self.assertIn('overgeslagen: SW.', self.summary.read_text(encoding='utf8'))
         with patch.object(landen, 'catalogues', return_value={'DE'}):
             landen.select()
-        self.assertIn('cc=NO', self.output.read_text(encoding='utf8'))
+        self.assertIn('matrix=["NO","FI","IS"]', self.output.read_text(encoding='utf8'))
         self.assertEqual(json.loads(self.index.read_bytes())['DE']['status'], 'bestaat al')
+
+    def test_four_countries_and_existing_are_skipped(self):
+        self.submit('BJ BF CV CI GM GH GN GW')
+        with patch.object(landen, 'catalogues', return_value={'GM'}):
+            landen.select()
+        self.assertIn('matrix=["BJ","BF","CV","CI"]', self.output.read_text(encoding='utf8'))
+        self.assertEqual(json.loads(self.index.read_bytes())['GM']['status'], 'bestaat al')
 
     def test_invalid_only_does_not_resume_or_save(self):
         self.assertEqual(self.submit('SW ZZ'), ['work=false', 'save=false'])
@@ -71,6 +78,42 @@ class IntakeTest(unittest.TestCase):
     def test_separator_only_does_not_resume(self):
         self.assertEqual(self.submit(' ,; '), ['work=false', 'save=false'])
         self.last.assert_not_called()
+
+
+class RecoveryTest(unittest.TestCase):
+    def test_completed_status_wins_over_newer_artifact_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            state={'BJ': {'version':'2026.12.27.addbj1','status':'GBIF','run':42,'tries':1}}
+            def api(path):
+                suffix='stand' if 'stand' in path else 'lijst'
+                return {'artifacts':[{'id':10 if suffix=='stand' else 20,'expired':False,
+                    'name':landen.PREFIX+'-'+suffix,'workflow_run':{'id':42,'head_branch':'main'}}]}
+            def fetch(run,name,folder):
+                self.assertEqual(name,landen.PREFIX+'-stand')
+                folder.mkdir()
+                (folder/'landen.json').write_text(json.dumps(state))
+            with patch.object(landen,'BASE',base), patch.object(landen,'api',side_effect=api), \
+                    patch.object(landen,'fetch',side_effect=fetch), patch.object(landen,'RUN',43):
+                self.assertEqual(landen.last(),state)
+
+    def test_partial_results_preserve_untouched_countries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            state={cc:{'version':'2026.12.27.add'+cc.lower()+'1','status':'wacht'} for cc in ('BJ','BF','CV','CI')}
+            names=[landen.PREFIX+'-data-BJ',landen.PREFIX+'-result-BJ',landen.PREFIX+'-data-BF']
+            def fetch(run,name,folder):
+                cc=name[-2:]
+                folder.mkdir()
+                row=dict(state[cc],status='GBIF',run=42,tries=1)
+                (folder/'result.json').write_text(json.dumps({'country':cc,'row':row}))
+            with patch.object(landen,'BASE',base), patch.object(landen,'fetch',side_effect=fetch), \
+                    patch.object(landen,'api',return_value={'artifacts':[{'name':n,'expired':False} for n in names]}):
+                result=landen.recover(42,state)
+            self.assertEqual(list(result),['CV','CI','BJ','BF'])
+            self.assertEqual(result['BJ']['tries'],1)
+            self.assertEqual(result['BF']['run'],42)
+            self.assertEqual(result['CV']['status'],'wacht')
 
 
 if __name__ == '__main__':

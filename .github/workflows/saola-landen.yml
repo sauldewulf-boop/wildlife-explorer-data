@@ -25,11 +25,15 @@ env:
   CHANNEL: monthly
   SAOLA_TEST: '1'
 jobs:
-  landen:
+  planning:
     if: github.ref == 'refs/heads/main' && github.repository == 'sauldewulf-boop/wildlife-explorer-data'
     runs-on: ubuntu-latest
     environment: saola-scheduled-pilot
-    timeout-minutes: 115
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+      work: ${{ steps.pick.outputs.work }}
+      planned: ${{ steps.list.outputs.work }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -69,66 +73,113 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LANDEN: ${{ inputs.landen }}
         run: python3 -B .github/saola/landen.py select
-      - name: Controlepunt herstellen
-        if: steps.pick.outputs.cc != ''
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.list.outputs.work == 'true'
+        with:
+          name: ${{ env.INDEX }}-plan
+          path: ${{ runner.temp }}/landen.json
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
+  landen:
+    needs: planning
+    if: needs.planning.outputs.work == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        cc: ${{ fromJSON(needs.planning.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    environment: saola-scheduled-pilot
+    timeout-minutes: 115
+    env:
+      CC: ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: .github/saola
+          persist-credentials: false
+          path: full
+      - name: Vastgelegde omgeving controleren
         shell: pwsh
         env:
-          CC: ${{ steps.pick.outputs.cc }}
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: ./full/.github/saola/runtime.ps1 init
+      - name: Geselecteerd land en controlepunt ophalen
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B full/.github/saola/landen.py prepare
+      - name: Controlepunt herstellen
+        shell: pwsh
+        env:
           VERSION: ${{ steps.pick.outputs.version }}
           SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
         run: ./full/.github/saola/landen-state.ps1 open
       - name: Bestaande hulpmiddelen voor landpacks laden
-        if: steps.pick.outputs.cc != ''
         run: bash full/.github/saola/dependencies.sh ${{ inputs.controle && 'verify' || 'acquire' }}
       - name: Land voorbereiden en gegevens controleren
-        if: steps.pick.outputs.cc != ''
         id: check
         env:
-          CC: ${{ steps.pick.outputs.cc }}
           SAOLA_GBIF_USERNAME: ${{ !inputs.controle && secrets.SAOLA_GBIF_USERNAME || '' }}
           SAOLA_GBIF_PASSWORD: ${{ !inputs.controle && secrets.SAOLA_GBIF_PASSWORD || '' }}
           WILDLIFE_GBIF_EMAIL: ${{ !inputs.controle && secrets.WILDLIFE_GBIF_EMAIL || '' }}
           EBIRD_API_KEY: ${{ !inputs.controle && secrets.EBIRD_API_KEY || '' }}
         run: python -B full/.github/saola/landen.py run
       - name: Landgegevens bewaren
-        if: steps.pick.outputs.cc != ''
-        env:
-          CC: ${{ steps.pick.outputs.cc }}
-        run: python3 -B .github/saola/landen.py checkpoint
+        run: python3 -B full/.github/saola/landen.py checkpoint
       - name: Gegevens versleutelen
-        if: steps.pick.outputs.cc != ''
         shell: pwsh
         env:
-          CC: ${{ steps.pick.outputs.cc }}
           VERSION: ${{ steps.pick.outputs.version }}
           SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
         run: ./full/.github/saola/landen-state.ps1 seal
+      - name: Landresultaat vastleggen
+        env:
+          RESULT: ${{ steps.check.outputs.status }}
+        run: python3 -B full/.github/saola/landen.py receipt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: steps.pick.outputs.cc != ''
         with:
-          name: ${{ env.INDEX }}-data-${{ steps.pick.outputs.cc }}
-          path: ${{ runner.temp }}/data.enc
+          name: ${{ env.INDEX }}-data-${{ matrix.cc }}
+          path: |
+            ${{ runner.temp }}/data.enc
+            ${{ runner.temp }}/result.json
           retention-days: 90
           if-no-files-found: error
           overwrite: true
           compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ env.INDEX }}-result-${{ matrix.cc }}
+          path: ${{ runner.temp }}/result.json
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
+  resultaten:
+    needs: [planning, landen]
+    if: always() && needs.planning.result == 'success' && needs.planning.outputs.planned == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: .github/saola/landen.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Resultaten per land
-        if: steps.list.outputs.work == 'true'
         id: summary
         env:
-          CC: ${{ steps.pick.outputs.cc }}
-          RESULT: ${{ steps.check.outputs.status }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 -B .github/saola/landen.py finish
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: steps.list.outputs.work == 'true'
         with:
           name: ${{ env.INDEX }}-stand
           path: ${{ runner.temp }}/landen.json
           retention-days: 90
           if-no-files-found: error
           overwrite: true
-      - name: Meld geblokkeerd land zonder rest van de wachtrij te stoppen
-        if: steps.summary.outputs.blocked == 'true'
+      - name: Meld geblokkeerde landen of runnerfouten
+        if: steps.summary.outputs.blocked == 'true' || needs.landen.result == 'failure' || needs.landen.result == 'cancelled'
         run: |
-          echo '::error::Controle nodig. Bekijk de stap Land voorbereiden. De andere landen gaan automatisch verder.'
+          echo '::error::Controle nodig. Bekijk de betreffende landjob. Andere landen gaan automatisch verder.'
           exit 1

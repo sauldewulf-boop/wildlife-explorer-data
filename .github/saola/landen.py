@@ -77,10 +77,10 @@ def last():
             run = a['workflow_run']['id']
             if (not a['expired'] and run != RUN and a['workflow_run']['head_branch']=='main'
                     and a['name']==name):
-                candidates.append((a['id'],run,name))
+                candidates.append((run, suffix == 'stand', name))
     if not candidates:
         return {}
-    _, run, name = max(candidates)
+    run, finished, name = max(candidates)
     fetch(run,name,BASE/'previous')
     state = json.loads((BASE/'previous/landen.json').read_bytes())
     for cc, item in state.items():
@@ -88,6 +88,8 @@ def last():
                 or not re.fullmatch(r'\d{4}\.\d{2}\.\d{2}\.add'+cc.lower()+'1',item['version'])
                 or type(item.get('run',0)) != int):
             raise SystemExit('Ongeldige opgeslagen status')
+    if not finished:
+        state = recover(run, state)
     print('Wachtrij hersteld uit run',run)
     return state
 
@@ -158,17 +160,27 @@ def select():
             row['status']='bestaat al'
         elif cc in ('US','CN') or any(r.startswith(cc+'-') for r in existing):
             row['status']='regiopacks'
-    code = next((cc for cc,row in state.items() if row['status'] in ACTIVE),None)
-    if PROBE and not code and state and not os.getenv('LANDEN','').strip():
-        code = next((cc for cc,row in state.items() if row['status']=='proef geslaagd'),None)
-    output('cc',code or '')
-    if code:
-        row=state[code]
-        output('version',row['version'])
-        if row.get('run'):
-            fetch(row['run'],PREFIX+'-data-'+code,BASE/'prior')
-            print('Versleutelde landgegevens opgehaald voor',code)
+    selected = [cc for cc,row in state.items() if row['status'] in ACTIVE][:4]
+    if PROBE and not selected and not os.getenv('LANDEN','').strip():
+        selected = [cc for cc,row in state.items() if row['status']=='proef geslaagd'][:4]
+    output('matrix',json.dumps(selected, separators=(',',':')))
+    output('work',str(bool(selected)).lower())
     INDEX.write_text(json.dumps(state),encoding='utf8')
+
+
+def prepare():
+    fetch(RUN,PREFIX+'-plan',BASE)
+    cc=os.environ['CC']
+    state=json.loads(INDEX.read_bytes())
+    row=state[cc]
+    if row['status'] not in ACTIVE and not (PROBE and row['status']=='proef geslaagd'):
+        raise SystemExit('Land is niet actief')
+    if cc in catalogues():
+        raise SystemExit('Land inmiddels gepubliceerd; volgende ronde slaat het over')
+    output('version',row['version'])
+    if row.get('run'):
+        fetch(row['run'],PREFIX+'-data-'+cc,BASE/'prior')
+        print('Versleutelde landgegevens opgehaald voor',cc)
 
 
 def run():
@@ -207,21 +219,56 @@ def checkpoint():
                         z.write(path,rel.as_posix())
 
 
-def finish():
-    state=json.loads(INDEX.read_bytes())
-    cc=os.environ.get('CC','')
-    if cc:
-        row=state.pop(cc)
-        status=os.environ['RESULT']
-        if status not in STATUSES:
-            raise SystemExit('Ongeldig resultaat')
-        row.update(status=status,run=RUN,tries=row.get('tries',0)+1)
+def receipt():
+    cc=os.environ['CC']
+    status=os.environ['RESULT']
+    if status not in STATUSES:
+        raise SystemExit('Ongeldig resultaat')
+    row=json.loads(INDEX.read_bytes())[cc]
+    updated=dict(row,status=status,run=RUN,tries=row.get('tries',0)+1)
+    (BASE/'result.json').write_text(json.dumps({'country':cc,'row':updated}),encoding='utf8')
+
+
+def recover(run, state):
+    artifacts=api(f'actions/runs/{run}/artifacts?per_page=100')['artifacts']
+    names={a['name'] for a in artifacts if not a['expired']}
+    if PREFIX+'-plan' in names:
+        folder=BASE/f'plan-{run}'
+        fetch(run,PREFIX+'-plan',folder)
+        state=json.loads((folder/'landen.json').read_bytes())
+    for cc in list(state):
+        data=PREFIX+'-data-'+cc
+        result=PREFIX+'-result-'+cc
+        if data not in names:
+            continue
+        # Normally only the small receipt is downloaded. If upload of the
+        # separate receipt failed, recover it from the checkpoint artifact.
+        folder=BASE/f'result-{run}-{cc}'
+        fetch(run,result if result in names else data,folder)
+        path=folder/'result.json'
+        if not path.exists():
+            raise SystemExit(f'Controlepunt zonder resultaat voor {cc}; handmatige controle nodig')
+        saved=json.loads(path.read_bytes())
+        row=saved['row']
+        previous=state[cc]
+        if (saved['country']!=cc or row['run']!=run or row['version']!=previous['version']
+                or row['status'] not in STATUSES or row['tries']!=previous.get('tries',0)+1):
+            raise SystemExit('Onverwacht landresultaat')
+        state.pop(cc)
         state[cc]=row
+    return state
+
+
+def finish():
+    fetch(RUN,PREFIX+'-plan',BASE/'finish')
+    state=json.loads((BASE/'finish/landen.json').read_bytes())
+    state=recover(RUN,state)
     INDEX.write_text(json.dumps(state),encoding='utf8')
     summary(state,'Proef zonder aanvragen' if PROBE else 'SAOLA-landen')
-    if cc and status=='controle nodig':
+    if any(row['run']==RUN and row['status']=='controle nodig' for row in state.values() if 'run' in row):
         output('blocked','true')
 
 
 if __name__=='__main__':
-    dict(intake=intake, select=select, run=run, checkpoint=checkpoint, finish=finish)[sys.argv[1]]()
+    dict(intake=intake, select=select, prepare=prepare, run=run, checkpoint=checkpoint,
+         receipt=receipt, finish=finish)[sys.argv[1]]()
