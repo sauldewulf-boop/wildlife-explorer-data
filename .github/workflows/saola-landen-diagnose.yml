@@ -1,0 +1,48 @@
+name: SAOLA landencontrole diagnose
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sauldewulf-boop/wildlife-explorer-data'
+    runs-on: ubuntu-latest
+    environment: saola-scheduled-pilot
+    timeout-minutes: 20
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        include:
+          - cc: BJ
+            run: '52358867497'
+          - cc: GH
+            run: '52358873853'
+          - cc: ML
+            run: '52384793370'
+    env:
+      CC: ${{ matrix.cc }}
+      CHECK_ONLY: 'false'
+      CHANNEL: monthly
+      SAOLA_TEST: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: .github/saola
+          persist-credentials: false
+          path: full
+      - name: Controlepunt ophalen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ matrix.run }}
+        run: gh run download "$SOURCE_RUN" -R sauldewulf-boop/wildlife-explorer-data -n "saola-landen-data-$CC" -D "$RUNNER_TEMP/prior"
+      - name: Controlepunt veilig herstellen
+        shell: pwsh
+        env:
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: |
+          $env:VERSION = '2026.12.27.add' + $env:CC.ToLowerInvariant() + '1'
+          ./full/.github/saola/landen-state.ps1 open
+      - name: Taxonomiecontrole samenvatten
+        run: python3 -B full/.github/saola/diagnose-country.py
