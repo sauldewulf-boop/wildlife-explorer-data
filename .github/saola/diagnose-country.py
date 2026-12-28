@@ -41,10 +41,18 @@ def main():
             elif filename == 'taxonomy-label-review.json':
                 issues = value.get('blockers', [])
                 print('canonical taxonomy:', len(issues), 'issues')
-                for item in issues[:60]:
+                mapping_path = path.with_name('taxonomy-report.json')
+                mappings = json.loads(mapping_path.read_bytes()).get('mappings', []) if mapping_path.exists() else []
+                by_id = collections.defaultdict(list)
+                for mapping in mappings:
+                    key = str(mapping.get('source_key', ''))
+                    if re.fullmatch(r'[A-Za-z0-9]{1,16}', key):
+                        by_id[mapping.get('species_id')].append(key + ':' + name(mapping.get('source_name')))
+                for item in issues[:80]:
                     code = item.get('code', '')
                     if re.fullmatch(r'[a-z_]{1,60}', code):
-                        print(code, name(item.get('scientific_name', '')))
+                        candidates = [name(x) for x in item.get('candidates', [])]
+                        print(code, name(item.get('scientific_name', '')), 'source', '; '.join(by_id[item.get('species_id')]), 'candidates', '; '.join(candidates))
             else:
                 print('unresolved:', name(value.get('name')), reason(value.get('error')))
 

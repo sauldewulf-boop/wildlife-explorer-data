@@ -33,6 +33,43 @@ def validate(code, version, catalogue):
         raise ValueError('not a new country')
 
 
+WEST_AFRICA = frozenset('BJ BF CV CI GH GN GW LR ML MR NE NG SN SL TG'.split())
+
+def install_west_africa_review(code):
+    """Reuse only existing exact, non-historical nomenclatural decisions.
+
+    Regional concept/alias exceptions and decisions about species splits still
+    require country-specific review. The normal national source audit and
+    canonical gate continue to check archive hashes, weights and identities.
+    """
+    if code not in WEST_AFRICA:
+        return
+    import national_source
+    import expansion_taxonomy
+    from build_and_publish_v14 import bootstrap_country_meta
+    from canonical_taxonomy import norm, reference
+
+    pack_id = bootstrap_country_meta(code)['id']
+    taxa, _, policy, *_ = reference()
+    rules = {}
+    for (key, source), target in expansion_taxonomy.mappings(code).items():
+        # A matching species epithet covers reviewed genus changes, not a
+        # historical split, lump or transfer of a regional identity decision.
+        if (norm(source).split()[-1] == norm(target).split()[-1]
+                and norm(target) in taxa and norm(source) not in policy['review']
+                and norm(target) not in policy['review']):
+            rules[key, source] = target
+    expansion_taxonomy.PACKS[pack_id] = code
+    previous = national_source.decision_rules
+
+    def decision_rules(country, candidate):
+        if country == code and candidate == pack_id:
+            return rules
+        return previous(country, candidate)
+
+    national_source.decision_rules = decision_rules
+
+
 def stage(code, version, catalogue, plan):
     # The checkpoint contains only data. Load code exclusively from pinned inputs.
     work = ROOT
@@ -48,6 +85,7 @@ def stage(code, version, catalogue, plan):
     import preview_publication
     import request_ebird_grid_summary as gbif
     import update_all_country_packs as updater
+    install_west_africa_review(code)
 
     def preview(channel):
         if channel != 'preview':
@@ -179,7 +217,13 @@ def main():
             print(f'DATA_OK {code} {key} photos={count} country_review_required=true')
         return rc
     except Exception as error:
-        print('BLOCKED', code if re.fullmatch('[A-Z]{2}', code) else '-', category(phase, error))
+        reason = category(phase, error)
+        print('BLOCKED', code if re.fullmatch('[A-Z]{2}', code) else '-', reason)
+        if reason == 'taxonomy':
+            try:
+                runpy.run_path(str(Path(__file__).with_name('diagnose-country.py')), run_name='__main__')
+            except Exception:
+                print('Taxonomy diagnostics unavailable')
         return 2
 
 
