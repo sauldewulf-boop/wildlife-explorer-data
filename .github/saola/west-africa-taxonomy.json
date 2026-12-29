@@ -1,0 +1,349 @@
+{
+  "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+  "rules": [
+    {
+      "key": "39FSP",
+      "source": "Emberiza cabanisi",
+      "target": "Fringillaria cabanisi",
+      "evidence": "AviList v2026 and Avibase 45059BE8 explicitly identify Emberiza cabanisi"
+    },
+    {
+      "key": "39FT3",
+      "source": "Emberiza flaviventris",
+      "target": "Fringillaria flaviventris",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "3BFM3",
+      "source": "Erythropygia leucosticta",
+      "target": "Tychaedon leucosticta",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "3F4BB",
+      "source": "Galerella sanguinea",
+      "target": "Herpestes sanguineus",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "43DZF",
+      "source": "Milvus aegyptius",
+      "target": "Milvus migrans",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "44Q5K",
+      "source": "Muscicapa caerulescens",
+      "target": "Fraseria caerulescens",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "44Q5M",
+      "source": "Muscicapa comitata",
+      "target": "Bradornis comitatus",
+      "evidence": "IOC taxonomic updates and AviList v2026 identify Dusky-blue Flycatcher; Avibase Clements 2015/2016 crosswalk"
+    },
+    {
+      "key": "44Q5Z",
+      "source": "Muscicapa olivascens",
+      "target": "Fraseria olivascens",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "44Q68",
+      "source": "Muscicapa tessmanni",
+      "target": "Fraseria tessmanni",
+      "evidence": "Clements August 2016 genus transfer and Avibase 6A0D9212"
+    },
+    {
+      "key": "44Q69",
+      "source": "Muscicapa ussheri",
+      "target": "Artomyias ussheri",
+      "evidence": "AviList v2026 proposal 2025-0157, explicit Muscicapa to Artomyias genus transfer"
+    },
+    {
+      "key": "452WL",
+      "source": "Myioparus griseigularis",
+      "target": "Fraseria griseigularis",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "452WM",
+      "source": "Myioparus plumbeus",
+      "target": "Fraseria plumbea",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "477J5",
+      "source": "Nesocharis capistrata",
+      "target": "Delacourella capistrata",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "48X7T",
+      "source": "Oenanthe heuglini",
+      "target": "Oenanthe heuglinii",
+      "evidence": "AviList v2026 spelling and Avibase 6ADB636C lists Oenanthe heuglini"
+    },
+    {
+      "key": "4GKQG",
+      "source": "Phoeniculus castaneiceps",
+      "target": "Rhinopomastus castaneiceps",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "4JYVL",
+      "source": "Platysteira hormophora",
+      "target": "Dyaphorophyia hormophora",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "4KH9K",
+      "source": "Ploceus superciliosus",
+      "target": "Pachyphantes superciliosus",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "4NJHL",
+      "source": "Pseudalethe poliocephala",
+      "target": "Chamaetylas poliocephala",
+      "evidence": "BirdLife factsheet and Clements August 2018 genus correction from Pseudalethe"
+    },
+    {
+      "key": "5ZZR9",
+      "source": "Coracina azurea",
+      "target": "Cyanograucalus azureus",
+      "evidence": "Avibase DCFBF7FD lists Coracina azurea synonym"
+    },
+    {
+      "key": "6LL2K",
+      "source": "Heliolais erythropterus",
+      "target": "Prinia erythroptera",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "6QMND",
+      "source": "Lonchura fringilloides",
+      "target": "Spermestes fringilloides",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "6QMNK",
+      "source": "Lonchura bicolor",
+      "target": "Spermestes bicolor",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "6QQ3C",
+      "source": "Lybius bidentatus",
+      "target": "Pogonornis bidentatus",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "72224",
+      "source": "Lepus victoriae",
+      "target": "Lepus microtis",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "79QJV",
+      "source": "Sasia africana",
+      "target": "Verreauxia africana",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "7C795",
+      "source": "Thamnolaea coronata",
+      "target": "Thamnolaea cinnamomeiventris",
+      "evidence": "AviList v2026 subspecies Thamnolaea cinnamomeiventris coronata; protonym Thamnolaea coronata"
+    },
+    {
+      "key": "7X3JF",
+      "source": "Trachyphonus purpuratus",
+      "target": "Trachylaemus purpuratus",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "CP2JM",
+      "source": "Ketupa poensis",
+      "target": "Ketupa poensis",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "CP96P",
+      "source": "Paragallinula angulata",
+      "target": "Paragallinula angulata",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "CPCMK",
+      "source": "Porphyrio madagascariensis",
+      "target": "Porphyrio porphyrio",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "CPZZL",
+      "source": "Ardea ibis",
+      "target": "Ardea ibis",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "CTSPM",
+      "source": "Buteo bannermani",
+      "target": "Buteo buteo",
+      "evidence": "AviList v2026 subspecies Buteo buteo bannermani"
+    },
+    {
+      "key": "D5KCG",
+      "source": "Ardenna gravis",
+      "target": "Ardenna gravis",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "DD8ST",
+      "source": "Hydrobates jabejabe",
+      "target": "Hydrobates jabejabe",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "DDBNY",
+      "source": "Curruca conspicillata",
+      "target": "Curruca conspicillata",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "KZCXL",
+      "source": "Phataginus tetradactyla",
+      "target": "Phataginus tetradactylus",
+      "evidence": "MDD 2.5 Black-bellied Pangolin, nominotypical epithet tetradactylus"
+    },
+    {
+      "key": "KZCXM",
+      "source": "Phataginus tricuspis",
+      "target": "Phataginus tricuspis",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "L7YS6",
+      "source": "Alcelaphus major",
+      "target": "Alcelaphus buselaphus",
+      "evidence": "MDD 2.5 taxonomy notes explicitly include former species major"
+    },
+    {
+      "key": "PLPHT",
+      "source": "Kobus defassa",
+      "target": "Kobus ellipsiprymnus",
+      "evidence": "MDD 2.5 taxonomy notes explicitly include former species defassa"
+    },
+    {
+      "key": "Q5VVG",
+      "source": "Lanius corvinus",
+      "target": "Corvinella corvina",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "Q8MF",
+      "source": "Camaroptera brevicaudata",
+      "target": "Camaroptera brachyura",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "QD72X",
+      "source": "Lupulella adustus",
+      "target": "Lupulella adusta",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "QSPK",
+      "source": "Caprimulgus nigriscapularis",
+      "target": "Caprimulgus pectoralis",
+      "evidence": "AviList v2026 subspecies Caprimulgus pectoralis nigriscapularis; protonym Caprimulgus nigriscapularis"
+    },
+    {
+      "key": "QV5SL",
+      "source": "Melaniparus funereus",
+      "target": "Melaniparus funereus",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "SDRN",
+      "source": "Cephalophus niger",
+      "target": "Cephalophorus niger",
+      "evidence": "MDD 2.5 notes document transfer from Cephalophus"
+    },
+    {
+      "key": "SDRS",
+      "source": "Cephalophus rufilatus",
+      "target": "Cephalophorus rufilatus",
+      "evidence": "MDD 2.5 notes document transfer from Cephalophus"
+    },
+    {
+      "key": "THP73",
+      "source": "Tragelaphus gratus",
+      "target": "Tragelaphus spekii",
+      "evidence": "MDD 2.5 notes explicitly include former species gratus"
+    },
+    {
+      "key": "THYSD",
+      "source": "Syncerus brachyceros",
+      "target": "Syncerus caffer",
+      "evidence": "MDD 2.5 notes explicitly include former species brachyceros"
+    },
+    {
+      "key": "TMWL",
+      "source": "Charadrius alexandrinus",
+      "target": "Anarhynchus alexandrinus",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "XBFS",
+      "source": "Columba larvata",
+      "target": "Aplopelia larvata",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "Y9BQ",
+      "source": "Coracina pectoralis",
+      "target": "Ceblepyris pectoralis",
+      "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "YW5H",
+      "source": "Cossypha polioptera",
+      "target": "Sheppardia polioptera",
+      "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    }
+  ],
+  "held": [
+    {
+      "key": "34GHX",
+      "source": "Delichon urbicum",
+      "reason": "source alias links distinct reference species; source concept unresolved in the pinned reference"
+    },
+    {
+      "key": "3F6VX",
+      "source": "Gallinula chloropus",
+      "reason": "source alias links distinct reference species; source concept unresolved in the pinned reference"
+    },
+    {
+      "key": "44Q67",
+      "source": "Muscicapa striata",
+      "reason": "historical concept review; source concept unresolved in the pinned reference"
+    },
+    {
+      "key": "77ZVD",
+      "source": "Psalidoprocne nitens",
+      "reason": "historical concept review; source concept unresolved in the pinned reference"
+    },
+    {
+      "key": "PYXH",
+      "source": "Calonectris diomedea",
+      "reason": "source alias links distinct reference species; source concept unresolved in the pinned reference"
+    },
+    {
+      "key": "TNPZM",
+      "source": "Tringa semipalmata",
+      "reason": "historical concept review; source concept unresolved in the pinned reference"
+    }
+  ]
+}

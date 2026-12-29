@@ -88,9 +88,27 @@ class RecoveryTest(unittest.TestCase):
             def api(path):
                 suffix='stand' if 'stand' in path else 'lijst'
                 return {'artifacts':[{'id':10 if suffix=='stand' else 20,'expired':False,
-                    'name':landen.PREFIX+'-'+suffix,'workflow_run':{'id':42,'head_branch':'main'}}]}
+                    'name':landen.PREFIX+'-'+suffix,'created_at':'2026-12-27T00:01:00Z' if suffix=='stand' else '2026-12-27T00:00:00Z','workflow_run':{'id':42,'head_branch':'main'}}]}
             def fetch(run,name,folder):
                 self.assertEqual(name,landen.PREFIX+'-stand')
+                folder.mkdir()
+                (folder/'landen.json').write_text(json.dumps(state))
+            with patch.object(landen,'BASE',base), patch.object(landen,'api',side_effect=api), \
+                    patch.object(landen,'fetch',side_effect=fetch), patch.object(landen,'RUN',43):
+                self.assertEqual(landen.last(),state)
+
+    def test_run_execution_order_not_dispatch_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            state={'BJ': {'version':'2026.12.27.addbj1','status':'GBIF','run':41,'tries':2}}
+            def api(path):
+                if 'stand' not in path:
+                    return {'artifacts': []}
+                return {'artifacts':[{'name':landen.PREFIX+'-stand','expired':False,
+                    'created_at':created,'workflow_run':{'id':run,'head_branch':'main'}}
+                    for run,created in [(42,'2026-12-27T00:01:00Z'),(41,'2026-12-27T00:02:00Z')]]}
+            def fetch(run,name,folder):
+                self.assertEqual(run,41)
                 folder.mkdir()
                 (folder/'landen.json').write_text(json.dumps(state))
             with patch.object(landen,'BASE',base), patch.object(landen,'api',side_effect=api), \

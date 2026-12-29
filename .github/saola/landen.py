@@ -70,17 +70,20 @@ def fetch(run, name, folder):
 
 
 def last():
-    candidates = []
+    candidates = {}
     for suffix in ('lijst', 'stand'):
         name = f'{PREFIX}-{suffix}'
         for a in api(f'actions/artifacts?name={name}&per_page=10')['artifacts']:
             run = a['workflow_run']['id']
             if (not a['expired'] and run != RUN and a['workflow_run']['head_branch']=='main'
                     and a['name']==name):
-                candidates.append((run, suffix == 'stand', name))
+                created = a['created_at']
+                previous = candidates.get(run)
+                if previous is None or suffix == 'stand':
+                    candidates[run] = (created, run, suffix == 'stand', name)
     if not candidates:
         return {}
-    run, finished, name = max(candidates)
+    _, run, finished, name = max(candidates.values())
     fetch(run,name,BASE/'previous')
     state = json.loads((BASE/'previous/landen.json').read_bytes())
     for cc, item in state.items():

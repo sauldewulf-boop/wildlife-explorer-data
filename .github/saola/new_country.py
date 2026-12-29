@@ -1,6 +1,7 @@
 """Prepare one new country in an isolated runtime. No publishing or signing."""
 import argparse
 import base64
+import hashlib
 from contextlib import chdir, closing, redirect_stderr, redirect_stdout
 from datetime import date
 import json
@@ -59,7 +60,24 @@ def install_west_africa_review(code):
                 and norm(target) in taxa and norm(source) not in policy['review']
                 and norm(target) not in policy['review']):
             rules[key, source] = target
+    manifest_path = Path(__file__).with_name('west-africa-taxonomy.json')
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes)
+    if manifest['reference_sha256'] != reference()[-1]:
+        raise ValueError('West Africa taxonomy reference changed; review decisions again')
+    for item in manifest['rules']:
+        target = norm(item['target'])
+        if target not in taxa or target in policy['review'] or norm(item['source']) in policy['review']:
+            raise ValueError('West Africa taxonomy decision no longer matches approved reference')
+        rules[item['key'], item['source']] = item['target']
+    holds = {(item['key'],item['source']):item['reason'] for item in manifest['held']}
+    for pair in holds:
+        rules.pop(pair,None)
     expansion_taxonomy.PACKS[pack_id] = code
+    expansion_taxonomy.HOLD[code] = holds
+    # Force source reconciliation from the preserved original archive whenever
+    # the exact decision manifest changes, including on an existing checkpoint.
+    national_source.POLICY += '-wa-' + hashlib.sha256(manifest_bytes).hexdigest()[:16]
     previous = national_source.decision_rules
 
     def decision_rules(country, candidate):
