@@ -87,6 +87,65 @@ def install_west_africa_review(code):
 
     national_source.decision_rules = decision_rules
 
+    if code == 'CI':
+        install_ivory_coast_buffalo_merge(national_source, rules)
+
+
+def install_ivory_coast_buffalo_merge(national_source, rules):
+    """Both CoL buffalo taxa are synonyms of the same MDD species in this scope.
+
+    If the accepted-name row is absent, keep a single original source key so the
+    normal reconciliation can assign the accepted name and validate all counts.
+    """
+    import zipfile
+    from collections import Counter
+
+    representative = ('THYSD', 'Syncerus brachyceros')
+    synonym = ('THYTX', 'Syncerus nanus')
+    if rules.get(representative) != 'Syncerus caffer' or rules.get(synonym) != 'Syncerus caffer':
+        raise ValueError('Ivory Coast buffalo equivalence requires the reviewed MDD mapping')
+    national_source.POLICY += '-ci-buffalo-v1'
+    original = national_source.curate
+
+    def curate(archive, state):
+        report = original(archive, state)
+        if state['country_code'] != 'CI':
+            raise ValueError('Unexpected Ivory Coast buffalo review scope')
+        with zipfile.ZipFile(archive) as source:
+            member, = source.namelist()
+            with source.open(member) as stream:
+                rows = national_source.rows(stream)
+                next(rows)
+                found = {pair for pair, *_ in rows if pair in (representative, synonym)}
+            if found != {representative, synonym}:
+                return report
+            temporary = archive.with_suffix('.buffalo-reviewing')
+            counts = Counter(report['counts'])
+            moved = 0
+            with source.open(member) as stream, zipfile.ZipFile(temporary, 'w', zipfile.ZIP_DEFLATED) as output, output.open(member, 'w') as destination:
+                rows = national_source.rows(stream)
+                destination.write(next(rows))
+                for pair, weight, fields, k, n in rows:
+                    if pair == synonym:
+                        fields[k] = representative[0].encode()
+                        fields[n] = representative[1].encode()
+                        moved += weight
+                    destination.write(b'\t'.join(fields))
+        assert moved > 0 and counts.pop(synonym[0]) == moved
+        counts[representative[0]] += moved
+        assert sum(counts.values()) == sum(report['counts'].values())
+        temporary.replace(archive)
+        report['counts'] = dict(counts)
+        report['merged']['Syncerus nanus -> Syncerus brachyceros (MDD Syncerus caffer)'] = moved
+        report['filtered'] = national_source.digest(archive)
+        audit = archive.with_name('national-source.json')
+        pending = audit.with_suffix('.tmp')
+        pending.write_text(json.dumps(report, indent=2), encoding='utf8')
+        pending.replace(audit)
+        return report
+
+    national_source.curate = curate
+
 
 def stage(code, version, catalogue, plan):
     # The checkpoint contains only data. Load code exclusively from pinned inputs.
