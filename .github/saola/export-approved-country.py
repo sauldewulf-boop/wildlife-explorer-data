@@ -13,7 +13,7 @@ def fetch():
     if proof['country']!=CC or row['run']!=SOURCE_RUN or row['version']!=VERSION or row['status']!='klaar voor landcontrole':raise SystemExit('Country is not independently validated')
 
 def pack():
-    stage_root=landen.ROOT/landen.DATA/'gbif_bulk/country_summary_updates'/VERSION
+    stage_root=landen.ROOT/landen.DATA/'generated/gbif_bulk/country_summary_updates'/VERSION
     stages=list(stage_root.glob('*/validated.json'))
     if len(stages)!=1:raise SystemExit('Unique validated country stage required')
     stage=stages[0].parent;records=list(stage.glob('*_1y.json'))
@@ -39,3 +39,4 @@ def pack():
     print('Exact validated country stage prepared',CC,VERSION,archive.stat().st_size)
 
 if __name__=='__main__': {'fetch':fetch,'pack':pack}[sys.argv[1]]()
+
