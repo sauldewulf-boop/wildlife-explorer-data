@@ -1,0 +1,96 @@
+name: SAOLA goedgekeurde West-Afrikaanse landen overdragen
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sauldewulf-boop/wildlife-explorer-data'
+    runs-on: ubuntu-latest
+    environment: saola-scheduled-pilot
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        include:
+          - cc: BF
+            run: '52942858959'
+            version: '2026.12.27.addbf1'
+          - cc: BJ
+            run: '52942854740'
+            version: '2026.12.27.addbj1'
+          - cc: CV
+            run: '52416977190'
+            version: '2026.12.27.addcv1'
+          - cc: GH
+            run: '52942858959'
+            version: '2026.12.27.addgh1'
+          - cc: GN
+            run: '52942858959'
+            version: '2026.12.27.addgn1'
+          - cc: GW
+            run: '52416984093'
+            version: '2026.12.27.addgw1'
+          - cc: LR
+            run: '52416984093'
+            version: '2026.12.27.addlr1'
+          - cc: ML
+            run: '52416984093'
+            version: '2026.12.27.addml1'
+          - cc: MR
+            run: '52942858959'
+            version: '2026.12.27.addmr1'
+          - cc: NE
+            run: '52416980621'
+            version: '2026.12.27.addne1'
+          - cc: NG
+            run: '52942862480'
+            version: '2026.12.27.addng1'
+          - cc: SL
+            run: '52942854740'
+            version: '2026.12.27.addsl1'
+          - cc: SN
+            run: '52942862480'
+            version: '2026.12.27.addsn1'
+    env:
+      CHECK_ONLY: 'false'
+      CC: ${{ matrix.cc }}
+      VERSION: ${{ matrix.version }}
+      SOURCE_RUN: ${{ matrix.run }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            .github/saola/landen.py
+            .github/saola/landen-state.ps1
+            .github/saola/runner-envelope.ps1
+            .github/saola/export-approved-country.py
+            .github/saola/export-country.ps1
+            .github/saola/west-africa-transfer-public.txt
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Gecontroleerd checkpoint ophalen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/saola/export-approved-country.py fetch
+      - name: Bestaand checkpoint ontsleutelen in de private runner
+        shell: pwsh
+        env:
+          SAOLA_RUNNER_ENCRYPTION: ${{ secrets.SAOLA_RUNNER_ENCRYPTION_V1 }}
+        run: ./.github/saola/landen-state.ps1 open
+      - name: Exact gevalideerde pack- en bewijsbestanden selecteren
+        run: python3 -B .github/saola/export-approved-country.py pack
+      - name: Alleen voor de vastgelegde lokale ontvanger versleutelen
+        shell: pwsh
+        run: ./.github/saola/export-country.ps1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: saola-preview-transfer-${{ matrix.cc }}
+          path: |
+            ${{ runner.temp }}/transfer.enc
+            ${{ runner.temp }}/transfer-key.enc
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
