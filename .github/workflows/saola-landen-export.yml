@@ -15,9 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - cc: TG
-            run: '52988273831'
-            version: '2026.12.27.addtg1'
+          - cc: CI
+            run: '53003037374'
+            version: '2026.12.27.addci1'
     env:
       CHECK_ONLY: 'false'
       CC: ${{ matrix.cc }}
