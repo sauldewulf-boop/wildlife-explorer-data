@@ -1,0 +1,158 @@
+[
+  {
+    "id": "luxembourg_1y",
+    "version": "2026.12.24.monthly1",
+    "sha256": "7531fea2285cc06644a7cba7a0006c8a0358ff6e1b0e48c938dcee69323edf5a",
+    "size_bytes": 18207653
+  },
+  {
+    "id": "united_states_wy_1y",
+    "version": "2026.12.29.monthly1",
+    "sha256": "49a284f8a62f411419b7613ba692861a772ab26c23afa05ed18f085aa503a6d9",
+    "size_bytes": 38477176
+  },
+  {
+    "id": "belize_1y",
+    "version": "2026.12.22.monthly1",
+    "sha256": "6eac40c2b7edf0ee273209f61f0c1dabaa497866a848fac7a1f3a9d395e0bf51",
+    "size_bytes": 45018971
+  },
+  {
+    "id": "united_states_mt_1y",
+    "version": "2026.12.28.monthly1",
+    "sha256": "72fcb21fe05942a78a94964f0f546c2de5c3aace73878d78a9a3aedf24bdea78",
+    "size_bytes": 46774691
+  },
+  {
+    "id": "united_states_co_1y",
+    "version": "2026.12.27.monthly1",
+    "sha256": "3fe365358ac2487005d6b6a314409c6e8ca2e669db4b34f2ad964362ec9fc78a",
+    "size_bytes": 56291524
+  },
+  {
+    "id": "gambia_1y",
+    "version": "2026.12.23.monthly1",
+    "sha256": "93a866f22bbd7813f7901fb697344ca535d0f860326d57b3f73b7d21183939fb",
+    "size_bytes": 28689658
+  },
+  {
+    "id": "taiwan_1y",
+    "version": "2026.12.18.hosted1",
+    "sha256": "17e22e6b05132ee82db1e58b65cf2252e6d91671dd9b5869c7a84eea5fd63119",
+    "size_bytes": 56899431
+  },
+  {
+    "id": "south_africa_1y",
+    "version": "2026.12.25.monthly1",
+    "sha256": "3e0dcce213596f2645344c100dd529ee9b7b4c5e525b3a1261037d89ef89cdb6",
+    "size_bytes": 120469121
+  },
+  {
+    "id": "burkina_faso_1y",
+    "version": "2026.12.27.addbf1",
+    "sha256": "9d26e09d89d89b6b8b1209fe38a1216dcfa2590bd248066f27ed43139ceea6ce",
+    "size_bytes": 13290181
+  },
+  {
+    "id": "benin_1y",
+    "version": "2026.12.27.addbj1",
+    "sha256": "f56ba6ff2dd623e548b5dbfeab833adc7d0fda5163738dc52f0f38c3e522aaa4",
+    "size_bytes": 16486918
+  },
+  {
+    "id": "cabo_verde_1y",
+    "version": "2026.12.27.addcv1",
+    "sha256": "2e7454854503ff28cd89b14562a5872aedd537f5517501aff7c8eac3622250f6",
+    "size_bytes": 8336364
+  },
+  {
+    "id": "ghana_1y",
+    "version": "2026.12.27.addgh1",
+    "sha256": "1941249caaa88afa3f8be99d68a1af6d7c8d0aa5671944d0bb6ec1ce49c66040",
+    "size_bytes": 37106338
+  },
+  {
+    "id": "guinea_1y",
+    "version": "2026.12.27.addgn1",
+    "sha256": "dac706e9ed40a1a560aac7a19af6d686177e3f729d5d161d839529edf8f66879",
+    "size_bytes": 24284824
+  },
+  {
+    "id": "guinea_bissau_1y",
+    "version": "2026.12.27.addgw1",
+    "sha256": "2b07dc53905d96aecfaf0c56f21ff155e795a992e01cb58a4779a591e3dc609b",
+    "size_bytes": 15215161
+  },
+  {
+    "id": "liberia_1y",
+    "version": "2026.12.27.addlr1",
+    "sha256": "c36dbb7f39036a4b08caabdd65c6112acdc66d4e8754a41a3b16051f00859686",
+    "size_bytes": 16084488
+  },
+  {
+    "id": "mali_1y",
+    "version": "2026.12.27.addml1",
+    "sha256": "bb65c67973e3828ca742daa3bfa5f178ef64b3063c9d6c5e4c3bbf35b5ea1353",
+    "size_bytes": 4259117
+  },
+  {
+    "id": "mauritania_1y",
+    "version": "2026.12.27.addmr1",
+    "sha256": "2cb82ed16ac5390c2bb39eb91227592203be4eda25da56f5517abefcbda78c9c",
+    "size_bytes": 16474497
+  },
+  {
+    "id": "niger_1y",
+    "version": "2026.12.27.addne1",
+    "sha256": "a911496b5d6dff4b87966e9aa8ba7370454b0bc2c12463e684c24399de37668a",
+    "size_bytes": 4143817
+  },
+  {
+    "id": "nigeria_1y",
+    "version": "2026.12.27.addng1",
+    "sha256": "ec79d1408bd4426a8fd9ad2dc9b3e3f64d56b6e1f399e80007f97ac810bdad08",
+    "size_bytes": 26854344
+  },
+  {
+    "id": "sierra_leone_1y",
+    "version": "2026.12.27.addsl1",
+    "sha256": "b721d7459f1296429ba0a16258d6541d29a5b2b98e054707079b6c2ce73bb1ab",
+    "size_bytes": 18490722
+  },
+  {
+    "id": "senegal_1y",
+    "version": "2026.12.27.addsn1",
+    "sha256": "35abfa4af404d0dc1eff2e2877c9e5573fb9317fb58fcbfa2e1a4059372f15ea",
+    "size_bytes": 35160362
+  },
+  {
+    "id": "togo_1y",
+    "version": "2026.12.27.addtg1",
+    "sha256": "4ce65ed52bebb517e47f749592ea8a6632e4f1ce0be3b32c704c0b68d3d40109",
+    "size_bytes": 19011954
+  },
+  {
+    "id": "c_te_d_ivoire_1y",
+    "version": "2026.12.27.addci1",
+    "sha256": "87cc4af9e170f9f2550483ba6e5082e71be1c46a0440a539e422fef7f99198e2",
+    "size_bytes": 26315318
+  },
+  {
+    "id": "united_states_nv_1y",
+    "version": "2026.12.31.regionalreview1",
+    "sha256": "c441e9f218c197fb4de24ef0de9b09dca25c78d00eef8e41ca2966c9e3f8cfed",
+    "size_bytes": 39707833
+  },
+  {
+    "id": "united_states_ca_1y",
+    "version": "2026.12.31.regionalreview1",
+    "sha256": "abdbce14590c3ef45555d71d66f5e5dc029c3014337ccd7ed1f3a7152cdfd06b",
+    "size_bytes": 122903753
+  },
+  {
+    "id": "china_gd_1y",
+    "version": "2026.12.31.regionalreview1",
+    "sha256": "c241f5bdfabf294793cf63868387c4e95b010f886b4a24f9ba720c4d2209be64",
+    "size_bytes": 32365397
+  }
+]

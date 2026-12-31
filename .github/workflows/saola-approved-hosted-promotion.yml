@@ -1,0 +1,47 @@
+name: SAOLA approved Preview additions to hosted production
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  APPROVED_MANIFEST_SHA256: 'e92b86535f59c6ae95438c0e5b37f571d2742e2ac5ea36be979f51e700087eab'
+concurrency:
+  group: saola-hosted-catalogue
+  cancel-in-progress: false
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sauldewulf-boop/wildlife-explorer-data'
+    runs-on: ubuntu-latest
+    environment: saola-catalogue-live-signing
+    permissions:
+      contents: write
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: .github/saola
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5f0388f23fa81beba3ab9aa221035aa420b0c499
+          path: pilot-code
+          sparse-checkout: |
+            pilot/future/lab/recent
+            pilot/future/pipeline/catalog_auth.py
+            pilot/catalog-trust.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify fixed additions already signed to Windows production and Preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/saola/hosted-promotion.py "$RUNNER_TEMP" prepare
+      - name: Sign only the prepared hosted catalogue
+        shell: pwsh
+        env:
+          SAOLA_LIVE_CATALOGUE_PEM: ${{ secrets.SAOLA_LIVE_CATALOGUE_PEM }}
+        run: ./.github/saola/sign_live_proof.ps1 -Directory $env:RUNNER_TEMP
+      - name: Verify signature, update only hosted catalogue and check public readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/saola/hosted-promotion.py "$RUNNER_TEMP" publish
+
