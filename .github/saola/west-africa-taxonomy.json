@@ -14,6 +14,12 @@
       "evidence": "existing exact CoL-key and reference decision"
     },
     {
+      "key": "39FTM",
+      "source": "Emberiza sahari",
+      "target": "Fringillaria sahari",
+      "evidence": "AviList v2026 House Bunting genus transfer"
+    },
+    {
       "key": "3BFM3",
       "source": "Erythropygia leucosticta",
       "target": "Tychaedon leucosticta",
@@ -24,6 +30,12 @@
       "source": "Galerella sanguinea",
       "target": "Herpestes sanguineus",
       "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "3MYGW",
+      "source": "Hybomys planifrons",
+      "target": "Typomys planifrons",
+      "evidence": "MDD 2.5 documents transfer from Hybomys"
     },
     {
       "key": "43DZF",
@@ -110,6 +122,18 @@
       "evidence": "BirdLife factsheet and Clements August 2018 genus correction from Pseudalethe"
     },
     {
+      "key": "54ZDV",
+      "source": "Taurotragus oryx",
+      "target": "Tragelaphus oryx",
+      "evidence": "MDD 2.5 documents transfer from Taurotragus"
+    },
+    {
+      "key": "5TJDZ",
+      "source": "Macronycteris vittatus",
+      "target": "Macronycteris vittata",
+      "evidence": "MDD 2.5 grammatical species spelling"
+    },
+    {
       "key": "5ZZR9",
       "source": "Coracina azurea",
       "target": "Cyanograucalus azureus",
@@ -120,6 +144,12 @@
       "source": "Heliolais erythropterus",
       "target": "Prinia erythroptera",
       "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "6N5X5",
+      "source": "Ictonyx libycus",
+      "target": "Poecilictis libyca",
+      "evidence": "MDD 2.5 documents transfer from Ictonyx"
     },
     {
       "key": "6QMND",
@@ -152,6 +182,12 @@
       "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
     },
     {
+      "key": "7BNNT",
+      "source": "Taurotragus derbianus",
+      "target": "Tragelaphus derbianus",
+      "evidence": "MDD 2.5 documents transfer from Taurotragus"
+    },
+    {
       "key": "7C795",
       "source": "Thamnolaea coronata",
       "target": "Thamnolaea cinnamomeiventris",
@@ -162,6 +198,12 @@
       "source": "Trachyphonus purpuratus",
       "target": "Trachylaemus purpuratus",
       "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "CFJ2J",
+      "source": "Caracal aurata",
+      "target": "Caracal auratus",
+      "evidence": "MDD 2.5 documents transfer from Profelis and grammatical ending"
     },
     {
       "key": "CP2JM",
@@ -182,6 +224,12 @@
       "evidence": "existing exact CoL-key and reference decision"
     },
     {
+      "key": "CPPDW",
+      "source": "Zapornia parva",
+      "target": "Zapornia parva",
+      "evidence": "exact source and AviList accepted name"
+    },
+    {
       "key": "CPZZL",
       "source": "Ardea ibis",
       "target": "Ardea ibis",
@@ -192,6 +240,12 @@
       "source": "Buteo bannermani",
       "target": "Buteo buteo",
       "evidence": "AviList v2026 subspecies Buteo buteo bannermani"
+    },
+    {
+      "key": "CTXDG",
+      "source": "Chelictinia riocouri",
+      "target": "Chelictinia riocourii",
+      "evidence": "AviList v2026 accepted spelling of Scissor-tailed Kite"
     },
     {
       "key": "D5KCG",
@@ -206,10 +260,28 @@
       "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
     },
     {
+      "key": "DDBMF",
+      "source": "Curruca curruca",
+      "target": "Curruca curruca",
+      "evidence": "exact source and AviList accepted name"
+    },
+    {
+      "key": "DDBN5",
+      "source": "Curruca deserti",
+      "target": "Curruca deserti",
+      "evidence": "exact source and AviList accepted name"
+    },
+    {
       "key": "DDBNY",
       "source": "Curruca conspicillata",
       "target": "Curruca conspicillata",
       "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
+    },
+    {
+      "key": "DTCTY",
+      "source": "Smutsia gigantea",
+      "target": "Smutsia gigantea",
+      "evidence": "exact source and MDD accepted name"
     },
     {
       "key": "KZCXL",
@@ -228,6 +300,18 @@
       "source": "Alcelaphus major",
       "target": "Alcelaphus buselaphus",
       "evidence": "MDD 2.5 taxonomy notes explicitly include former species major"
+    },
+    {
+      "key": "LVWFG",
+      "source": "Argya fulva",
+      "target": "Argya fulva",
+      "evidence": "exact source and AviList accepted name"
+    },
+    {
+      "key": "MKXM8",
+      "source": "Choeropsis liberiensis",
+      "target": "Choeropsis liberiensis",
+      "evidence": "exact source and MDD accepted name"
     },
     {
       "key": "PLPHT",
@@ -266,6 +350,18 @@
       "evidence": "single reference synonym with exact source name or genus-only change; old label absent from current reference"
     },
     {
+      "key": "RB294",
+      "source": "Neophedina cincta",
+      "target": "Neophedina cincta",
+      "evidence": "exact source and AviList accepted name"
+    },
+    {
+      "key": "S43G8",
+      "source": "Philantomba congica",
+      "target": "Philantomba monticola",
+      "evidence": "MDD 2.5 notes explicitly include former species congica"
+    },
+    {
       "key": "SDRN",
       "source": "Cephalophus niger",
       "target": "Cephalophorus niger",
@@ -276,6 +372,12 @@
       "source": "Cephalophus rufilatus",
       "target": "Cephalophorus rufilatus",
       "evidence": "MDD 2.5 notes document transfer from Cephalophus"
+    },
+    {
+      "key": "TFQQM",
+      "source": "Sylvicapra coronata",
+      "target": "Sylvicapra grimmia",
+      "evidence": "MDD 2.5 notes explicitly include former species coronata"
     },
     {
       "key": "THP73",
@@ -290,10 +392,22 @@
       "evidence": "MDD 2.5 notes explicitly include former species brachyceros"
     },
     {
+      "key": "THYTX",
+      "source": "Syncerus nanus",
+      "target": "Syncerus caffer",
+      "evidence": "MDD 2.5 taxonomy notes explicitly include former species nanus"
+    },
+    {
       "key": "TMWL",
       "source": "Charadrius alexandrinus",
       "target": "Anarhynchus alexandrinus",
       "evidence": "existing exact CoL-key and reference decision"
+    },
+    {
+      "key": "VBMPT",
+      "source": "Ourebia quadriscopa",
+      "target": "Ourebia ourebi",
+      "evidence": "MDD 2.5 taxonomy notes explicitly include former species quadriscopa"
     },
     {
       "key": "XBFS",
@@ -326,9 +440,19 @@
       "reason": "source alias links distinct reference species; source concept unresolved in the pinned reference"
     },
     {
+      "key": "3QK2X",
+      "source": "Jaculus jaculus",
+      "reason": "two competing reference species; source concept unresolved"
+    },
+    {
       "key": "44Q67",
       "source": "Muscicapa striata",
       "reason": "historical concept review; source concept unresolved in the pinned reference"
+    },
+    {
+      "key": "5X6P9",
+      "source": "Calandrella brachydactyla",
+      "reason": "competing reference species; source concept unresolved"
     },
     {
       "key": "77ZVD",
@@ -336,9 +460,19 @@
       "reason": "historical concept review; source concept unresolved in the pinned reference"
     },
     {
+      "key": "MLPX",
+      "source": "Bos indicus",
+      "reason": "domestic zebu"
+    },
+    {
       "key": "PYXH",
       "source": "Calonectris diomedea",
       "reason": "source alias links distinct reference species; source concept unresolved in the pinned reference"
+    },
+    {
+      "key": "Q9XD",
+      "source": "Camelus dromedarius",
+      "reason": "domestic camel"
     },
     {
       "key": "TNPZM",

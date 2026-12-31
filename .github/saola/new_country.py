@@ -237,7 +237,7 @@ def main():
     except Exception as error:
         reason = category(phase, error)
         print('BLOCKED', code if re.fullmatch('[A-Z]{2}', code) else '-', reason)
-        if reason == 'taxonomy':
+        if reason in ('taxonomy', 'portraits'):
             try:
                 runpy.run_path(str(Path(__file__).with_name('diagnose-country.py')), run_name='__main__')
             except Exception:

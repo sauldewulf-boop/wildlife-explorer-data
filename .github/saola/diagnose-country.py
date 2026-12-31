@@ -26,6 +26,10 @@ def reason(value):
 
 
 def main():
+    for path in DATA.rglob('portrait-coverage.json'):
+        value = json.loads(path.read_bytes())
+        counts = {k:v for k,v in value.items() if isinstance(v,int) and not isinstance(v,bool) and re.fullmatch(r'[a-z_]{1,60}',k)}
+        print('portrait coverage counts:', json.dumps(counts,sort_keys=True))
     for filename in ('taxonomy-report.json', 'taxonomy-label-review.json', 'taxonomy-unresolved.json', 'report.json'):
         for path in DATA.rglob(filename):
             value = json.loads(path.read_bytes())
