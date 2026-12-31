@@ -1,4 +1,4 @@
-{"_saola_signature":"bPpkCc70Q/k0A0X/1bMsfLe2Zrz5vuW1kohQ12+ViPyS5VArwYwtrwxtSunwSCP/EDKarb3zx2zrc4jNO7rU8JxxBbinmdb0eoBfpEEp4q0NK0KxfS1+2NYfqBjt8cQ5tivCkavbuDwDza/LRnAOmD8maBNeafxV/97Keqcg1t3Gol0iEdyEhSvoyJ0abXQTt0+1qR33CDitg4yxrMjrlq4Gtz6jz2ElMCg7j+DW6L26KvbnFvCJ9Ar+xTRE4eFy7MkDYwpwMiK0kVr+1OSTEHys9maDidX8YFeoU4fibUCdl4qnRBkJc7JPYE5rjheFCnot5ePFgF7skupRdKwWlF9g3PyFjyi6NyWH42fViyXCeMuGA+G19MnfP9G4K9Ehett3QPJW2vR1BjmSFLuzYegJpbaKKgsqJYhtcNjhpe7kRVYagHmF5Ltqofj3mL0K3akS+3KSDxyr5+VNwYdHtSwMOJd3tPfDk1nafGKVtWBUc92MsI+Q/DO/NdRdkh/1",
+{"_saola_signature":"TCQY9zlek3XBCW3v1G2e2MlCUzThJBdIh6+a6/Hc9jbH0EWkgvf3cOmLv71ixGw7j+4L14xAUKhak0R4e+GyzmgvqHzVNzQCB1nlaLfNMfdAH5LUVPLwC7uhMZftLkj0lYVuFiaQ5qapa8XaLBuEiqLJDMdGrls1ncK72XfSJSGbtehZBIPuYKtExbPROgnirNGummsvQGBDP+XHYzG3JZpeYLInvR/guVARUZm3o3aH883FHIksHoDk2zjKd4MOOF1HsNbNmACH0Lgs03s6z57nqgLamroEooUJLj3M7LE9DNEZz45CxZ7J93/eWyqdTOuwAQMQAKSm1Cp6up4eiB2xarRJaUFQ2KvoKwQhVdqEQqXd63dza2fxNMH6x/eH428mxIyydBsMdql64SL0SfGGxFSNIG1lXaEbxmFEN10ncrTe3iFMMDB55AuHrad2SsVjG1vJMhIpuV/SB4umcTXyKwHIm/MwNSnZmrJkzmeKA2TIaMfTkmylaYulmMO/",
   "catalog_version": "2026.12.31.westafrica",
   "updated": "2026-12-31",
   "packs": [
@@ -9629,6 +9629,255 @@
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
       "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.12.27.addtg1.togo_1y/togo_1y.sqlite3.zip"
+    },
+    {
+      "id": "c_te_d_ivoire_1y",
+      "name": "Côte d'Ivoire",
+      "country_code": "CI",
+      "version": "2026.12.27.addci1",
+      "period_start": "2025-01-01",
+      "period_end": "2026-12-06",
+      "observation_count": 12210,
+      "south": 3.925751,
+      "west": -7.95047,
+      "north": 10.444597,
+      "east": -2.791585,
+      "regions_enabled": false,
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v2-wa-2669dc9be47fe928-ci-buffalo-v1",
+      "bird_observations": 12106,
+      "mammal_observations": 104,
+      "species_count": 541,
+      "source_counts": {
+        "ebird": 17493,
+        "inaturalist": 919,
+        "observation": 1717,
+        "ebird_recent": 37
+      },
+      "source_ebird_occurrences": 17493,
+      "source_gbif_sql_download_key": "0021250-261214114630708",
+      "source_gbif_sql_doi": "10.15468/dl.gsb5ek",
+      "summary_resolution_degrees": 0.05,
+      "ebird_summary_approximate_locations": true,
+      "location_precision_note": "Approximate species/month/grid-cell display locations, not individual sighting coordinates. Habitat placement is an inference, not a verified sighting.",
+      "taxonomy_unmatched_species_count": 0,
+      "taxonomy_resolution": "Exact GBIF backbone species/synonyms, or exact current Catalogue of Life species ID/name/class with release-specific synonyms; no fuzzy matching",
+      "common_name_sources": {
+        "birds": "IOC 15.2",
+        "mammals": "MDD 2.5"
+      },
+      "common_name_review": {
+        "bird_curated": 492,
+        "bird_fallback": 5,
+        "mammal_curated": 43,
+        "mammal_fallback": 1,
+        "changed_species": 535,
+        "unchanged_species": 6,
+        "taxon_corrections": 0
+      },
+      "geospatial_display_cleaned": true,
+      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
+      "exact_english_fallback": [
+        {
+          "species_id": "gbif:2480315",
+          "scientific_name": "Charadrius forbesi",
+          "english_name": "Forbes's Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2492560",
+          "scientific_name": "Muscicapa ussheri",
+          "english_name": "Ussher's Flycatcher",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2492568",
+          "scientific_name": "Muscicapa tessmanni",
+          "english_name": "Tessmann's Flycatcher",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:7341388",
+          "scientific_name": "Pseudalethe poliocephala",
+          "english_name": "Brown-chested Alethe",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:7937336",
+          "scientific_name": "Charadrius dubius",
+          "english_name": "Little Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        }
+      ],
+      "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
+      "taxonomy_reference_recovery": {
+        "policy": "exact-gbif-and-published-archived-xr-v1",
+        "species": 0,
+        "report": "taxonomy-reference-recovery.json"
+      },
+      "national_source_review": "0fae86fea235dcde6c0b9984197d658b126f0b7975297c3c29203c126b1494a1",
+      "recent_ebird": {
+        "added": 37,
+        "taxonomy": 2,
+        "overlap": 37,
+        "region": "CI",
+        "fetched": "2026-12-31",
+        "received": 38
+      },
+      "observation_sources": [
+        {
+          "provider": "ebird",
+          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "title": "EOD – eBird Observation Dataset",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "represented_occurrences": 17493
+        },
+        {
+          "provider": "observation",
+          "dataset_key": "8a863029-f435-446a-821e-275f4f641165",
+          "title": "Observation.org, Nature data from around the World",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
+          "represented_occurrences": 1717
+        },
+        {
+          "provider": "inaturalist",
+          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "title": "iNaturalist Research-grade Observations",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "represented_occurrences": 919
+        },
+        {
+          "provider": "ebird_recent",
+          "title": "eBird, Cornell Lab of Ornithology",
+          "source_url": "https://ebird.org",
+          "license_url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/",
+          "represented_occurrences": 37
+        }
+      ],
+      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
+      "canonical_taxonomy": {
+        "policy": "current-reference-label-review-v2",
+        "reference": [
+          "AviList v2026",
+          "Mammal Diversity Database 2.5"
+        ],
+        "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+        "blockers": 0,
+        "documented_no_english": 0,
+        "report_sha256": "35aae0161d8096f07eff98840b6a8368c70467f26afdb8f0fff3d99c0d720f0c"
+      },
+      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
+      "display_quality_counts": {
+        "habitat_approximation": 371,
+        "hidden_unresolved": 190,
+        "marine": 66,
+        "freshwater": 166
+      },
+      "introduced_species_review": {
+        "parser_version": 3,
+        "country_code": "CI",
+        "names": [
+          "passer domesticus"
+        ],
+        "ambiguous_not_hidden": [],
+        "dataset_key": "aa713c13-f522-4381-9729-7ae29bb4620f",
+        "source": "https://www.gbif.org/dataset/aa713c13-f522-4381-9729-7ae29bb4620f",
+        "title": "Global Register of Introduced and Invasive Species - Côte d'Ivoire",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "fetched": "2026-12-31",
+        "native_range_conflicts_not_hidden": [],
+        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
+        "hidden_rows": 74
+      },
+      "hybrid_review": {
+        "taxa": 0,
+        "source_occurrences": 0
+      },
+      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
+      "landcover_license": "CC BY 4.0",
+      "species_photo_summary": {
+        "policy": "portrait-v2",
+        "species": 541,
+        "photos": 501,
+        "misses": 40,
+        "photo_bytes_added": 24632562,
+        "max_photo_bytes": 96000,
+        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+        "identity_quarantines": [],
+        "preserved": 0,
+        "api_lookups": 90,
+        "preparation": {
+          "cached": 487,
+          "selected": 14,
+          "no-photo": 40,
+          "deferred": 0,
+          "not_attempted": 0
+        }
+      },
+      "portrait_coverage": {
+        "bird_species": 497,
+        "mammal_species": 44,
+        "total_species": 541,
+        "portrait_v2_count": 501,
+        "curated_count": 56,
+        "automatic_count": 445,
+        "no_acceptable_portrait": 40,
+        "retryable_unresolved": 0,
+        "unresolved_species": [],
+        "coverage_percent": 92.6,
+        "photo_payload_bytes": 24632562,
+        "licences": {
+          "cc0": 13,
+          "cc-by": 66,
+          "cc-by-sa": 16,
+          "cc-by-nc": 400,
+          "cc-by-nc-sa": 6
+        },
+        "providers": {
+          "inaturalist": 483,
+          "wikimedia": 18
+        }
+      },
+      "portrait_policy": "portrait-v2",
+      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
+      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
+      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
+      "marine_family_compatibility": {
+        "policy": "exact-marine-family-compatibility-v1",
+        "family_aliases": {
+          "Pelecanoididae": "Procellariidae",
+          "Hyperoodontidae": "Ziphiidae"
+        },
+        "additional_families": [
+          "Stercorariidae"
+        ],
+        "references": {
+          "Pelecanoididae": "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=174664",
+          "Hyperoodontidae": "https://www.marinespecies.org/aphia.php?id=136986&p=taxdetails",
+          "Stercorariidae": "https://www.allaboutbirds.org/guide/browse/taxonomy/Stercorariidae",
+          "pelagic_skua_evidence": "https://www.birds.cornell.edu/ccb/welcome-aboard-the-rv-jaeger/"
+        },
+        "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
+      },
+      "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
+      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+      "species_photo_count": 501,
+      "species_photo_bytes": 22392102,
+      "first_observation_date": "2025-01-01",
+      "last_observation_date": "2026-12-06",
+      "bird_species_count": 497,
+      "mammal_species_count": 44,
+      "size_bytes": 26315318,
+      "uncompressed_size_bytes": 31768576,
+      "sha256": "87cc4af9e170f9f2550483ba6e5082e71be1c46a0440a539e422fef7f99198e2",
+      "sqlite_sha256": "4fc227b362f148a369e78c5df47690968aef1c105940691284c41577b766fcf2",
+      "file_name": "c_te_d_ivoire_1y.sqlite3.zip",
+      "archive": "zip",
+      "ebird_summary_overview": true,
+      "ebird_summary_species_table": true,
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.12.27.addci1.c_te_d_ivoire_1y/c_te_d_ivoire_1y.sqlite3.zip"
     }
   ]
 }
