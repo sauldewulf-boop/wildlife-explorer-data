@@ -15,45 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - cc: BF
-            run: '52942858959'
-            version: '2026.12.27.addbf1'
-          - cc: BJ
-            run: '52942854740'
-            version: '2026.12.27.addbj1'
-          - cc: CV
-            run: '52416977190'
-            version: '2026.12.27.addcv1'
-          - cc: GH
-            run: '52942858959'
-            version: '2026.12.27.addgh1'
-          - cc: GN
-            run: '52942858959'
-            version: '2026.12.27.addgn1'
-          - cc: GW
-            run: '52416984093'
-            version: '2026.12.27.addgw1'
-          - cc: LR
-            run: '52416984093'
-            version: '2026.12.27.addlr1'
-          - cc: ML
-            run: '52416984093'
-            version: '2026.12.27.addml1'
-          - cc: MR
-            run: '52942858959'
-            version: '2026.12.27.addmr1'
-          - cc: NE
-            run: '52416980621'
-            version: '2026.12.27.addne1'
-          - cc: NG
-            run: '52942862480'
-            version: '2026.12.27.addng1'
-          - cc: SL
-            run: '52942854740'
-            version: '2026.12.27.addsl1'
-          - cc: SN
-            run: '52942862480'
-            version: '2026.12.27.addsn1'
+          - cc: TG
+            run: '52988273831'
+            version: '2026.12.27.addtg1'
     env:
       CHECK_ONLY: 'false'
       CC: ${{ matrix.cc }}
