@@ -2,20 +2,21 @@
   "files": {
     "future/pipeline/canonical_taxonomy.py": {
       "base_sha256": "273c2e4a604c44ed6e5990b4baf345dffba9206707c7230c184af52d039d9c67",
-      "target_sha256": "28f82e527d99810e92c9cbd14734fff2aaca360ae9602d4e63877be207a8adb7",
+      "target_sha256": "14bdf639c2edd7913c955f4e036d03b550f522ed9ca4338b827ccb4009b8b51d",
       "changes": [
         {
           "start": 10,
           "end": 10,
           "lines": [
-            "import source_concepts\r\n"
+            "import source_concepts\r\n",
+            "import regional_taxonomy_gate\r\n"
           ]
         },
         {
           "start": 12,
           "end": 13,
           "lines": [
-            "POLICY = 'current-reference-label-review-v3'\r\n"
+            "POLICY = 'current-reference-label-review-v4'\r\n"
           ]
         },
         {
@@ -31,10 +32,20 @@
           ]
         },
         {
+          "start": 164,
+          "end": 164,
+          "lines": [
+            "    source_report=database.parent/'taxonomy-report.json'\r\n",
+            "    candidates=source_concepts.screen(source_report,reviewed,metadata)\r\n",
+            "    regional_review=regional_taxonomy_gate.inspect(source_report,metadata,candidates,old_report.get('regional_taxonomy_review'))\r\n"
+          ]
+        },
+        {
           "start": 166,
           "end": 166,
           "lines": [
-            "        issues.extend(source_concepts.mapping_issues(database.parent/'taxonomy-report.json', metadata, reviewed, reference()[0]))\r\n"
+            "        issues.extend(source_concepts.mapping_issues(source_report, metadata, reviewed, reference()[0]))\r\n",
+            "        issues.extend(regional_review['blockers'])\r\n"
           ]
         },
         {
@@ -42,21 +53,33 @@
           "end": 176,
           "lines": [
             "                source_concept_sha256=source_concepts.fingerprint(),\r\n",
-            "                historical_split_candidates=source_concepts.screen(database.parent/'taxonomy-report.json', reviewed, metadata),\r\n"
+            "                historical_split_candidates=candidates, regional_taxonomy_review=regional_review,\r\n"
           ]
         },
         {
           "start": 183,
           "end": 183,
           "lines": [
-            "                source_concept_sha256=source_concepts.fingerprint(),\r\n"
+            "                source_concept_sha256=source_concepts.fingerprint(),\r\n",
+            "                regional_review_sha256=regional_taxonomy_gate.fingerprint(),regional_checked_date=regional_review['checked_date'],\r\n"
           ]
         },
         {
           "start": 190,
           "end": 190,
           "lines": [
-            "            and gate.get('source_concept_sha256')==source_concepts.fingerprint()\r\n"
+            "            and gate.get('source_concept_sha256')==source_concepts.fingerprint()\r\n",
+            "            and gate.get('regional_review_sha256')==regional_taxonomy_gate.fingerprint()\r\n",
+            "            and regional_taxonomy_gate.fresh_date(gate.get('regional_checked_date'))\r\n"
+          ]
+        },
+        {
+          "start": 196,
+          "end": 196,
+          "lines": [
+            "    source_report=directory/'taxonomy-report.json'\r\n",
+            "    regional_taxonomy_gate.require_ready(report.get('regional_taxonomy_review'),metadata,source_report,\r\n",
+            "                                          source_concepts.screen(source_report,report.get('reviewed_archive_taxa'),metadata))\r\n"
           ]
         },
         {
@@ -72,7 +95,9 @@
           "end": 235,
           "lines": [
             "                and gate.get('reference_sha256')==reference()[-1]\r\n",
-            "                and gate.get('source_concept_sha256')==source_concepts.fingerprint() and gate.get('blockers')==0)\r\n"
+            "                and gate.get('source_concept_sha256')==source_concepts.fingerprint()\r\n",
+            "                and gate.get('regional_review_sha256')==regional_taxonomy_gate.fingerprint()\r\n",
+            "                and regional_taxonomy_gate.fresh_date(gate.get('regional_checked_date')) and gate.get('blockers')==0)\r\n"
           ]
         }
       ],
@@ -80,7 +105,7 @@
     },
     "future/pipeline/national_source.py": {
       "base_sha256": "87a1f78187faf7781c59db68693e21746078bf6cfd8557980ec65712185092dc",
-      "target_sha256": "94e830a2527f2c6d9131fc3d31d3115f28f5c1fa1064d1e85505e5170c5461f0",
+      "target_sha256": "a3a36adf763f208c7464cc8b7fcfd9f372916e79159c5819cc4f9331b006ebd0",
       "changes": [
         {
           "start": 10,
@@ -112,7 +137,7 @@
           "end": 97,
           "lines": [
             "    return (PACKS.get(country)==pack_id or expansion.PACKS.get(pack_id)==country\r\n",
-            "            or concepts.SCOPES.get(country)==pack_id)\r\n"
+            "            or concepts.recognized_scope(country,pack_id))\r\n"
           ]
         },
         {
@@ -127,6 +152,13 @@
           "end": 152,
           "lines": [
             "                reason = EXCLUDE.get(name) or quarantine.get(pair) or concepts.hold(country, pack_id, pair)\r\n"
+          ]
+        },
+        {
+          "start": 166,
+          "end": 167,
+          "lines": [
+            "                    if pair not in concepts.rules(country,pack_id) and not named_expansion and parent not in {('YNHJ','Corvus corone'),('DGND','Anas crecca'),\r\n"
           ]
         },
         {
@@ -215,10 +247,17 @@
           ]
         },
         {
+          "start": 276,
+          "end": 277,
+          "lines": [
+            "        if expansion_id not in expansion.PACKS and not concepts.recognized_scope(country,expansion_id):\r\n"
+          ]
+        },
+        {
           "start": 278,
           "end": 279,
           "lines": [
-            "    elif country not in PACKS and country not in expansion.PACKS.values() and country not in concepts.SCOPES:\r\n"
+            "    elif country not in PACKS and country not in expansion.PACKS.values() and not concepts.has_scope(country):\r\n"
           ]
         }
       ],
@@ -226,7 +265,7 @@
     },
     "future/pipeline/source_concepts.py": {
       "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "target_sha256": "25b24b3984f0c07b956250091a02a50d77795da183a6067907f665245265af0d",
+      "target_sha256": "24624c4ca23d8c0cbf9288bef4841e9581856e94ee6ec277e8e54fc692f9ce29",
       "changes": [
         {
           "start": 0,
@@ -263,23 +302,82 @@
             "        {**dict.fromkeys(('CI','GH','GN','LR','SL','TG'),'Anthreptes rectirostris'),\r\n",
             "         'GA':'Anthreptes tephrolaemus'}, 'AviList v2026 decision 2025-1004: Yellow-chinned and Grey-chinned Sunbird have distinct ranges.'),\r\n",
             "}\r\n",
+            "# Additional reviewed changes are limited to the exact pack scope, including admin-1 packs.\r\n",
+            "PACK_COUNTRIES = {'am_1y': 'AM', 'australia_1y': 'AU', 'be_1y': 'BE', 'burundi_1y': 'BI', 'fr_1y': 'FR', 'gabon_1y': 'GA', 'ge_1y': 'GE', 'germany_1y': 'DE', 'greece_1y': 'GR', 'india_1y': 'IN', 'italy_1y': 'IT', 'jordan_1y': 'JO', 'nepal_1y': 'NP', 'nl_1y': 'NL', 'new_zealand_1y': 'NZ', 'portugal_1y': 'PT', 'spain_1y': 'ES', 'thailand_1y': 'TH', 't_rkiye_1y': 'TR', 'viet_nam_1y': 'VN', 'argentina_1y': 'AR', 'czechia_1y': 'CZ', 'poland_1y': 'PL', 'china_gd_1y': 'CN', 'united_states_nv_1y': 'US', 'united_states_ca_1y': 'US', 'luxembourg_1y': 'LU', 'united_states_wy_1y': 'US', 'belize_1y': 'BZ', 'united_states_mt_1y': 'US', 'united_states_co_1y': 'US', 'gambia_1y': 'GM', 'taiwan_1y': 'TW', 'south_africa_1y': 'ZA', 'burkina_faso_1y': 'BF', 'benin_1y': 'BJ', 'cabo_verde_1y': 'CV', 'ghana_1y': 'GH', 'guinea_1y': 'GN', 'guinea_bissau_1y': 'GW', 'liberia_1y': 'LR', 'mali_1y': 'ML', 'mauritania_1y': 'MR', 'niger_1y': 'NE', 'nigeria_1y': 'NG', 'sierra_leone_1y': 'SL', 'senegal_1y': 'SN', 'togo_1y': 'TG', 'c_te_d_ivoire_1y': 'CI'}\r\n",
+            "SCOPED_CONCEPTS = {\r\n",
+            "    ('38N6H', 'Eclectus roratus'): ('gbif:2480075', {'australia_1y': 'Eclectus polychloros', 'taiwan_1y': None}, 'AviList v2026 decision 2025-0648; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('3SBRC', 'Larus vegae'): ('gbif:5789289', {'thailand_1y': None, 'viet_nam_1y': None}, 'AviList v2026 decision 2025-1136; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('3W4V4', 'Lophura ignita'): ('gbif:5227961', {'thailand_1y': 'Lophura rufa'}, 'AviList v2026 decision 2025-0128; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('47F85', 'Niltava vivida'): ('gbif:2492653', {'india_1y': 'Niltava oatesi', 'thailand_1y': 'Niltava oatesi', 'viet_nam_1y': 'Niltava oatesi'}, 'AviList v2026 decision 2025-0159; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('48X7W', 'Oenanthe hispanica'): ('gbif:5231235', {'am_1y': 'Oenanthe melanoleuca', 'ge_1y': 'Oenanthe melanoleuca', 'jordan_1y': 'Oenanthe melanoleuca', 't_rkiye_1y': 'Oenanthe melanoleuca'}, 'AviList v2026 decision 2025-0162; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('4B8HK', 'Otus lempiji'): ('gbif:7340194', {'thailand_1y': 'Otus lettia'}, 'AviList v2026 decision 2025-1111; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('4MDWL', 'Prinia gracilis'): ('gbif:2492748', {'india_1y': 'Prinia lepida', 'nepal_1y': 'Prinia lepida', 't_rkiye_1y': 'Prinia lepida'}, 'AviList v2026 decision 2025-0487; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('4QW2B', 'Pyrrhula erythaca'): ('gbif:2494536', {'taiwan_1y': 'Pyrrhula owstoni'}, 'AviList v2026 decision 2025-1104; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('4X3C3', 'Setophaga petechia'): ('gbif:7341834', {'portugal_1y': None}, 'AviList v2026 decision 2025-0530; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('598SY', 'Troglodytes aedon'): ('gbif:5231459', {'argentina_1y': 'Troglodytes musculus', 'belize_1y': 'Troglodytes musculus'}, 'AviList v2026 decision 2025-1149; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('5D8P4', 'Zosterops senegalensis'): ('gbif:2489344', {'burundi_1y': 'Zosterops stuhlmanni', 'gabon_1y': 'Zosterops stenocricotus', 'south_africa_1y': 'Zosterops anderssoni'}, 'AviList v2026 decision 2025-1000; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('5TW78', 'Alcedo euryzona'): ('gbif:2475500', {'thailand_1y': 'Alcedo peninsulae'}, 'AviList v2026 decision 2025-0254; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('5VKF8', 'Anthus similis'): ('gbif:2490292', {'south_africa_1y': 'Anthus nicholsoni'}, 'AviList v2026 decision 2025-0547; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('5Y9JL', 'Chloropsis cochinchinensis'): ('gbif:5230732', {'china_gd_1y': 'Chloropsis moluccensis', 'india_1y': 'Chloropsis moluccensis', 'thailand_1y': 'Chloropsis moluccensis', 'viet_nam_1y': 'Chloropsis moluccensis'}, 'AviList v2026 decision 2025-0777; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('679WS', 'Anser fabalis'): ('gbif:2498027', {'united_states_ca_1y': None}, 'AviList v2026 decision 2025-0008; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('67KF4', 'Anthus rubescens'): ('gbif:2490263', {'china_gd_1y': 'Anthus japonicus', 'india_1y': 'Anthus japonicus', 't_rkiye_1y': None, 'taiwan_1y': 'Anthus japonicus', 'thailand_1y': 'Anthus japonicus'}, 'AviList v2026 decision 2025-1137; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('68CWT', 'Basileuterus delattrii'): ('col:68CWT', {'belize_1y': None}, 'AviList v2026 decision 2025-0537; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('6BVP2', 'Cyornis banyumas'): ('gbif:2492430', {'china_gd_1y': 'Cyornis whitei', 'india_1y': 'Cyornis whitei', 'thailand_1y': 'Cyornis whitei', 'viet_nam_1y': 'Cyornis whitei'}, 'AviList v2026 decision 2025-0192; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('6KY3J', 'Halcyon smyrnensis'): ('gbif:5228328', {'ghana_1y': None}, 'AviList v2026 decision 2025-0256; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('72XPL', 'Meiglyptes tristis'): ('gbif:2478064', {'thailand_1y': 'Meiglyptes grammithorax'}, 'AviList v2026 decision 2025-0805; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('78JXM', 'Psittacus erithacus'): ('gbif:2480181', {'india_1y': None}, 'AviList v2026 decision 2025-0643; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('7BLTP', 'Tarsiger indicus'): ('gbif:2492512', {'taiwan_1y': 'Tarsiger formosanus'}, 'AviList v2026 decision 2025-0996; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('7TCS7', 'Dryobates cathpharius'): ('gbif:9090105', {'thailand_1y': 'Dryobates pernyii', 'viet_nam_1y': 'Dryobates pernyii'}, 'AviList v2026 decision 2025-0803; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('7WP62', 'Psilopogon duvaucelii'): ('gbif:7885381', {'india_1y': 'Psilopogon cyanotis', 'viet_nam_1y': 'Psilopogon cyanotis'}, 'AviList v2026 decision 2025-0703; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('C3K96', 'Cacatua citrinocristata'): ('col:C3K96', {'fr_1y': None}, 'AviList v2026 decision 2025-0646; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('D5K9P', 'Sula brewsteri'): ('col:D5K9P', {'fr_1y': None, 'united_states_co_1y': None}, 'AviList v2026 decision 2025-1185; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('DDBNN', 'Curruca iberiae'): ('gbif:10700636', {'cabo_verde_1y': None}, 'AviList v2026 decision 2025-0352; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('NKS5', 'Bubo africanus'): ('gbif:5959111', {'nl_1y': None}, 'AviList v2026 decision 2025-0386; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('P57M', 'Cacatua sulphurea'): ('gbif:2479893', {'fr_1y': None}, 'AviList v2026 decision 2025-0646; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('R6J7', 'Carduelis carduelis'): ('gbif:2494686', {'india_1y': 'Carduelis caniceps', 'nepal_1y': 'Carduelis caniceps'}, 'AviList v2026 decision 2025-1109; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('T955', 'Ceyx erithaca'): ('gbif:5228386', {'nepal_1y': None}, 'AviList v2026 decision 2025-0250; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('TS9TV', 'Trogon rufus'): ('gbif:2496683', {'argentina_1y': 'Trogon chrysochloros'}, 'AviList v2026 decision 2025-0927; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "    ('Y6YG', 'Copsychus malabaricus'): ('gbif:2492675', {'united_states_ca_1y': None}, 'AviList v2026 decision 2025-1192; region-specific range and current species-list review. Unresolved geographic assignments are held with their original source evidence.'),\r\n",
+            "}\r\n",
+            "\r\n",
+            "REGIONAL_ACCEPTANCE = {\r\n",
+            "    ('gambia_1y', '53FBG', 'Sula leucogaster'): 'AviList decision range covers the eastern tropical Atlantic and Gulf of Guinea; the Pacific Cocos/Brewster concept does not provide a geographic replacement.',\r\n",
+            "    ('ghana_1y', 'D5KBW', 'Calonectris borealis'): 'AviList range is eastern Atlantic and widespread Atlantic foraging, including the Benguela system; exact current CoL name, no competing split species reported.',\r\n",
+            "    ('nl_1y', 'D5KBW', 'Calonectris borealis'): 'AviList eastern Atlantic range and Atlantic movements are geographically plausible; exact current CoL name, no competing split species reported.',\r\n",
+            "}\r\n",
+            "\r\n",
             "BY_ID = {identity: (pair, targets, evidence) for pair, (identity, targets, evidence) in CONCEPTS.items()}\r\n",
+            "SCOPED_BY_ID = {identity: (pair, targets, evidence) for pair, (identity, targets, evidence) in SCOPED_CONCEPTS.items()}\r\n",
+            "\r\n",
+            "\r\n",
+            "def recognized_scope(country, pack):\r\n",
+            "    return (SCOPES.get(country)==pack and pack is not None) or (\r\n",
+            "        PACK_COUNTRIES.get(pack)==country and any(pack in targets for _,targets,_ in SCOPED_CONCEPTS.values()))\r\n",
+            "\r\n",
+            "\r\n",
+            "def has_scope(country):\r\n",
+            "    return country in SCOPES or any(PACK_COUNTRIES.get(pack)==country for _,targets,_ in SCOPED_CONCEPTS.values() for pack in targets)\r\n",
+            "\r\n",
             "\r\n",
             "\r\n",
             "def rules(country, pack):\r\n",
-            "    if pack is None or SCOPES.get(country) != pack:\r\n",
-            "        return {}\r\n",
-            "    return {pair: targets[country] for pair, (_, targets, _) in CONCEPTS.items() if country in targets}\r\n",
+            "    scoped = {pair: targets[pack] for pair, (_, targets, _) in SCOPED_CONCEPTS.items()\r\n",
+            "              if PACK_COUNTRIES.get(pack)==country and pack in targets and targets[pack]}\r\n",
+            "    if pack is not None and SCOPES.get(country)==pack:\r\n",
+            "        scoped.update({pair: targets[country] for pair, (_, targets, _) in CONCEPTS.items() if country in targets})\r\n",
+            "    return scoped\r\n",
             "\r\n",
             "\r\n",
             "def hold(country, pack, pair):\r\n",
             "    if pair in CONCEPTS and pair not in rules(country, pack):\r\n",
             "        return 'historical source concept unresolved in this scope'\r\n",
+            "    if pair in SCOPED_CONCEPTS and PACK_COUNTRIES.get(pack)==country and pack in SCOPED_CONCEPTS[pair][1] and not SCOPED_CONCEPTS[pair][1][pack]:\r\n",
+            "        return 'historical source concept unresolved in this scope'\r\n",
             "    return None\r\n",
             "\r\n",
             "\r\n",
             "def reviewed_identity(identity, source, target):\r\n",
-            "    record = BY_ID.get(identity)\r\n",
+            "    record = BY_ID.get(identity) or SCOPED_BY_ID.get(identity)\r\n",
             "    return bool(record and record[0][1] == source and target in record[1].values())\r\n",
             "\r\n",
             "\r\n",
@@ -293,8 +391,8 @@
             "\r\n",
             "def is_reviewed_target(scientific, identity, reviewed):\r\n",
             "    return identity in (reviewed or {}) and any(\r\n",
-            "        scientific in {target.lower() for target in targets.values()}\r\n",
-            "        for _, targets, _ in CONCEPTS.values())\r\n",
+            "        scientific in {target.lower() for target in targets.values() if target}\r\n",
+            "        for _, targets, _ in (*CONCEPTS.values(), *SCOPED_CONCEPTS.values()))\r\n",
             "\r\n",
             "\r\n",
             "# AviList v2026 decision identifiers, retained as audit evidence for review.\r\n",
@@ -699,12 +797,12 @@
             "    issues = []\r\n",
             "    for row in mappings:\r\n",
             "        pair = row['source_key'], row['source_name']\r\n",
-            "        if pair not in CONCEPTS:\r\n",
+            "        if pair not in CONCEPTS and not (pair in SCOPED_CONCEPTS and metadata['id'] in SCOPED_CONCEPTS[pair][1]):\r\n",
             "            continue\r\n",
             "        target = rules(metadata.get('country_code'), metadata['id']).get(pair)\r\n",
             "        verification = (reviewed or {}).get(taxa[target.lower()][6]) if target else None\r\n",
             "        if not verification or verification[0] != target.lower():\r\n",
-            "            issues.append({**row, 'code': 'historical_source_mapping_unreviewed', 'evidence': CONCEPTS[pair][2]})\r\n",
+            "            issues.append({**row, 'code': 'historical_source_mapping_unreviewed', 'evidence': (CONCEPTS.get(pair) or SCOPED_CONCEPTS[pair])[2]})\r\n",
             "    return issues\r\n",
             "\r\n",
             "\r\n",
@@ -712,6 +810,154 @@
             "def fingerprint():\r\n",
             "    from pathlib import Path\r\n",
             "    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()\r\n"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "future/pipeline/regional_taxonomy_gate.py": {
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "target_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
+      "changes": [
+        {
+          "start": 0,
+          "end": 0,
+          "lines": [
+            "\"\"\"Independent, fail-closed geographic check for historical bird concept candidates.\"\"\"\r\n",
+            "import datetime as dt\r\n",
+            "from functools import lru_cache\r\n",
+            "import hashlib\r\n",
+            "import json\r\n",
+            "from pathlib import Path\r\n",
+            "import re\r\n",
+            "import time\r\n",
+            "import urllib.error\r\n",
+            "import urllib.request\r\n",
+            "\r\n",
+            "POLICY = 'regional-split-review-v1'\r\n",
+            "MAX_AGE_DAYS = 7\r\n",
+            "\r\n",
+            "\r\n",
+            "@lru_cache(maxsize=1)\r\n",
+            "def fingerprint():\r\n",
+            "    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()\r\n",
+            "\r\n",
+            "\r\n",
+            "def digest(path):\r\n",
+            "    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None\r\n",
+            "\r\n",
+            "\r\n",
+            "def request(path):\r\n",
+            "    from ebird_recent import credential, NoRedirect\r\n",
+            "    req=urllib.request.Request('https://api.ebird.org/v2/'+path,headers={'X-eBirdApiToken':credential()})\r\n",
+            "    for attempt in range(4):\r\n",
+            "        try:\r\n",
+            "            with urllib.request.build_opener(NoRedirect).open(req,timeout=30) as response:\r\n",
+            "                return json.load(response)\r\n",
+            "        except urllib.error.HTTPError as error:\r\n",
+            "            if error.code not in (429, 500, 502, 503, 504) or attempt==3:\r\n",
+            "                raise ValueError(f'eBird regional evidence could not be verified (HTTP {error.code})') from None\r\n",
+            "            time.sleep(max(4, float(error.headers.get('Retry-After','5')))+1)\r\n",
+            "    raise ValueError('eBird regional evidence unavailable')\r\n",
+            "\r\n",
+            "\r\n",
+            "@lru_cache(maxsize=1)\r\n",
+            "def current_taxonomy():\r\n",
+            "    from canonical_taxonomy import norm, reference\r\n",
+            "    _,aliases,*_=reference()\r\n",
+            "    raw=request('ref/taxonomy/ebird?fmt=json&cat=species')\r\n",
+            "    if not isinstance(raw,list) or len(raw)<10000:\r\n",
+            "        raise ValueError('Incomplete current eBird species taxonomy')\r\n",
+            "    by_name={}\r\n",
+            "    for row in raw:\r\n",
+            "        if row.get('category')!='species':\r\n",
+            "            continue\r\n",
+            "        name=norm(row['sciName']); accepted=aliases.get(name,name)\r\n",
+            "        by_name.setdefault(accepted,set()).add(row['speciesCode'])\r\n",
+            "    return by_name\r\n",
+            "\r\n",
+            "\r\n",
+            "def region_for(metadata):\r\n",
+            "    region=metadata.get('region_code') or metadata.get('country_code')\r\n",
+            "    if not region or not re.fullmatch(r'[A-Z]{2}(?:-[A-Z0-9]{1,3})?',region):\r\n",
+            "        raise ValueError('An exact valid geographic scope is required for regional taxonomy QA')\r\n",
+            "    if region=='CN-GD':\r\n",
+            "        # Verified with eBird's official subnational1 list for China.\r\n",
+            "        return 'CN-44'\r\n",
+            "    return region\r\n",
+            "\r\n",
+            "\r\n",
+            "def scope_key(metadata, path, candidates):\r\n",
+            "    return {'pack':metadata['id'], 'version':metadata['version'],\r\n",
+            "            'country':metadata.get('country_code'), 'region':metadata.get('region_code'),\r\n",
+            "            'mapping_sha256':digest(path),\r\n",
+            "            'candidate_sha256':hashlib.sha256(json.dumps(candidates,sort_keys=True).encode()).hexdigest()}\r\n",
+            "\r\n",
+            "\r\n",
+            "def fresh_date(checked_date):\r\n",
+            "    try:\r\n",
+            "        age=dt.date.today()-dt.date.fromisoformat(checked_date)\r\n",
+            "        return 0<=age.days<MAX_AGE_DAYS\r\n",
+            "    except (ValueError,TypeError):\r\n",
+            "        return False\r\n",
+            "\r\n",
+            "\r\n",
+            "def fresh(report, key):\r\n",
+            "    return bool(report and report.get('policy')==POLICY and report.get('implementation_sha256')==fingerprint()\r\n",
+            "                and report.get('key')==key and fresh_date(report.get('checked_date')))\r\n",
+            "\r\n",
+            "\r\n",
+            "def compare(candidates, names, reported, metadata):\r\n",
+            "    import source_concepts\r\n",
+            "    results=[]\r\n",
+            "    for candidate in candidates:\r\n",
+            "        name=candidate['canonical_name'].casefold()\r\n",
+            "        relatives=source_concepts.SPLIT_DECISIONS[candidate['avilist_decision']]\r\n",
+            "        present=sorted(taxon for taxon in relatives if names.get(taxon,set()) & reported)\r\n",
+            "        current_codes=names.get(name,set())\r\n",
+            "        if not current_codes:\r\n",
+            "            status='taxonomy_not_aligned'\r\n",
+            "        elif name not in present:\r\n",
+            "            status='alternative_reported' if present else 'not_reported'\r\n",
+            "        else:\r\n",
+            "            status='current_species_reported'\r\n",
+            "        reason=source_concepts.REGIONAL_ACCEPTANCE.get((metadata['id'],candidate['source_key'],candidate['canonical_name']))\r\n",
+            "        if status=='not_reported' and reason:\r\n",
+            "            status='explicit_range_consistent'\r\n",
+            "        results.append({**candidate,'status':status,'other_reference_taxa_reported':[x for x in present if x!=name],\r\n",
+            "                        **({'review_evidence':reason} if status=='explicit_range_consistent' else {})})\r\n",
+            "    return results\r\n",
+            "\r\n",
+            "\r\n",
+            "def inspect(path, metadata, candidates, previous=None):\r\n",
+            "    key=scope_key(metadata,path,candidates)\r\n",
+            "    if fresh(previous,key) and not previous.get('blockers'):\r\n",
+            "        return previous\r\n",
+            "    report={'policy':POLICY,'implementation_sha256':fingerprint(),'key':key,'checked_date':dt.date.today().isoformat(),'results':[],'blockers':[]}\r\n",
+            "    if metadata.get('country_code') and metadata.get('source_gbif_sql_download_key') and not path.is_file():\r\n",
+            "        report['blockers']=[{'code':'regional_taxonomy_source_mapping_missing'}]\r\n",
+            "        return report\r\n",
+            "    if not candidates:\r\n",
+            "        return report\r\n",
+            "    try:\r\n",
+            "        region=region_for(metadata)\r\n",
+            "        names=current_taxonomy()\r\n",
+            "        raw=request('product/spplist/'+region)\r\n",
+            "        if (not isinstance(raw,list) or not raw or any(not isinstance(code,str) or not re.fullmatch('[a-z0-9]+',code) for code in raw)):\r\n",
+            "            raise ValueError('Invalid regional eBird species list')\r\n",
+            "        report['ebird_region']=region\r\n",
+            "        report['results']=compare(candidates,names,set(raw),metadata)\r\n",
+            "        report['blockers']=[{**item,'code':'historical_split_regional_review'} for item in report['results'] if item['status'] not in {'current_species_reported','explicit_range_consistent'}]\r\n",
+            "    except (ValueError,OSError) as error:\r\n",
+            "        report['blockers']=[{'code':'regional_taxonomy_evidence_unavailable','detail':str(error)}]\r\n",
+            "    return report\r\n",
+            "\r\n",
+            "\r\n",
+            "def require_ready(report, metadata, path, candidates):\r\n",
+            "    if not fresh(report,scope_key(metadata,path,candidates)) or report.get('blockers'):\r\n",
+            "        raise ValueError('Regional historical taxonomy review is missing, stale or unresolved; rerun candidate QA')\r\n",
+            "    if len(report.get('results',[]))!=len(candidates):\r\n",
+            "        raise ValueError('Regional historical taxonomy review does not cover every candidate')\r\n"
           ]
         }
       ],
