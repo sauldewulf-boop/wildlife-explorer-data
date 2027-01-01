@@ -11,6 +11,12 @@ switch ($Mode) {
     if ((Get-FileHash $source).Hash -cne '883EF93C4EA0814F4EDE2CC3E55D7A2B34C145703FF5657591128E2B7C619699') {throw 'Runtime checksum mismatch'}
     & $envelope open $source "$root/runtime.zip" 'runtime-v1'
     [IO.Compression.ZipFile]::ExtractToDirectory("$root/runtime.zip",$rt)
+    $taxonomyUpgrade=Join-Path $PSScriptRoot 'taxonomy-upgrade.py'
+    $taxonomyManifest=Join-Path $PSScriptRoot 'taxonomy-upgrade.json'
+    if ((Get-FileHash $taxonomyUpgrade).Hash -cne 'CB8BD25F54B7586821B6CAE8928A0B77400E920AC7E4DF68FE28F3E6EDC4C9EF' -or
+        (Get-FileHash $taxonomyManifest).Hash -cne '2259F6CF3265BE015EECC8A81BD92CC02D2D6552205CA872500A3FA842AA2F1C') {throw 'Taxonomy upgrade checksum mismatch'}
+    & python3 $taxonomyUpgrade $rt
+    if ($LASTEXITCODE -ne 0) {throw 'Taxonomy upgrade failed'}
     if (Test-Path -LiteralPath "$root/prior/checkpoint.enc") {
         & $envelope open "$root/prior/checkpoint.enc" "$root/state.zip" "state-$group"
         [IO.Compression.ZipFile]::ExtractToDirectory("$root/state.zip","$rt/state")
