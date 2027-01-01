@@ -1,4 +1,4 @@
-{"_saola_signature":"YS1VNH7JEPBRF3NuxPla4Xru+V6jB3oYrZqoI6G/0XGw0wCrJUjJi2Ea8JpMMx/GZFJ8MqRby8PS4udtg6u5CWJ3t9202Gdk7FvAbAjTRCTSGmSrHplL1hv6xTQFSCZHwKYvLQmCxx2aiwnKlL4mHpj41tITJQP3CCCf9ArICMLD9jMCdko7LBqIELLoSn7Q5XnT2Z8xv7t887sD6idJcUPP+8PwiKEkQwhoPQBeQAkHj2YmSYqlfee1LNJqYBStzlMcQ/1/HjMUWgvnDLNJuUMPk1NcGdsJRMPUrzlkSLtBbHZt4vbtUllkZz7W96muqub2LUwCwRSez9hFD+frAsaErtPYOCgcMEhvfSbMw4P84w4hKaSFdPPfTdARVgy7R+7ukBxKZH9WyxQWVtOkCKnFAr/EK/FF6epA7+F2dTDdmqXcDo+SUaRKKy5SK7ZENwOcwgtsrUzuk9A+uy+/ZSTK8znE+e/ylPVqfHrvMNqDba7NBFL3bJae6C97K8FX",
+{"_saola_signature":"beusXkWtNkhViGVFlsdkcKhL1blS66oi0TamWqW1c86mH0hqVBNybqjdJCOrJgaW4bHMRotMGvzzktjGXkfTQDR7JAdnQ8Cgy2QEQOSnbP+eAe4mHnlpatItTlSCDqHJQ4Pp91cl9rFpD6SQFWktEexq77I4Fx10crJar2eC7+DJZbafc3sk6lwA+Azz/E5qNd0JWwCxey3u+M6swTk7FKJ1r6B03KPFVhUWdmtCAJWzl6bHeK4AQzyvKMUabtt1neBoz6M+LnXFf8e6suSzCJ0NSOYZIe9oDIiT/pS1HmHJ4khdB0CnARCX7YMWaVGEMm9tXE+3mN4SAutjJ2/U8ogeRaDyWV4rbcAUxxeO1yWISnQBfofgNyUER5+O3hOy/uMsy4G9isiENt1PefSsVCqzxXlI/RZCoHcNa5sdJn9VjXody+IIQT12V8+5UzM8Y+AG5tJa5AWHLF8oHCLaV85hqpGJIgWiGV8uKAcrO8pI8BI/0gx9XNHWNlLOwwdl",
   "catalog_version": "2027.01.01.taxonomy2",
   "updated": "2027-01-01",
   "packs": [
@@ -5874,7 +5874,7 @@
       "id": "united_states_co_1y",
       "name": "United States · Colorado",
       "country_code": "US",
-      "version": "2027.01.01.taxonomy1",
+      "version": "2027.01.01.taxonomy2",
       "period_start": "2025-01-01",
       "period_end": "2026-12-31",
       "observation_count": 245847,
@@ -5887,7 +5887,7 @@
       "region_name": "Colorado",
       "region_code": "US-CO",
       "region_gid": "USA.6_1",
-      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-24624c4ca23d8c0c",
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-12cead7bf9905e76",
       "bird_observations": 235394,
       "mammal_observations": 10453,
       "species_count": 546,
@@ -5958,12 +5958,12 @@
           "Mammal Diversity Database 2.5"
         ],
         "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
-        "source_concept_sha256": "24624c4ca23d8c0cbf9288bef4841e9581856e94ee6ec277e8e54fc692f9ce29",
+        "source_concept_sha256": "12cead7bf9905e7630134cd5549d5b2404a416776b6b40aa6c259c53977c0118",
         "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
         "regional_checked_date": "2027-01-01",
         "blockers": 0,
         "documented_no_english": 0,
-        "report_sha256": "a14d70b438e9cb9e83961ccafe7d80a75be18e15cdc517d1ecc1d4dfef074dd1"
+        "report_sha256": "ef55409cc52739b58e755d03837cc37899764dbd681be7f8c0073248541943a1"
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
       "landcover_license": "CC BY 4.0",
@@ -5995,7 +5995,7 @@
       "source_ebird_occurrences": 3159523,
       "geospatial_display_cleaned": true,
       "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "national_source_review": "aac00ba82c37d32dcb1a2466953596303a50b5bbc5318aa557c13bf2ab36ad0c",
+      "national_source_review": "56a2c6a652476e795e33b11bef1d5fc6416e56f7209317e7c2dfa997998278b0",
       "observation_sources": [
         {
           "provider": "ebird",
@@ -6132,15 +6132,15 @@
         "policy": "portrait-v2",
         "species": 546,
         "photos": 542,
-        "misses": -538,
-        "photo_bytes_added": 31664810,
+        "misses": -537,
+        "photo_bytes_added": 31676966,
         "max_photo_bytes": 96000,
         "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
         "identity_quarantines": [],
-        "preserved": 542,
-        "api_lookups": 32,
+        "preserved": 541,
+        "api_lookups": 0,
         "preparation": {
-          "cached": 0,
+          "cached": 1,
           "selected": 0,
           "no-photo": 4,
           "deferred": 0,
@@ -6158,7 +6158,7 @@
         "retryable_unresolved": 0,
         "unresolved_species": [],
         "coverage_percent": 99.3,
-        "photo_payload_bytes": 31664810,
+        "photo_payload_bytes": 31676966,
         "licences": {
           "cc0": 7,
           "cc-by": 82,
@@ -6177,13 +6177,13 @@
       "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
       "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
       "species_photo_count": 542,
-      "species_photo_bytes": 29109186,
-      "size_bytes": 56173390,
-      "uncompressed_size_bytes": 119111680,
-      "sha256": "0c836db533a3563d0861ae167ccb619bb99c8c52addd3bc6e525415456483526",
-      "sqlite_sha256": "0d31dc4a595652de7c78fb77319c53037929a6d06557c3b23a9dd5bd15d0b92e",
+      "species_photo_bytes": 29118362,
+      "size_bytes": 56187561,
+      "uncompressed_size_bytes": 119123968,
+      "sha256": "f5cfe0df0cc79564117b690418a2fd71c52bf9f02e2a739a1bef4f94369efea6",
+      "sqlite_sha256": "097271674cf699541d65261e9fbc354ce69386b6e9b6ed4b724cc0d9ffa0be05",
       "file_name": "united_states_co_1y.sqlite3.zip",
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.01.taxonomy1.united_states_co_1y/united_states_co_1y.sqlite3.zip"
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.01.taxonomy2.united_states_co_1y/united_states_co_1y.sqlite3.zip"
     },
     {
       "id": "gambia_1y",
