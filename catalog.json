@@ -1,4 +1,4 @@
-{"_saola_signature":"M0yyaj+MiQEsCWfgWMj+ysIn759MYmQvQq1PHerwSc0GCJoKuBLEvc9IgKAw7zCNJXReGoPAZWrIQKUzz9XcF3zMFY5SMIwS3NP8YBMknJp7J8aqUxnLAw4uL6VPPIp1RjiKw7/ZJIkU/yi/yZ33I+Xcv/BDPsFDwRZOiqMphMC1YDiAJ2SEMBqDD7xjpkB442S6DX4Od6QUVeJUYUsW+PMcP/ANSeUAboRrwYKv7Ej1MNbQvYnzDz8Cy2Rovf9tWzx4rI3rNRSJip4OCJUL93NPVRHFhC21p60BkR9mCrvCCjFZEjx0TBZQraj/3cbZyRFEyk3H1+rVnuXAQLeFvqTUiMki1R5v3iZY6qMyPNEoLSacwT9+WxSJDgORJc6tCsuDyW6O3jeB4VDEEZ0tEfj9zjbeqm8UYxKqXLvfie0gct5LIP/e9e7701SrBR/YFsGM7hci9ycUOGayZcbqNY0QtJvu+kLXk2RWc1qmXVqrK8KaGSsgMjgriirOFVQ6",
+{"_saola_signature":"Ok0qoEl4ND0M3WZz0WFTBkEjbQZc8GAaZXHSeDUXqlK4dHSGXRdPsVAyWBK6MxxAz/g/b+H3RKUpGt6h5KHx/FiSEu/NBQW8zmyaisVhVWU4WOHXFHSKGzXnzBRvIJPsV5Cx7cHmk1CrPgzc77tipzV786Vpt3OPQVJdI3gmDa4yqR9PyQ/9zWIOAtRtuZy5ZmcZ2P4KeM8bJs284SuHuiGovfWqMRF0jLNH9eO6KsZGeXmNfg+yldPvYjPQtUAme0Q3Z886KW2KSGwqOKIJy4AWJFTubRjVp2iYInHuJSZ76v847zwjIhgEla0zX3SUdxeOm6auJBlbnB/0Yh9cgMVyoytXHxUkW5njewgJvehiVMNOuaa6DZb15XjU0KFw3WVlTOcd2wUEKTFajDANUUMD4GSpTv+LXkaFST13uEn3xq7zLIBz4uHET6A+4GF8c6Ueav/vQQj+mlTRKNWY2cSlLP1/Z57a9byvETdAoyeTlCbQOe0I2GUQOXP8ssH0",
   "catalog_version": "2027.01.02.fiveyear1",
   "updated": "2027-01-01",
   "packs": [
@@ -7,13 +7,13 @@
       "name": "Armenia",
       "country_code": "AM",
       "schema_version": 1,
-      "version": "2027.01.01.taxonomy2",
+      "version": "2027.01.02.fiveyear1",
       "period_start": "2025-01-01",
       "period_end": "2026-12-31",
-      "observation_count": 18696,
+      "observation_count": 18660,
       "bird_observations": 18463,
-      "mammal_observations": 233,
-      "species_count": 340,
+      "mammal_observations": 197,
+      "species_count": 336,
       "region_count": 16,
       "first_observation_date": "2025-01-01",
       "last_observation_date": "2026-12-31",
@@ -35,14 +35,13 @@
       "mammal_curated_name_species": 46,
       "mammal_scientific_fallback_species": 0,
       "curated_taxon_corrections": true,
-      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-12cead7bf9905e76-legacy-fc639959fda32eb6",
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-23df5aefe73b8b23-legacy-fc639959fda32eb6",
       "source_counts": {
         "ebird": 31546,
-        "inaturalist": 2789,
+        "inaturalist": 2731,
         "observation": 3647,
         "ebird_recent": 73
       },
-      "source_ebird_occurrences": 31546,
       "source_gbif_sql_download_key": "0007038-261214114630708",
       "source_gbif_sql_doi": "10.15468/dl.7nredx",
       "summary_resolution_degrees": 0.05,
@@ -57,15 +56,19 @@
       "common_name_review": {
         "bird_curated": 303,
         "bird_fallback": 1,
-        "mammal_curated": 36,
+        "mammal_curated": 32,
         "mammal_fallback": 0,
-        "changed_species": 51,
-        "unchanged_species": 289,
+        "changed_species": 14,
+        "unchanged_species": 322,
         "taxon_corrections": 1
       },
-      "geospatial_display_cleaned": true,
-      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
       "exact_english_fallback": [
+        {
+          "species_id": "gbif:7937336",
+          "scientific_name": "Charadrius dubius",
+          "english_name": "Little Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
         {
           "species_id": "gbif:7937336",
           "scientific_name": "Charadrius dubius",
@@ -79,7 +82,6 @@
         "species": 0,
         "report": "taxonomy-reference-recovery.json"
       },
-      "national_source_review": "a1bfc059fd311d57b50a9d96942df0703344f5f356662b3086f0e4f0c5a13d35",
       "recent_ebird": {
         "added": 73,
         "taxonomy": 3,
@@ -88,6 +90,48 @@
         "fetched": "2027-01-01",
         "received": 78
       },
+      "canonical_taxonomy": {
+        "policy": "current-reference-label-review-v4",
+        "reference": [
+          "AviList v2026",
+          "Mammal Diversity Database 2.5"
+        ],
+        "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+        "source_concept_sha256": "23df5aefe73b8b237bdbd5731a79206bac26cf634232f3c6f21b92de95bd47e6",
+        "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
+        "regional_checked_date": "2027-01-01",
+        "blockers": 0,
+        "documented_no_english": 0,
+        "report_sha256": "ae6df2c46d94a6a070378893ee4538dd762af7ff1c850427753a086dcc47afcd"
+      },
+      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
+      "landcover_license": "CC BY 4.0",
+      "marine_family_compatibility": {
+        "policy": "exact-marine-family-compatibility-v1",
+        "family_aliases": {
+          "Pelecanoididae": "Procellariidae",
+          "Hyperoodontidae": "Ziphiidae"
+        },
+        "additional_families": [
+          "Stercorariidae"
+        ],
+        "references": {
+          "Pelecanoididae": "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=174664",
+          "Hyperoodontidae": "https://www.marinespecies.org/aphia.php?id=136986&p=taxdetails",
+          "Stercorariidae": "https://www.allaboutbirds.org/guide/browse/taxonomy/Stercorariidae",
+          "pelagic_skua_evidence": "https://www.birds.cornell.edu/ccb/welcome-aboard-the-rv-jaeger/"
+        },
+        "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
+      },
+      "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
+      "bird_species_count": 304,
+      "mammal_species_count": 32,
+      "ebird_summary_overview": true,
+      "ebird_summary_species_table": true,
+      "source_ebird_occurrences": 31546,
+      "geospatial_display_cleaned": true,
+      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
+      "national_source_review": "08d14d51934e95d1da47c9eac4067cb0f876957af5ae2ad601f0699883c7e04e",
       "observation_sources": [
         {
           "provider": "ebird",
@@ -111,7 +155,7 @@
           "title": "iNaturalist Research-grade Observations",
           "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
-          "represented_occurrences": 2789
+          "represented_occurrences": 2731
         },
         {
           "provider": "ebird_recent",
@@ -122,20 +166,6 @@
         }
       ],
       "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
-      "canonical_taxonomy": {
-        "policy": "current-reference-label-review-v4",
-        "reference": [
-          "AviList v2026",
-          "Mammal Diversity Database 2.5"
-        ],
-        "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
-        "source_concept_sha256": "12cead7bf9905e7630134cd5549d5b2404a416776b6b40aa6c259c53977c0118",
-        "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
-        "regional_checked_date": "2027-01-01",
-        "blockers": 0,
-        "documented_no_english": 0,
-        "report_sha256": "6ea2c1dc78e95955014651959d8ecb431fd6579c9e436752df80f4e79a3f52f7"
-      },
       "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
       "display_quality_counts": {
         "habitat_approximation": 786,
@@ -161,21 +191,19 @@
         "taxa": 0,
         "source_occurrences": 0
       },
-      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
-      "landcover_license": "CC BY 4.0",
       "species_photo_summary": {
         "policy": "portrait-v2",
-        "species": 340,
-        "photos": 339,
-        "misses": 1,
-        "photo_bytes_added": 18264896,
+        "species": 336,
+        "photos": 335,
+        "misses": -334,
+        "photo_bytes_added": 17948684,
         "max_photo_bytes": 96000,
         "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
         "identity_quarantines": [],
-        "preserved": 0,
-        "api_lookups": 8,
+        "preserved": 335,
+        "api_lookups": 0,
         "preparation": {
-          "cached": 339,
+          "cached": 0,
           "selected": 0,
           "no-photo": 1,
           "deferred": 0,
@@ -184,25 +212,25 @@
       },
       "portrait_coverage": {
         "bird_species": 304,
-        "mammal_species": 36,
-        "total_species": 340,
-        "portrait_v2_count": 339,
+        "mammal_species": 32,
+        "total_species": 336,
+        "portrait_v2_count": 335,
         "curated_count": 17,
-        "automatic_count": 322,
+        "automatic_count": 318,
         "no_acceptable_portrait": 1,
         "retryable_unresolved": 0,
         "unresolved_species": [],
         "coverage_percent": 99.7,
-        "photo_payload_bytes": 18264896,
+        "photo_payload_bytes": 17948684,
         "licences": {
           "cc0": 6,
-          "cc-by": 75,
+          "cc-by": 73,
           "cc-by-sa": 8,
-          "cc-by-nc": 245,
+          "cc-by-nc": 243,
           "cc-by-nc-sa": 5
         },
         "providers": {
-          "inaturalist": 330,
+          "inaturalist": 326,
           "wikimedia": 9
         }
       },
@@ -210,37 +238,16 @@
       "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
       "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
       "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
-      "marine_family_compatibility": {
-        "policy": "exact-marine-family-compatibility-v1",
-        "family_aliases": {
-          "Pelecanoididae": "Procellariidae",
-          "Hyperoodontidae": "Ziphiidae"
-        },
-        "additional_families": [
-          "Stercorariidae"
-        ],
-        "references": {
-          "Pelecanoididae": "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=174664",
-          "Hyperoodontidae": "https://www.marinespecies.org/aphia.php?id=136986&p=taxdetails",
-          "Stercorariidae": "https://www.allaboutbirds.org/guide/browse/taxonomy/Stercorariidae",
-          "pelagic_skua_evidence": "https://www.birds.cornell.edu/ccb/welcome-aboard-the-rv-jaeger/"
-        },
-        "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
-      },
-      "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
       "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
-      "species_photo_count": 339,
-      "species_photo_bytes": 16717360,
-      "bird_species_count": 304,
-      "mammal_species_count": 36,
-      "size_bytes": 20203654,
-      "uncompressed_size_bytes": 26529792,
-      "sha256": "59c474e9c4170c1cd8ff78153eac485d6ae647ac30ca3a827a0c9d14c1bca604",
-      "sqlite_sha256": "a843289585acb1cab0bade258913efff3d4d0255d003dc1d477142892f868feb",
+      "species_photo_count": 335,
+      "species_photo_bytes": 16423818,
+      "size_bytes": 19656932,
+      "uncompressed_size_bytes": 26169344,
+      "sha256": "f4ef2c2bd167509648d717036df4a800d8177ac780385ba5d19e0f8fcfab1b2c",
+      "sqlite_sha256": "78f9789bf4f25b9a1055e1be3e1129a6beba3d44e4598f5b1b227808b6d54a98",
       "file_name": "am_1y.sqlite3.zip",
-      "ebird_summary_overview": true,
-      "ebird_summary_species_table": true,
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.01.taxonomy2.am_1y/am_1y.sqlite3.zip"
+      "source_gbif_backfill_download_key": "0030888-261214114630708",
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear1.am_1y/am_1y.sqlite3.zip"
     },
     {
       "id": "australia_1y",
