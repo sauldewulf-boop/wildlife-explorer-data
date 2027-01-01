@@ -1,4 +1,4 @@
-{"_saola_signature":"ArTr5+m3iFQtLRed/U28HZQZM7GVsXTH6zcpuDoiJq1xDxTD4rjcsAsldh93qSGOr1tQxqjr4Coqgv5rHYdd89DMb8y7rR9jP7T8PpL0ErSz+8lSsHmZ5O8s/1xGkaEHKwXG46036U90Yf+WeHsIsb5iHTGdp0j7DGHD4W6kOO/tV3OZtMKRrCDi7xFyQb8Jt7EP4MvTBjF07mtwF9y5cWqmX5lbjYWXdkoRW510gI6vjbVp17mgvO9MIsZ5HXc6RDSIse0Q09eQuf7ybVnxWg5yLxgCsn3uUT1VBplXEr+rVj75el/bEf/24PbanoqrXzdgT3Qn9Gxrdhk3cjr74UCuCC7kotzCVQeOPP1BnZWQX3giSkfto77oTehjX3TV1dOnlcGVlAJALejTQCh+rsuy63lulu2B6nNfXW5uRFM8BhUPIFh68zuHxx32tRvEFplnSyYlf0vc31d7etHVlBFp64l2tqey04EcjABFyUXZcRT6nm8L0qwCDwsBZalR",
+{"_saola_signature":"U3AUJSGZsS/rI4Jw3d4m2WtotUDhkh/47TSm76vPT5dr/BesJdLrYZ3UTaN9eYn6mg404womzQ+mEhBLE8l+Aahfvj7Q4QXXmbT6y1v7KLvKGwsiqGig+6yLAdo2hMV0vCDqlfjYABom73mzt//K8Q5Q6LRy4/J9SkCle8LdqxRjumbspjW1pYTMipbMCCtwA4rI4w6qrcK2VLrizWBrCWesaQ11oBR40y47G5JJDt2jBpRvL4jD7SOogp8iaLutZatwda4bOqyDjERZOabu9mjPVWszxewzBMAYPzl4ScS/bYPyC/LlUscvJoI7fR7r/j0meu5HuaR5zkmFv5Mcwa+iUVK7p9xJp+U1zyghYoltwDyFBhMGsPpdnSPdd9wMUIw7KNaqvA9BaOqCvrZjsRG7POUaeVW1v4fC7FLyAGrRtpv4S5ra7w7lEqcQ07+iCP5S+VlKobazjY+xAncXDT7MVHuP8ypFamQmj5mJQc1/5C6JbnVtSbWFFJxtxz4K",
   "catalog_version": "2027.01.01.taxonomy2",
   "updated": "2027-01-01",
   "packs": [
@@ -7042,7 +7042,7 @@
       "id": "benin_1y",
       "name": "Benin",
       "country_code": "BJ",
-      "version": "2027.01.01.taxonomy1",
+      "version": "2027.01.01.taxonomy2",
       "period_start": "2025-01-01",
       "period_end": "2026-12-01",
       "observation_count": 1930,
@@ -7051,7 +7051,7 @@
       "north": 12.193247,
       "east": 3.529159,
       "regions_enabled": false,
-      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-24624c4ca23d8c0c-wa-2669dc9be47fe928",
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-12cead7bf9905e76-wa-2669dc9be47fe928",
       "bird_observations": 1528,
       "mammal_observations": 402,
       "species_count": 312,
@@ -7077,8 +7077,8 @@
         "bird_fallback": 0,
         "mammal_curated": 37,
         "mammal_fallback": 0,
-        "changed_species": 17,
-        "unchanged_species": 295,
+        "changed_species": 19,
+        "unchanged_species": 293,
         "taxon_corrections": 0
       },
       "exact_english_fallback": [
@@ -7122,12 +7122,12 @@
           "Mammal Diversity Database 2.5"
         ],
         "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
-        "source_concept_sha256": "24624c4ca23d8c0cbf9288bef4841e9581856e94ee6ec277e8e54fc692f9ce29",
+        "source_concept_sha256": "12cead7bf9905e7630134cd5549d5b2404a416776b6b40aa6c259c53977c0118",
         "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
         "regional_checked_date": "2027-01-01",
         "blockers": 0,
         "documented_no_english": 0,
-        "report_sha256": "936fea03c543f3ea3d0e2f308f28ff12f8750540a220448899bc93a8d3af2eb4"
+        "report_sha256": "18bf3e0dab09899d20afd6fc9da2091a6bdd1fa164de8fd3b005495da1fc2f6e"
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
       "landcover_license": "CC BY 4.0",
@@ -7159,7 +7159,7 @@
       "source_ebird_occurrences": 576,
       "geospatial_display_cleaned": true,
       "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "national_source_review": "db4744f5e8ea6f09ff8933b962976c48c85bdfc39da55756232baff97f8e43df",
+      "national_source_review": "02b96c065eaf703ad4c35b8c71b7d028328c6dc050f584814c2fe4eb098ec047",
       "observation_sources": [
         {
           "provider": "ebird",
@@ -7220,15 +7220,15 @@
         "policy": "portrait-v2",
         "species": 312,
         "photos": 297,
-        "misses": -281,
-        "photo_bytes_added": 15804684,
+        "misses": -280,
+        "photo_bytes_added": 15772392,
         "max_photo_bytes": 96000,
         "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
         "identity_quarantines": [],
-        "preserved": 296,
-        "api_lookups": 8,
+        "preserved": 295,
+        "api_lookups": 0,
         "preparation": {
-          "cached": 1,
+          "cached": 2,
           "selected": 0,
           "no-photo": 15,
           "deferred": 0,
@@ -7246,12 +7246,12 @@
         "retryable_unresolved": 0,
         "unresolved_species": [],
         "coverage_percent": 95.2,
-        "photo_payload_bytes": 15804684,
+        "photo_payload_bytes": 15772392,
         "licences": {
           "cc0": 9,
-          "cc-by": 30,
+          "cc-by": 31,
           "cc-by-sa": 6,
-          "cc-by-nc": 248,
+          "cc-by-nc": 247,
           "cc-by-nc-sa": 4
         },
         "providers": {
@@ -7265,13 +7265,13 @@
       "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
       "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
       "species_photo_count": 297,
-      "species_photo_bytes": 14423084,
-      "size_bytes": 16833110,
-      "uncompressed_size_bytes": 18206720,
-      "sha256": "18de554668c33e4ec941c804ba97b6d25092a8d9be8219678af0a5bcf514514b",
-      "sqlite_sha256": "b9cae1f1a3231b06bfe48e359a57ce0d9cce973559d7929e83605f4660864481",
+      "species_photo_bytes": 14390486,
+      "size_bytes": 16280308,
+      "uncompressed_size_bytes": 18182144,
+      "sha256": "3f7040e785f60a6f27ad6ea1461661460cd1864b7aab5a6ec949aca0f77c7151",
+      "sqlite_sha256": "7ac36813044977b1357ebd8ca6be688b09a171bb7eda0d5b6d6f2efb88ac0284",
       "file_name": "benin_1y.sqlite3.zip",
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.01.taxonomy1.benin_1y/benin_1y.sqlite3.zip"
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.01.taxonomy2.benin_1y/benin_1y.sqlite3.zip"
     },
     {
       "id": "cabo_verde_1y",
