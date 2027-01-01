@@ -14,7 +14,7 @@ switch ($Mode) {
     $taxonomyUpgrade=Join-Path $PSScriptRoot 'taxonomy-upgrade.py'
     $taxonomyManifest=Join-Path $PSScriptRoot 'taxonomy-upgrade.json'
     if ((Get-FileHash $taxonomyUpgrade).Hash -cne '53DBFBDD0DD26CC8508F4444EFD9ACC8ECADD59648F2251D6A85E10FF9B32EE0' -or
-        (Get-FileHash $taxonomyManifest).Hash -cne '7665727902411012AFDA540483234CC17062AC6F4215155EB191D146DF8FD224') {throw 'Taxonomy upgrade checksum mismatch'}
+        (Get-FileHash $taxonomyManifest).Hash -cne '6F1E2C158DD3B0B75EC6EEB88BF39BAAE00AE85E8B69A028BBD4B97F144A5122') {throw 'Taxonomy upgrade checksum mismatch'}
     & python3 $taxonomyUpgrade $rt
     if ($LASTEXITCODE -ne 0) {throw 'Taxonomy upgrade failed'}
     if (Test-Path -LiteralPath "$root/prior/checkpoint.enc") {
