@@ -7,7 +7,7 @@ import sys
 ROOT=Path(sys.argv[1]).resolve()
 PATCH=Path(__file__).with_name('taxonomy-upgrade.json')
 ALLOWED={'future/pipeline/canonical_taxonomy.py','future/pipeline/national_source.py',
-         'future/pipeline/source_concepts.py','future/pipeline/regional_taxonomy_gate.py','future/pipeline/legacy_scope_review.py'}
+         'future/pipeline/source_concepts.py','future/pipeline/regional_taxonomy_gate.py','future/pipeline/legacy_scope_review.py','future/pipeline/ebird_recent.py'}
 
 
 def digest(data):

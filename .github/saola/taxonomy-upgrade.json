@@ -1934,6 +1934,39 @@
         }
       ],
       "new": true
+    },
+    "future/pipeline/ebird_recent.py": {
+      "base_sha256": "d156231b2e149e7c4d58fdd65f0fb0b4014c7671fafabea749732886fe7665dc",
+      "target_sha256": "7770c580d5a2d19105350ee293805a43fd39a781a74d3662a6f0a8325a819bb9",
+      "changes": [
+        {
+          "start": 10,
+          "end": 10,
+          "lines": [
+            "import time\r\n"
+          ]
+        },
+        {
+          "start": 46,
+          "end": 51,
+          "lines": [
+            "    for attempt in range(4):\r\n",
+            "        try:\r\n",
+            "            with urllib.request.build_opener(NoRedirect).open(req, timeout=30) as resp:\r\n",
+            "                raw = json.load(resp)\r\n",
+            "            break\r\n",
+            "        except HTTPError as exc:\r\n",
+            "            if exc.code not in (429, 500, 502, 503, 504) or attempt==3:\r\n",
+            "                raise RuntimeError(f'eBird HTTP {exc.code}; retry after {exc.headers.get(\"Retry-After\",\"provider recovery\")}') from None\r\n",
+            "            try:\r\n",
+            "                delay = float(exc.headers.get('Retry-After','5'))\r\n",
+            "            except ValueError:\r\n",
+            "                delay = 5\r\n",
+            "            time.sleep(max(4,delay) + 1)\r\n"
+          ]
+        }
+      ],
+      "new": false
     }
   }
 }
