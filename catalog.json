@@ -1,4 +1,4 @@
-{"_saola_signature":"kslMI4Id+5NAa4F4N7NPE7dbF4IQJwObFEGiSl+xxAV6+jJPmG7iOVRpinYo1sIEm6jLDwSd8iJUJf4zsgcHNUf3IizwwxM2j1lgdfpIKNedJBS9zRHLMJSVopVjvkCu0630GyO6jvSg3G8YxkszT3bYA6QjccA1ypaH0qP5dPd/FO//9r9jRMnfMWBzp+6G1R8rycGZJP/Ov77TU+Y+XncnbkW7Z6TigtYeU0L98nA2z0Lok1iig7YBPCRyeUqjOoHb2RyMsUbELFadJvIXCEBHk5zP2Nyv8/CHhSUJUFbedC3fc/AcPcVIgxOhFcMoRiouJ3tqvaZFgkU8aDKhqZId6ZXCVP2/MBKZTYZXjQkXkSfqMmVHyClnbIlu4PRtrYdMTBKkXESxfBgMt+Y6JRRIRl8QFjaarXKPlWRFfPk9wcEP+rYqcxNBVetTqaeMD4pnw3TROPVcxiWplmRZUEjbgzfFOW2YsqCIu7xxSH2fAOeHfS4CrV6oeTbT5Vw5",
+{"_saola_signature":"p716SEZ/nf1D1W5nAmHS429X2DSBARNRxuW/VLi6GZwhtJB/in9Hlu1sV7/6pTXr7srGhTBjaM9AkRq7kcijlWox4h77AVeml+6Rkr0iC6w77eyQZLtr4vr546Dgr6zYghySlEPWx/hEYkSoXtyfhYga7gIcVX3id6BnI70Kq6goBc1jALbon9Xge+NfOU3KasKqVPBSf8Qi5Vq32Orql2boBiH/c6X7hNgCoRwafZHTCeBISBj3CP84brm2YBqxTzoJYOQs34ZZM26CeVKvJSczbtT4vu8kH2TDja5dbAJn0CwsVpEm5srKisLw83DZ59RoN7qqyIdsIGqqvAm0aZiC927kXXmM6qyxDaBqBREW5SvL/2hAQ/8xHSSOeRflmX/jXNee1Z65udNnL+kJ+26Go+J2DDvq6Yht0ttAXtabOoul+Rcw+0Eiv44CQlE8BzHoE42LG5/mNaiiu7tAY55Jycu1vLUsy9oBHA6STg/cE2E24zoeyfA9zmdw7jN4",
   "catalog_version": "2027.01.02.fiveyear1",
   "updated": "2027-01-02",
   "packs": [
@@ -9161,25 +9161,25 @@
       "id": "mali_1y",
       "name": "Mali",
       "country_code": "ML",
-      "version": "2026.12.27.addml1",
-      "period_start": "2025-01-25",
+      "version": "2027.01.02.fiveyear1",
+      "period_start": "2021-01-16",
       "period_end": "2026-09-25",
-      "observation_count": 284,
+      "observation_count": 470,
       "south": 10.781396,
       "west": -11.669601,
-      "north": 17.388771,
-      "east": 0.641728,
+      "north": 20.380569,
+      "east": 2.9547,
       "regions_enabled": false,
-      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v2-wa-feaa4f011bc771b9",
-      "bird_observations": 282,
-      "mammal_observations": 2,
-      "species_count": 80,
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-23df5aefe73b8b23-wa-feaa4f011bc771b9",
+      "bird_observations": 467,
+      "mammal_observations": 3,
+      "species_count": 173,
       "source_counts": {
-        "ebird": 320,
-        "inaturalist": 59,
+        "ebird": 475,
+        "inaturalist": 94,
+        "observation": 17,
         "ebird_recent": 0
       },
-      "source_ebird_occurrences": 320,
       "source_gbif_sql_download_key": "0021186-261214114630708",
       "source_gbif_sql_doi": "10.15468/dl.pyrsb4",
       "summary_resolution_degrees": 0.05,
@@ -9192,16 +9192,14 @@
         "mammals": "MDD 2.5"
       },
       "common_name_review": {
-        "bird_curated": 78,
+        "bird_curated": 170,
         "bird_fallback": 0,
-        "mammal_curated": 2,
+        "mammal_curated": 3,
         "mammal_fallback": 0,
-        "changed_species": 80,
-        "unchanged_species": 0,
+        "changed_species": 100,
+        "unchanged_species": 73,
         "taxon_corrections": 0
       },
-      "geospatial_display_cleaned": true,
-      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
       "exact_english_fallback": [],
       "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
       "taxonomy_reference_recovery": {
@@ -9209,117 +9207,30 @@
         "species": 0,
         "report": "taxonomy-reference-recovery.json"
       },
-      "national_source_review": "d60b17d6c704943dc4de7992fef9979eb0060c519856c5af60aa2ab16b22a1c1",
       "recent_ebird": {
         "added": 0,
         "taxonomy": 0,
         "overlap": 0,
         "region": "ML",
-        "fetched": "2026-12-29",
+        "fetched": "2027-01-02",
         "received": 0
       },
-      "observation_sources": [
-        {
-          "provider": "ebird",
-          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
-          "title": "EOD – eBird Observation Dataset",
-          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
-          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
-          "represented_occurrences": 320
-        },
-        {
-          "provider": "inaturalist",
-          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
-          "title": "iNaturalist Research-grade Observations",
-          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
-          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
-          "represented_occurrences": 59
-        }
-      ],
-      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
       "canonical_taxonomy": {
-        "policy": "current-reference-label-review-v2",
+        "policy": "current-reference-label-review-v4",
         "reference": [
           "AviList v2026",
           "Mammal Diversity Database 2.5"
         ],
         "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+        "source_concept_sha256": "23df5aefe73b8b237bdbd5731a79206bac26cf634232f3c6f21b92de95bd47e6",
+        "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
+        "regional_checked_date": "2027-01-02",
         "blockers": 0,
         "documented_no_english": 0,
-        "report_sha256": "641fbc0a9dd80890a3b6a76964368120cbbb8f8a95f89676fa0042caf80630ee"
-      },
-      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
-      "display_quality_counts": {
-        "hidden_unresolved": 10,
-        "habitat_approximation": 2
-      },
-      "introduced_species_review": {
-        "parser_version": 3,
-        "country_code": "ML",
-        "names": [],
-        "ambiguous_not_hidden": [],
-        "dataset_key": "b618b6dd-0294-4ca6-af5b-1739d633e4af",
-        "source": "https://www.gbif.org/dataset/b618b6dd-0294-4ca6-af5b-1739d633e4af",
-        "title": "Global Register of Introduced and Invasive Species - Mali",
-        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-        "fetched": "2026-12-29",
-        "native_range_conflicts_not_hidden": [],
-        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
-        "hidden_rows": 0
-      },
-      "hybrid_review": {
-        "taxa": 0,
-        "source_occurrences": 0
+        "report_sha256": "a66aad6f000944898e4d2501dacd3746df4723cfb80ac930ff435957c0a0fa51"
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
       "landcover_license": "CC BY 4.0",
-      "species_photo_summary": {
-        "policy": "portrait-v2",
-        "species": 80,
-        "photos": 77,
-        "misses": 3,
-        "photo_bytes_added": 4112944,
-        "max_photo_bytes": 96000,
-        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
-        "identity_quarantines": [],
-        "preserved": 0,
-        "api_lookups": 216,
-        "preparation": {
-          "cached": 13,
-          "selected": 64,
-          "no-photo": 3,
-          "deferred": 0,
-          "not_attempted": 0
-        }
-      },
-      "portrait_coverage": {
-        "bird_species": 78,
-        "mammal_species": 2,
-        "total_species": 80,
-        "portrait_v2_count": 77,
-        "curated_count": 2,
-        "automatic_count": 75,
-        "no_acceptable_portrait": 3,
-        "retryable_unresolved": 0,
-        "unresolved_species": [],
-        "coverage_percent": 96.2,
-        "photo_payload_bytes": 4112944,
-        "licences": {
-          "cc0": 4,
-          "cc-by": 8,
-          "cc-by-sa": 1,
-          "cc-by-nc": 62,
-          "cc-by-nc-sa": 2
-        },
-        "providers": {
-          "inaturalist": 76,
-          "wikimedia": 1
-        }
-      },
-      "portrait_policy": "portrait-v2",
-      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
-      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
-      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
       "marine_family_compatibility": {
         "policy": "exact-marine-family-compatibility-v1",
         "family_aliases": {
@@ -9338,22 +9249,126 @@
         "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
       },
       "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
-      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
-      "species_photo_count": 77,
-      "species_photo_bytes": 3752718,
-      "first_observation_date": "2025-01-25",
+      "first_observation_date": "2021-01-16",
       "last_observation_date": "2026-09-25",
-      "bird_species_count": 78,
-      "mammal_species_count": 2,
-      "size_bytes": 4259117,
-      "uncompressed_size_bytes": 4771840,
-      "sha256": "bb65c67973e3828ca742daa3bfa5f178ef64b3063c9d6c5e4c3bbf35b5ea1353",
-      "sqlite_sha256": "c0fd65a95de9ecc5eb6dcb6e525d9677a407652a9d49e192d7f70506a54e090e",
-      "file_name": "mali_1y.sqlite3.zip",
+      "bird_species_count": 170,
+      "mammal_species_count": 3,
       "archive": "zip",
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.12.27.addml1.mali_1y/mali_1y.sqlite3.zip"
+      "source_ebird_occurrences": 475,
+      "geospatial_display_cleaned": true,
+      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
+      "national_source_review": "cc4b13fadcf6ec2a6a85522944c4e210aa11216327ef15a67896860e973b78f7",
+      "observation_sources": [
+        {
+          "provider": "ebird",
+          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "title": "EOD – eBird Observation Dataset",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "represented_occurrences": 475
+        },
+        {
+          "provider": "observation",
+          "dataset_key": "8a863029-f435-446a-821e-275f4f641165",
+          "title": "Observation.org, Nature data from around the World",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
+          "represented_occurrences": 17
+        },
+        {
+          "provider": "inaturalist",
+          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "title": "iNaturalist Research-grade Observations",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "represented_occurrences": 94
+        }
+      ],
+      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
+      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
+      "display_quality_counts": {
+        "hidden_unresolved": 18,
+        "habitat_approximation": 2,
+        "marine": 2,
+        "freshwater": 3
+      },
+      "introduced_species_review": {
+        "parser_version": 3,
+        "country_code": "ML",
+        "names": [],
+        "ambiguous_not_hidden": [],
+        "dataset_key": "b618b6dd-0294-4ca6-af5b-1739d633e4af",
+        "source": "https://www.gbif.org/dataset/b618b6dd-0294-4ca6-af5b-1739d633e4af",
+        "title": "Global Register of Introduced and Invasive Species - Mali",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "fetched": "2027-01-02",
+        "native_range_conflicts_not_hidden": [],
+        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
+        "hidden_rows": 0
+      },
+      "hybrid_review": {
+        "taxa": 0,
+        "source_occurrences": 0
+      },
+      "species_photo_summary": {
+        "policy": "portrait-v2",
+        "species": 173,
+        "photos": 166,
+        "misses": -70,
+        "photo_bytes_added": 8955136,
+        "max_photo_bytes": 96000,
+        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+        "identity_quarantines": [],
+        "preserved": 77,
+        "api_lookups": 17,
+        "preparation": {
+          "cached": 86,
+          "selected": 3,
+          "no-photo": 7,
+          "deferred": 0,
+          "not_attempted": 0
+        }
+      },
+      "portrait_coverage": {
+        "bird_species": 170,
+        "mammal_species": 3,
+        "total_species": 173,
+        "portrait_v2_count": 166,
+        "curated_count": 2,
+        "automatic_count": 164,
+        "no_acceptable_portrait": 7,
+        "retryable_unresolved": 0,
+        "unresolved_species": [],
+        "coverage_percent": 96.0,
+        "photo_payload_bytes": 8955136,
+        "licences": {
+          "cc0": 7,
+          "cc-by": 23,
+          "cc-by-sa": 3,
+          "cc-by-nc": 130,
+          "cc-by-nc-sa": 3
+        },
+        "providers": {
+          "inaturalist": 165,
+          "wikimedia": 1
+        }
+      },
+      "portrait_policy": "portrait-v2",
+      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
+      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
+      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
+      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+      "species_photo_count": 166,
+      "species_photo_bytes": 8156920,
+      "size_bytes": 9233311,
+      "uncompressed_size_bytes": 10108928,
+      "sha256": "a9ed46489eeb06ba924739ce7d36690c46dc61373b176062db7ccb02a32bdf86",
+      "sqlite_sha256": "c6f8bc5e61f1d87e741ea319b78eb1859448f84793eee8ee33bcf19e31737e4e",
+      "file_name": "mali_1y.sqlite3.zip",
+      "source_gbif_backfill_download_key": "0031035-261214114630708",
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear1.mali_1y/mali_1y.sqlite3.zip"
     },
     {
       "id": "mauritania_1y",
