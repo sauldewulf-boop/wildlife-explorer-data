@@ -1,4 +1,4 @@
-{"_saola_signature":"JvWQCSVHMA5jRfcOQSyMhx6G2/PBrJD8Q7HimBRz2APyqzgBa3d/4CofB5DuSsayNLMtRG79TWEy6/oO217WBBm8tw5E6mr7HyPSx19VeHED6mvXai/j8cPB+eVEF6QEJSLDPV4kbZzLIljwH/TCrhZ7U+GcHgQ1eJ8GaFfvJw2bGZnoYfoqqWtPHAd8oM+OIonvojNY97yGD5EgSgAJgWJ6ayEMLiotTJz6++weyXi3+NZHeCwiyPpRkv5PU+oTzlLcfJz1yeXJgaNqVqH1hsd2Z6dyJAm/KRXGIPniRZ7Ccguk7V2T21ZOFv8OiUpLdV8MMLPOT5+sOTWXq7IR7vwklXbiWnfy8Xe1912p+BFXOBJqOd0Z+PzwAvxtmKeSsow4bin4ZKwQw5vL9cQKCmOZvj8tL7gXbJDjC6VETUW7/n5vRPu/uDRcYaqhUjgzKFeMigk4P1AFI1j2XsPWl6nH7K4FoB32M8xk1OdY+cTnhmVljURdEHWFtFarBn/H",
+{"_saola_signature":"oy87juRAt/hQPKLNziXThGBxEX+Y67muqSF+NoiiaLUoDdlcX6XuSXI17w8YSiy+8O7xITjlGQZr4crHMWYowfnGeYqplzPVvRvVHZJ16nIaYGLHxjuZE7lkteKrX4+umfz/fUk4ptGgyGGuH5fsDy4YZUzMbGr0LHCl+SlyQUvBQLP2cHxIqjO0zPZGB+SoBgz16wq4rfK5n91OSdc8iphklDF8048e7zilJtuU3R5tdtwiBIF7dSXucmwN/QD0f1rDNzTKh8fFNAOl3L7dlW4+pHh1EI+FshG6Kup7oYcm4+IJ3r89AqkujS6cS+1TpFoGKwy9+2Ye/uPpQv7xoBbiKcNkgFwcS3t1FjblZSnFtKf2a8RiccXYbjN6Qo/f3RuKpmU2rnQvkn/+IgUS0yn6oN4kmRugLk0BdowAO7C5RUKjuW8gu6fXSDMeYPSZopGqswQH7ubJBrzi8E2zNbgIddAxIqUWL4Z3g8fuQnpDAU+yNR0mjiRBucadH+tC",
   "catalog_version": "2027.01.02.fiveyear4",
   "updated": "2027-01-02",
   "packs": [
@@ -12620,23 +12620,23 @@
       "id": "mali_1y",
       "name": "Mali",
       "country_code": "ML",
-      "version": "2027.01.02.fiveyear1",
+      "version": "2027.01.02.fiveyear4",
       "period_start": "2021-01-16",
       "period_end": "2026-09-25",
-      "observation_count": 470,
+      "observation_count": 985,
       "south": 10.781396,
       "west": -11.669601,
       "north": 20.380569,
       "east": 2.9547,
       "regions_enabled": false,
-      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-23df5aefe73b8b23-wa-feaa4f011bc771b9",
-      "bird_observations": 467,
-      "mammal_observations": 3,
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-3d23cf541b3570b6-wa-feaa4f011bc771b9",
+      "bird_observations": 980,
+      "mammal_observations": 5,
       "species_count": 173,
       "source_counts": {
-        "ebird": 475,
-        "inaturalist": 94,
-        "observation": 17,
+        "ebird": 1061,
+        "inaturalist": 172,
+        "observation": 36,
         "ebird_recent": 0
       },
       "source_gbif_sql_download_key": "0021186-261214114630708",
@@ -12655,8 +12655,8 @@
         "bird_fallback": 0,
         "mammal_curated": 3,
         "mammal_fallback": 0,
-        "changed_species": 100,
-        "unchanged_species": 73,
+        "changed_species": 12,
+        "unchanged_species": 161,
         "taxon_corrections": 0
       },
       "exact_english_fallback": [],
@@ -12681,12 +12681,12 @@
           "Mammal Diversity Database 2.5"
         ],
         "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
-        "source_concept_sha256": "23df5aefe73b8b237bdbd5731a79206bac26cf634232f3c6f21b92de95bd47e6",
+        "source_concept_sha256": "3d23cf541b3570b6e72062962f59c4ae73ae835ab74aa735e341d58f87a06eab",
         "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
         "regional_checked_date": "2027-01-02",
         "blockers": 0,
         "documented_no_english": 0,
-        "report_sha256": "a66aad6f000944898e4d2501dacd3746df4723cfb80ac930ff435957c0a0fa51"
+        "report_sha256": "4fcac79703ff719ba09aca61753ea017fdb0303ec4160f1e86f7c2901233f986"
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
       "landcover_license": "CC BY 4.0",
@@ -12715,10 +12715,12 @@
       "archive": "zip",
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
-      "source_ebird_occurrences": 475,
+      "source_gbif_backfill_download_key": "0031035-261214114630708",
+      "source_ebird_occurrences": 1061,
       "geospatial_display_cleaned": true,
       "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "national_source_review": "cc4b13fadcf6ec2a6a85522944c4e210aa11216327ef15a67896860e973b78f7",
+      "national_source_review": "0f6cad5901f27a110c4f83faee3e5115de8f5ea2f6fffd555ed3fb75b7e9058d",
+      "history_window_policy": "history-window-v1",
       "observation_sources": [
         {
           "provider": "ebird",
@@ -12726,7 +12728,7 @@
           "title": "EOD – eBird Observation Dataset",
           "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
-          "represented_occurrences": 475
+          "represented_occurrences": 1061
         },
         {
           "provider": "observation",
@@ -12734,7 +12736,7 @@
           "title": "Observation.org, Nature data from around the World",
           "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
-          "represented_occurrences": 17
+          "represented_occurrences": 36
         },
         {
           "provider": "inaturalist",
@@ -12742,16 +12744,16 @@
           "title": "iNaturalist Research-grade Observations",
           "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
-          "represented_occurrences": 94
+          "represented_occurrences": 172
         }
       ],
       "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
       "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
       "display_quality_counts": {
-        "hidden_unresolved": 18,
-        "habitat_approximation": 2,
+        "habitat_approximation": 13,
+        "hidden_unresolved": 29,
         "marine": 2,
-        "freshwater": 3
+        "freshwater": 12
       },
       "introduced_species_review": {
         "parser_version": 3,
@@ -12775,16 +12777,16 @@
         "policy": "portrait-v2",
         "species": 173,
         "photos": 166,
-        "misses": -70,
+        "misses": -159,
         "photo_bytes_added": 8955136,
         "max_photo_bytes": 96000,
         "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
         "identity_quarantines": [],
-        "preserved": 77,
-        "api_lookups": 17,
+        "preserved": 166,
+        "api_lookups": 56,
         "preparation": {
-          "cached": 86,
-          "selected": 3,
+          "cached": 0,
+          "selected": 0,
           "no-photo": 7,
           "deferred": 0,
           "not_attempted": 0
@@ -12821,13 +12823,12 @@
       "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
       "species_photo_count": 166,
       "species_photo_bytes": 8156920,
-      "size_bytes": 9233311,
-      "uncompressed_size_bytes": 10108928,
-      "sha256": "a9ed46489eeb06ba924739ce7d36690c46dc61373b176062db7ccb02a32bdf86",
-      "sqlite_sha256": "c6f8bc5e61f1d87e741ea319b78eb1859448f84793eee8ee33bcf19e31737e4e",
+      "size_bytes": 9211622,
+      "uncompressed_size_bytes": 10326016,
+      "sha256": "fee423f6fee9d649cff866ebef3626203fe71bd037896f240b01e8eada506012",
+      "sqlite_sha256": "f819b10833fba5d4dcbb92b4d9cc02fade0fea6d52f77cda63a79ef414d31c4c",
       "file_name": "mali_1y.sqlite3.zip",
-      "source_gbif_backfill_download_key": "0031035-261214114630708",
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear1.mali_1y/mali_1y.sqlite3.zip"
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear4.mali_1y/mali_1y.sqlite3.zip"
     },
     {
       "id": "mauritania_1y",
