@@ -1,4 +1,4 @@
-{"_saola_signature":"rzo28Sb6v8Tx40JjoktgsKzV/wG28PZCefZ+9ZxJMRUDWGbi6e58ikDKDnW8oX031ic+L5HE6Ef95BaXmMixW/966xA3zaIoU1jTBX17zrSZOrUKQYgc5LwIXcUca/dqVUerqHNHqjVWBI9NfnmCVWA03/P8abiudneW7MKrCU/Mr1a/x0Ps8IYuY9FECvx2Ky1EzFpg928izTKtNLGY4U9RXa9NZHf3W0SGDr9P4FlVxHkYylfGpl6F/Rpkk1quBhFAECLhsKEUv0WaTSvsIk0IIF0IfyLJuts9APXaTX+Vc8V58xwhkx9KHxEmutECDQv8BYOgAnsX1tTAi3rnAnelFlPhk2C2XY98nStUYSl5s90vmOpaZUrIUHF4ttcUaC8ZJbw9KYa+PHB2QtVj05hR7EQP2ckLH/w1ofyyQt9zR11TeX/4UEJNNPUSESgJ0vKVTVw6WvLVpUUbBdtq5LJcScIvruQsOI9y6vBqvZrxrBpIN3xvIHJHyjnMyYed",
+{"_saola_signature":"CUYsHcw6E1cFhKpQYOSMz3V79a3+zf5gbzQYsIMTjFiptMwAQihdivMaGiG+BGFOuS/yRhvLfvq69Q4bqtq5i0tG3h8us+4r849QW6TMwLjilqh7GacoRX5aPUzA2CDWMkCG0PJpblb6TYtbmZC0I7nCHcEr1V6A11wfhoUuCc3hNreTo40MWag10mOeBJkvj4FERAwYT8bMyR+q/9FbueeC42F41hwJOchdri0ZfSvcRtk8juxsYtUrHnF7VinfMFXOAWCoCyG7LKjRMKYxAzOL8QvrkBBG+X2eSNgn9UiR4fo+4B2K2e5P9g6TvdeWBzvZe8wHrRFexT3B22DCilnjI9Pt5+yp9piNrbqICwz91P6Rhb2U2yed7KbAMd7ryupMTAtbfD0vmm8f2x4QBigNI54I3xFJQkI4W5nKS2CmToUQ1idu+xCHM1g0/NPc6Z73klNj2F7JlyqlBfMpbfR1qq24wTfFu/DyFfJxXkwDSQr2zLBZ/AVG2WCUfFep",
   "catalog_version": "2027.01.02.fiveyear2",
   "updated": "2027-01-02",
   "packs": [
@@ -7004,24 +7004,24 @@
       "id": "gambia_1y",
       "name": "Gambia",
       "country_code": "GM",
-      "version": "2027.01.02.fiveyear1",
-      "period_start": "2025-01-01",
+      "version": "2027.01.02.fiveyear2",
+      "period_start": "2021-11-08",
       "period_end": "2027-01-01",
-      "observation_count": 52145,
+      "observation_count": 52283,
       "south": 13.001098,
       "west": -18.258333,
       "north": 13.799977,
       "east": -13.855445,
       "regions_enabled": false,
-      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-23df5aefe73b8b23",
-      "bird_observations": 51361,
-      "mammal_observations": 784,
-      "species_count": 459,
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-3e7f6a96b73e81aa-legacy-aabff85d4635fea4",
+      "bird_observations": 51491,
+      "mammal_observations": 792,
+      "species_count": 510,
       "source_counts": {
-        "ebird": 62439,
-        "inaturalist": 14883,
-        "observation": 35114,
-        "ebird_recent": 658
+        "ebird": 62492,
+        "inaturalist": 14901,
+        "observation": 35268,
+        "ebird_recent": 662
       },
       "source_gbif_sql_download_key": "0014146-261214114630708",
       "source_gbif_sql_doi": "10.15468/dl.yrbdmr",
@@ -7035,13 +7035,13 @@
         "mammals": "MDD 2.5"
       },
       "common_name_review": {
-        "bird_curated": 426,
+        "bird_curated": 471,
         "bird_fallback": 1,
-        "mammal_curated": 32,
+        "mammal_curated": 38,
         "mammal_fallback": 0,
-        "changed_species": 30,
+        "changed_species": 81,
         "unchanged_species": 429,
-        "taxon_corrections": 0
+        "taxon_corrections": 1
       },
       "exact_english_fallback": [
         {
@@ -7091,6 +7091,12 @@
           "scientific_name": "Charadrius dubius",
           "english_name": "Little Plover",
           "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:7937336",
+          "scientific_name": "Charadrius dubius",
+          "english_name": "Little Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
         }
       ],
       "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
@@ -7100,8 +7106,8 @@
         "report": "taxonomy-reference-recovery.json"
       },
       "recent_ebird": {
-        "added": 658,
-        "taxonomy": 8,
+        "added": 662,
+        "taxonomy": 4,
         "overlap": 411,
         "region": "GM",
         "fetched": "2027-01-02",
@@ -7114,12 +7120,12 @@
           "Mammal Diversity Database 2.5"
         ],
         "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
-        "source_concept_sha256": "23df5aefe73b8b237bdbd5731a79206bac26cf634232f3c6f21b92de95bd47e6",
+        "source_concept_sha256": "3e7f6a96b73e81aa5b1318be129813cbb8df00274f8952b09c09361df56ad8b6",
         "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
         "regional_checked_date": "2027-01-02",
         "blockers": 0,
         "documented_no_english": 0,
-        "report_sha256": "82bccc1dba78fd2660a7c3f5b97236337070f33f05c1f74b90a91365e37f4d95"
+        "report_sha256": "b8cbe1986d76740de7e966c8847a0e6e7353a130840ebd33a29dd005144099d5"
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
       "landcover_license": "CC BY 4.0",
@@ -7141,17 +7147,18 @@
         "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
       },
       "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
-      "first_observation_date": "2025-01-01",
+      "first_observation_date": "2021-11-08",
       "last_observation_date": "2027-01-01",
-      "bird_species_count": 427,
-      "mammal_species_count": 32,
+      "bird_species_count": 472,
+      "mammal_species_count": 38,
       "archive": "zip",
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
-      "source_ebird_occurrences": 62439,
+      "source_gbif_backfill_download_key": "0030994-261214114630708",
+      "source_ebird_occurrences": 62492,
       "geospatial_display_cleaned": true,
       "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "national_source_review": "6461d2e33c7ab26a880eea9a7af04823d1e0494e52de55715e8d32540e662ad6",
+      "national_source_review": "c7a0807cfaacef8a8652f1714d9f26242145d75b0ea1ef0daace7618fd9d87cf",
       "observation_sources": [
         {
           "provider": "ebird",
@@ -7159,7 +7166,7 @@
           "title": "EOD – eBird Observation Dataset",
           "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
-          "represented_occurrences": 62439
+          "represented_occurrences": 62492
         },
         {
           "provider": "observation",
@@ -7167,7 +7174,7 @@
           "title": "Observation.org, Nature data from around the World",
           "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
-          "represented_occurrences": 35114
+          "represented_occurrences": 35268
         },
         {
           "provider": "inaturalist",
@@ -7175,14 +7182,14 @@
           "title": "iNaturalist Research-grade Observations",
           "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
-          "represented_occurrences": 14883
+          "represented_occurrences": 14901
         },
         {
           "provider": "ebird_recent",
           "title": "eBird, Cornell Lab of Ornithology",
           "source_url": "https://ebird.org",
           "license_url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/",
-          "represented_occurrences": 658
+          "represented_occurrences": 662
         }
       ],
       "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
@@ -7190,8 +7197,8 @@
       "display_quality_counts": {
         "freshwater": 866,
         "habitat_approximation": 2440,
-        "marine": 686,
-        "hidden_unresolved": 1526
+        "marine": 693,
+        "hidden_unresolved": 1530
       },
       "introduced_species_review": {
         "parser_version": 3,
@@ -7217,44 +7224,44 @@
       },
       "species_photo_summary": {
         "policy": "portrait-v2",
-        "species": 459,
-        "photos": 443,
-        "misses": -427,
-        "photo_bytes_added": 23209364,
+        "species": 510,
+        "photos": 490,
+        "misses": -423,
+        "photo_bytes_added": 25551672,
         "max_photo_bytes": 96000,
         "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
         "identity_quarantines": [],
         "preserved": 443,
-        "api_lookups": 48,
+        "api_lookups": 44,
         "preparation": {
-          "cached": 0,
-          "selected": 0,
-          "no-photo": 16,
+          "cached": 43,
+          "selected": 4,
+          "no-photo": 20,
           "deferred": 0,
           "not_attempted": 0
         }
       },
       "portrait_coverage": {
-        "bird_species": 427,
-        "mammal_species": 32,
-        "total_species": 459,
-        "portrait_v2_count": 443,
+        "bird_species": 472,
+        "mammal_species": 38,
+        "total_species": 510,
+        "portrait_v2_count": 490,
         "curated_count": 15,
-        "automatic_count": 428,
-        "no_acceptable_portrait": 16,
+        "automatic_count": 475,
+        "no_acceptable_portrait": 20,
         "retryable_unresolved": 0,
         "unresolved_species": [],
-        "coverage_percent": 96.5,
-        "photo_payload_bytes": 23209364,
+        "coverage_percent": 96.1,
+        "photo_payload_bytes": 25551672,
         "licences": {
-          "cc0": 19,
-          "cc-by": 66,
-          "cc-by-sa": 11,
-          "cc-by-nc": 343,
+          "cc0": 20,
+          "cc-by": 73,
+          "cc-by-sa": 12,
+          "cc-by-nc": 381,
           "cc-by-nc-sa": 4
         },
         "providers": {
-          "inaturalist": 437,
+          "inaturalist": 484,
           "wikimedia": 6
         }
       },
@@ -7263,15 +7270,14 @@
       "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
       "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
       "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
-      "species_photo_count": 443,
-      "species_photo_bytes": 21182376,
-      "size_bytes": 28479679,
-      "uncompressed_size_bytes": 43466752,
-      "sha256": "58238c29473500d0e1fd702e80fe57fc4f2b65f7d15168547dc8ca3e2e56b674",
-      "sqlite_sha256": "5436e8f950b64063c62055e7d8c537bd1a59fdd8bb440fb3e5d4afe1e69cca68",
+      "species_photo_count": 490,
+      "species_photo_bytes": 23325774,
+      "size_bytes": 30919488,
+      "uncompressed_size_bytes": 46092288,
+      "sha256": "7e2909e281256fda8b105249bff08e21c7322dc8ab46be4908e1cef5b0d08870",
+      "sqlite_sha256": "c7f457ddeaf8b1fd75cf05e0569c6ca6ba83f04f03451ad09326e3180d2bdea5",
       "file_name": "gambia_1y.sqlite3.zip",
-      "source_gbif_backfill_download_key": "0030994-261214114630708",
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear1.gambia_1y/gambia_1y.sqlite3.zip"
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear2.gambia_1y/gambia_1y.sqlite3.zip"
     },
     {
       "id": "taiwan_1y",
