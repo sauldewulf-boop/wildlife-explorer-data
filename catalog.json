@@ -1,5 +1,5 @@
-{"_saola_signature":"eTp9K7EsqSLPCiK2OB9W/vjlAJ7pawFCp6dLqk5vW/mBupbyHBtel7Fs/zHvDvI6Oag2ZcMY38INj0bTu2u7vO8eQWBDCb4pQQnhfQ+plUjE7JwPllypvh+tgDZUOoXcohfvvK7v0I7HrKlg3hpSmdyzwJ7QzLzsosBXqFXPKIn9Z7K37dcUqsZa+UBriAEW4IhZYkxTfM6NME4bVfYlQh9fIZRVtRYpLIiSm9Gx1GElWBjrbsEdC6UXWxZv0gx2HZHVjxmmHEuXj7iBNLomvxdAcnG74MtumEEwSXVOOUH8fw2gOe+qpH9PpjZvTOTxRsEjrrKakBp0LJDT5mR/dAZAZYuBMuTrzFnAl/vYta0uaRWK1n1i9kKa68XtqU9mCuQEtM4JpI2NjgLWqi1lMTxEMixcAbxszQnYd6o2RqhYI55QpZFbdWSKZPPTVNYFAtzc4+OS2GvRCOZrXFRUuyzv9hvfy8c1Zm9/KyAV+35u5U4EZVgdccSGvx6jmMR4",
-  "catalog_version": "2027.01.02.fiveyear7",
+{"_saola_signature":"VfkiOD6jc6NHnZq7XnucIPjW52SC1yblplNTn3IJFcyoQsB6kZtsxgbynVZqW6LeM1uQzNuh41pOZzvEwr5+A5TOB77US+J00EWp2MW41cxJJ3OndFYprwqkv/OLSvEowRixDSn4gdy7WOMaDhlu0YS5KDjaOHtCY8iXhSDXOmU3UTBSn7+qUP71LpmuH5o1QOV+iuwPHZpW4zI+wJvIO8puFoRoh9XmsXYJ8YCHlMR94WpYDPIgxIS97F9p1x7rgYMbbdle4Eljy9e5cuLOEHD+AHgUwtTyO6lonavCRjVB8PSy2lpbCHzHDkh8Sg/n6vcIXidP6uzLBeydwDxSz4V0JZyysZmbld6crIfVOGSdoFH6/GI3ocGILOHt4IXPd2G2oDUM0U7KIYW2k3uiOpO4rEYnvOUsufcTViTC5drC1cVsIYLHQcppePu2PFkSA4VrodYqOVG8IpXlmtTd1mmC22M84ljIgsT+bc3dcjSrbxvWLcfU17BzzgV9J5PT",
+  "catalog_version": "2027.01.02.fiveyear8",
   "updated": "2027-01-02",
   "packs": [
     {
@@ -11846,7 +11846,7 @@
       "id": "ghana_1y",
       "name": "Ghana",
       "country_code": "GH",
-      "version": "2027.01.02.fiveyear2",
+      "version": "2027.01.02.fiveyear8",
       "period_start": "2021-03-11",
       "period_end": "2026-12-31",
       "observation_count": 52470,
@@ -11855,7 +11855,7 @@
       "north": 11.085898,
       "east": 1.176968,
       "regions_enabled": false,
-      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-844399c9fecce514-wa-2669dc9be47fe928-legacy-9f2fe81c87dacbe5",
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-3d23cf541b3570b6-wa-2669dc9be47fe928-legacy-9f2fe81c87dacbe5",
       "bird_observations": 51879,
       "mammal_observations": 591,
       "species_count": 739,
@@ -11881,8 +11881,8 @@
         "bird_fallback": 1,
         "mammal_curated": 79,
         "mammal_fallback": 0,
-        "changed_species": 108,
-        "unchanged_species": 631,
+        "changed_species": 62,
+        "unchanged_species": 677,
         "taxon_corrections": 1
       },
       "exact_english_fallback": [
@@ -11951,6 +11951,12 @@
           "scientific_name": "Charadrius dubius",
           "english_name": "Little Plover",
           "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:7937336",
+          "scientific_name": "Charadrius dubius",
+          "english_name": "Little Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
         }
       ],
       "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
@@ -11974,12 +11980,12 @@
           "Mammal Diversity Database 2.5"
         ],
         "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
-        "source_concept_sha256": "844399c9fecce514a49a57b0a4b0f4f4880c80ace023b96eeccd969c6f78ba5e",
+        "source_concept_sha256": "3d23cf541b3570b6e72062962f59c4ae73ae835ab74aa735e341d58f87a06eab",
         "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
         "regional_checked_date": "2027-01-02",
         "blockers": 0,
         "documented_no_english": 0,
-        "report_sha256": "b9f46d9e8d05dce461448667dd19515b0d4494ca99f87c37ced7212cdab455a2"
+        "report_sha256": "2f9ddb3bf622594756e6a4391188af45ef73ba27d6660ee322e08401186d7f85"
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
       "landcover_license": "CC BY 4.0",
@@ -12012,7 +12018,8 @@
       "source_ebird_occurrences": 108099,
       "geospatial_display_cleaned": true,
       "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "national_source_review": "21d4a995ea3c561970fca21fd2a53399424d6f6b48653b4e97c08793ba15b180",
+      "national_source_review": "0b30fe2da01ee787bd4ea1b114ad123373fcfc5fde9f5c0b34300539f8dc1970",
+      "history_window_policy": "history-window-v1",
       "observation_sources": [
         {
           "provider": "ebird",
@@ -12076,16 +12083,16 @@
         "policy": "portrait-v2",
         "species": 739,
         "photos": 666,
-        "misses": -554,
+        "misses": -593,
         "photo_bytes_added": 33981354,
         "max_photo_bytes": 96000,
         "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
         "identity_quarantines": [],
-        "preserved": 627,
-        "api_lookups": 75,
+        "preserved": 666,
+        "api_lookups": 8,
         "preparation": {
-          "cached": 38,
-          "selected": 1,
+          "cached": 0,
+          "selected": 0,
           "no-photo": 73,
           "deferred": 0,
           "not_attempted": 0
@@ -12122,12 +12129,12 @@
       "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
       "species_photo_count": 666,
       "species_photo_bytes": 30935802,
-      "size_bytes": 39217583,
-      "uncompressed_size_bytes": 56246272,
-      "sha256": "835dcf6b01fdb9c3d4160e8284fbf87228ccf598fcd580a973808a9ebc74e63c",
-      "sqlite_sha256": "9b81101e3d06dc79505ad2f3a6b98020bd4557951969341cb147c2b12d5e0968",
+      "size_bytes": 40235797,
+      "uncompressed_size_bytes": 56254464,
+      "sha256": "072f7f81b8a44d3ba0caaf0d9b3b50ad3ae63def7da1752523934214943b7084",
+      "sqlite_sha256": "e1ef66791e008029b9f6de06c19bc62f9623dd60b2e917468d3dddd904dfec10",
       "file_name": "ghana_1y.sqlite3.zip",
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear2.ghana_1y/ghana_1y.sqlite3.zip"
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear8.ghana_1y/ghana_1y.sqlite3.zip"
     },
     {
       "id": "guinea_1y",
