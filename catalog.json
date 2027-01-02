@@ -1,4 +1,4 @@
-{"_saola_signature":"JBUdBalLy58ebjcKkW0SIl1kC15RBZXNMGSt/5A4CbW1eFVvMcPpn7wqZnKi8Jf5YNEBSi/3SIul9To/pXVzJ1H/GekUnEtrBE4/szqy55ZKB+TyceQAa+zp1XkXe/FKlrZhF2UMTp8D01svQTL0NbNpI77+hTRdRwOX6VY0g/4g4s9Id5/B7sgdbdCC79D9zNxmnnc2F0v+883DrDAiEMbQYKAlPM864jQneymkOwvUi+84RIuJyQOgwpNUwupRSwqaA8e+6enADIyxMi6l5Og+sKOONXs43Gr2RA+in45M7JDrVdZT9j9AA94Tgl6l5rlGO0ZP/vMif45Y6EHizXjyalgWejHp3YVS9hc+cVBUVy/S3Lb4GTa8MSgcy4sFnurRd+D+y3iTE56mCymugqrfK/sCb4ebiZ0/8xLYSQUUOpYZfPgOjhL6jvPsTZFK8SsWu7wh5FBlz4qPYwpVL0GuOqsFTI2XMaDA8s4uyvJi+YtCqoy2hsmeX0DgmiH2",
+{"_saola_signature":"n9sjxdj7yD5CjRylEIK3iACLSVQb5hN0CDMCIS7EfJplS3+j62Cx/pXYQJ/6fwfPLxIUsEHVic7GrU9fUpeES/1mzpTq+UcAOEBczvL1EF86vs4xta+m5fxITUOf3jG/DbWzUJ3Y/RKI7wyirMfRHXqwE+jqMU4hXZZHsk9S/eKhtd3bJP48WEpnUIn/h74nK6FsJ/avZvGaa1hiENONjMhNqN0Q1MGh20BCk2tuAWYDIXTHPxw7p0dfmQ8j2dB++f3DJhbIn81f9qPLoTGWnjvvb6+OJPJp+/3jTBXJyByy961ckXbJ2KM6XroUK5DtIVQBfZ9QX8LSeEnjwUoBnAM53/3bS8soefX3kseytJ9LD5pGeF/T46QMP2QWMwhjkeNd/CDeRKWRQhJa0VtaXoRO2gCckuv7xHdJlVNy2oTJKym3eatyMvsn5hm8EcgNMTaTGAUODvpdTxVrl8fZzoUKucce5yATRZR7usosRN0ak5DAPlyRGAetJ8PBFUcg",
   "catalog_version": "2027.01.02.fiveyear2",
   "updated": "2027-01-02",
   "packs": [
@@ -1853,20 +1853,20 @@
       "name": "Greece",
       "country_code": "GR",
       "schema_version": 1,
-      "version": "2026.10.04.portrait6",
-      "period_start": "2024-01-01",
-      "period_end": "2026-09-07",
-      "observation_count": 144164,
-      "bird_observations": 142656,
-      "mammal_observations": 1508,
-      "species_count": 462,
+      "version": "2027.01.02.fiveyear2",
+      "period_start": "2021-01-20",
+      "period_end": "2027-01-01",
+      "observation_count": 160977,
+      "bird_observations": 159670,
+      "mammal_observations": 1307,
+      "species_count": 500,
       "region_count": 1,
-      "first_observation_date": "2025-09-01",
-      "last_observation_date": "2026-09-01",
-      "south": 34.821768,
-      "west": 19.560641,
-      "north": 41.65398,
-      "east": 28.363897,
+      "first_observation_date": "2021-01-20",
+      "last_observation_date": "2027-01-01",
+      "south": 34.804628,
+      "west": 19.003757,
+      "north": 41.737652,
+      "east": 29.582589,
       "archive": "zip",
       "unassigned_region_count": 43561,
       "regions_enabled": false,
@@ -1882,35 +1882,109 @@
       "mammal_scientific_fallback_species": 0,
       "curated_taxon_corrections": true,
       "source_counts": {
-        "ebird": 402233,
-        "inaturalist": 28626,
-        "observation": 63054
+        "ebird": 364855,
+        "inaturalist": 33190,
+        "observation": 66655,
+        "ebird_recent": 381
       },
-      "source_ebird_occurrences": 402233,
-      "source_gbif_sql_download_key": "0009652-260921141020460",
-      "source_gbif_sql_doi": "10.15468/dl.vngxxa",
+      "source_gbif_sql_download_key": "0007106-261214114630708",
+      "source_gbif_sql_doi": "10.15468/dl.5afnsg",
       "summary_resolution_degrees": 0.1,
       "ebird_summary_approximate_locations": true,
       "location_precision_note": "Approximate species/month/grid-cell display locations, not individual sighting coordinates. Habitat placement is an inference, not a verified sighting.",
-      "taxonomy_unmatched_species_count": 66,
-      "geospatial_display_cleaned": true,
-      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "geospatial_snap_for_display_count": 19604,
-      "geospatial_hidden_count": 369,
-      "geospatial_marine_kept_count": 0,
-      "size_bytes": 38769212,
-      "uncompressed_size_bytes": 78000128,
-      "sha256": "b4715330007728a0be1ee4861117e67ec7f9e20541b4b24f70386ab73bebda48",
-      "sqlite_sha256": "0b266c228428686e494f19e9756d3303f4651793fe57a0caf8adc377951ec796",
-      "file_name": "greece_1y.sqlite3.zip",
+      "taxonomy_unmatched_species_count": 0,
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
-      "display_quality_version": "habitat-cell-v4",
+      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
+      "landcover_license": "CC BY 4.0",
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-844399c9fecce514-legacy-b23eca68eacfc116",
+      "source_ebird_occurrences": 364855,
+      "taxonomy_resolution": "Exact GBIF backbone species/synonyms, or exact current Catalogue of Life species ID/name/class with release-specific synonyms; no fuzzy matching",
+      "common_name_sources": {
+        "birds": "IOC 15.2",
+        "mammals": "MDD 2.5"
+      },
+      "common_name_review": {
+        "bird_curated": 426,
+        "bird_fallback": 3,
+        "mammal_curated": 71,
+        "mammal_fallback": 0,
+        "changed_species": 109,
+        "unchanged_species": 391,
+        "taxon_corrections": 1
+      },
+      "geospatial_display_cleaned": true,
+      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
+      "exact_english_fallback": [],
+      "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
+      "taxonomy_reference_recovery": {
+        "policy": "exact-gbif-and-published-archived-xr-v1",
+        "species": 0,
+        "report": "taxonomy-reference-recovery.json"
+      },
+      "national_source_review": "6077b9e94fb9ef58af8dd37d596f49983123112a9cc6ea8e54388587b6d31887",
+      "recent_ebird": {
+        "added": 381,
+        "taxonomy": 12,
+        "overlap": 87,
+        "region": "GR",
+        "fetched": "2027-01-02",
+        "received": 241
+      },
+      "observation_sources": [
+        {
+          "provider": "ebird",
+          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "title": "EOD – eBird Observation Dataset",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "represented_occurrences": 364855
+        },
+        {
+          "provider": "observation",
+          "dataset_key": "8a863029-f435-446a-821e-275f4f641165",
+          "title": "Observation.org, Nature data from around the World",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
+          "represented_occurrences": 66655
+        },
+        {
+          "provider": "inaturalist",
+          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "title": "iNaturalist Research-grade Observations",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "represented_occurrences": 33190
+        },
+        {
+          "provider": "ebird_recent",
+          "title": "eBird, Cornell Lab of Ornithology",
+          "source_url": "https://ebird.org",
+          "license_url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/",
+          "represented_occurrences": 381
+        }
+      ],
+      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
+      "canonical_taxonomy": {
+        "policy": "current-reference-label-review-v4",
+        "reference": [
+          "AviList v2026",
+          "Mammal Diversity Database 2.5"
+        ],
+        "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+        "source_concept_sha256": "844399c9fecce514a49a57b0a4b0f4f4880c80ace023b96eeccd969c6f78ba5e",
+        "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
+        "regional_checked_date": "2027-01-02",
+        "blockers": 0,
+        "documented_no_english": 0,
+        "report_sha256": "a6e9a9ad1a9e1d4aa0b474b637b6a99d52a164768819822c8559e2c7c755c999"
+      },
+      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
       "display_quality_counts": {
-        "habitat_approximation": 23557,
-        "freshwater": 8513,
-        "hidden_unresolved": 636,
-        "marine": 5749
+        "habitat_approximation": 25603,
+        "freshwater": 8561,
+        "hidden_unresolved": 779,
+        "marine": 6687
       },
       "introduced_species_review": {
         "parser_version": 3,
@@ -1936,68 +2010,91 @@
         "title": "Global Register of Introduced and Invasive Species - Greece",
         "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
         "fetched": "2026-09-28",
-        "hidden_rows": 1082
+        "native_range_conflicts_not_hidden": [],
+        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
+        "hidden_rows": 1257
       },
-      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
-      "landcover_license": "CC BY 4.0",
       "hybrid_review": {
         "taxa": 0,
         "source_occurrences": 0
       },
       "species_photo_summary": {
         "policy": "portrait-v2",
-        "species": 462,
-        "photos": 461,
-        "misses": 1,
-        "photo_bytes_added": 25024762,
+        "species": 500,
+        "photos": 491,
+        "misses": -431,
+        "photo_bytes_added": 26527528,
         "max_photo_bytes": 96000,
-        "api_lookups": 0,
+        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+        "identity_quarantines": [],
+        "preserved": 440,
+        "api_lookups": 40,
         "preparation": {
-          "cached": 461,
+          "cached": 51,
           "selected": 0,
-          "no-photo": 1,
+          "no-photo": 9,
           "deferred": 0,
           "not_attempted": 0
         }
       },
-      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
-      "species_photo_policy": "portrait-v2",
-      "species_photo_count": 461,
-      "species_photo_bytes": 25024762,
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.10.04.portrait6/greece_1y.sqlite3.zip",
-      "portrait_policy": "portrait-v2",
       "portrait_coverage": {
-        "bird_species": 401,
-        "mammal_species": 61,
-        "total_species": 462,
-        "portrait_v2_count": 461,
+        "bird_species": 429,
+        "mammal_species": 71,
+        "total_species": 500,
+        "portrait_v2_count": 491,
         "curated_count": 20,
-        "automatic_count": 441,
-        "no_acceptable_portrait": 1,
+        "automatic_count": 471,
+        "no_acceptable_portrait": 9,
         "retryable_unresolved": 0,
         "unresolved_species": [],
-        "coverage_percent": 99.8,
-        "photo_payload_bytes": 25024762,
+        "coverage_percent": 98.2,
+        "photo_payload_bytes": 26527528,
         "licences": {
-          "cc0": 10,
-          "cc-by": 95,
+          "cc0": 11,
+          "cc-by": 93,
           "cc-by-sa": 11,
-          "cc-by-nc": 338,
+          "cc-by-nc": 369,
           "cc-by-nc-sa": 7
         },
         "providers": {
-          "inaturalist": 450,
-          "wikimedia": 11
+          "inaturalist": 481,
+          "wikimedia": 10
+        }
+      },
+      "portrait_policy": "portrait-v2",
+      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
+      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
+      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
+      "marine_family_compatibility": {
+        "policy": "exact-marine-family-compatibility-v1",
+        "family_aliases": {
+          "Pelecanoididae": "Procellariidae",
+          "Hyperoodontidae": "Ziphiidae"
         },
-        "country_code": "GR",
-        "id": "greece_1y",
-        "name": "Greece",
-        "old_version": "2026.10.04.portrait4",
-        "new_version": "2026.10.04.portrait6",
-        "final_pack_bytes": 38769212,
-        "non_photo_data_unchanged": true,
-        "unexpectedly_low_coverage": false
-      }
+        "additional_families": [
+          "Stercorariidae"
+        ],
+        "references": {
+          "Pelecanoididae": "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=174664",
+          "Hyperoodontidae": "https://www.marinespecies.org/aphia.php?id=136986&p=taxdetails",
+          "Stercorariidae": "https://www.allaboutbirds.org/guide/browse/taxonomy/Stercorariidae",
+          "pelagic_skua_evidence": "https://www.birds.cornell.edu/ccb/welcome-aboard-the-rv-jaeger/"
+        },
+        "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
+      },
+      "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
+      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+      "species_photo_count": 491,
+      "species_photo_bytes": 24286668,
+      "bird_species_count": 429,
+      "mammal_species_count": 71,
+      "size_bytes": 41333251,
+      "uncompressed_size_bytes": 85782528,
+      "sha256": "0148103f0cf14eb691f749c91f0d84f5cf17927cfd8d756cfe5f48efe87c9e2c",
+      "sqlite_sha256": "f899723ac0071603ac8809c659f12426172c60243d15f43a634bd85884cb9319",
+      "file_name": "greece_1y.sqlite3.zip",
+      "source_gbif_backfill_download_key": "0030922-261214114630708",
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear2.greece_1y/greece_1y.sqlite3.zip"
     },
     {
       "id": "india_1y",
