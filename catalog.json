@@ -1,4 +1,4 @@
-{"_saola_signature":"vZo9DYesya/hdLikCndL3E5wJFxZzgNQtkwCCPCOkbeOEGjUboBDpQB+SXRbCcGtUInAoO1yJYeBoP6JGzdUEFiETiquKVUyZz5rhN30uZM9AeKJHyVtL4XB0tbP6NW8EAAkuO8nWocmAMaqx1u+4zd+PcBf6+0EUd/TQPsQ7mSusrTYeQOjlInbU23ywrobi+y4e+Iv2F6CoJdCa6W+M+qYeabxe8R36dJxDhT+oY1HaVm3H5052p7tz0jCxeioTM/+4IxUDJe28G1AJsQFWGBxL8rGx1FYPJ926Ihrwmp3qClJaLjIz2EASecEr/ArtvrvaIBD/+kgW+TcrTn6CadCZ0BZP/nnBksSk1UtvZn+M6F4JBD0UiuCn6rxPpjKkJRfpcaQbAyXCCWG+JdawSeV3FnTOBbM/3d2maZlrAgJCrIYAltYGNyhxgBQjNU6jWKkm+rEk3AbRMucHjYCuZXmQJJgjNv6N9L+OPJie5oth+YDnZYl5AuG1U+dD69G",
+{"_saola_signature":"Jb7ulFem1sO3XCjd3W83zhZeWUEWB8oGQoeVkGK4Lk2gODjqqQIXXyVq0Xkk2l+mglrTpKL1pG4h64a2gNPc7cdqnrYzsUtIVenH+/mVpy6j86LVThjduYOi0tq1qQJpNahmqQzy6n4x/uF7Ewr4uFZNi3hW+NgEH53opszJwbn+FRBx0rwsyo9Gb915mm5Y4Ju30x6xhIRmnuBpC0PMlYp7TH9D3Mx04LvNvZG4GkzoynAB4/B4QFvoO9MxMQD/qdHig+YeLrAWrWWGfM/sxnVVyAxaJDUyGJ69TyodQ2tHD4aTd6sSbWjGN3VSAPOSnvR+uQMBgrOqF+g+ACfNVUOv8D71g/7k50Xy+CjD5xl/eTwUUym5+lDbpyADG5dqBJ9NktGC1h2cpYHTd5IzB+xOzhUBjAmAGI70knOCcisZQps0f0qIZjF1yZclv2S5gT3aatScFT+OOITPdxmChs2YP3GYVo3HtbBRqyILklwcJjvabRonv7eOl/m8aAm5",
   "catalog_version": "2027.01.02.fiveyear1",
   "updated": "2027-01-02",
   "packs": [
@@ -9409,26 +9409,25 @@
       "id": "mauritania_1y",
       "name": "Mauritania",
       "country_code": "MR",
-      "version": "2026.12.27.addmr1",
-      "period_start": "2025-01-01",
+      "version": "2027.01.02.fiveyear1",
+      "period_start": "2021-04-09",
       "period_end": "2026-12-18",
-      "observation_count": 3821,
+      "observation_count": 3958,
       "south": 15.997747,
       "west": -19.268333,
       "north": 22.940567,
       "east": -8.398344,
       "regions_enabled": false,
-      "source_build_policy": "exact-col-identities-v6-current-species-concepts+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v2-wa-2669dc9be47fe928",
-      "bird_observations": 3782,
-      "mammal_observations": 39,
-      "species_count": 314,
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-23df5aefe73b8b23-wa-2669dc9be47fe928",
+      "bird_observations": 3917,
+      "mammal_observations": 41,
+      "species_count": 381,
       "source_counts": {
-        "ebird": 3839,
-        "inaturalist": 505,
-        "observation": 507,
-        "ebird_recent": 16
+        "ebird": 3969,
+        "inaturalist": 510,
+        "observation": 542,
+        "ebird_recent": 17
       },
-      "source_ebird_occurrences": 3839,
       "source_gbif_sql_download_key": "0021185-261214114630708",
       "source_gbif_sql_doi": "10.15468/dl.9s9mvj",
       "summary_resolution_degrees": 0.05,
@@ -9441,21 +9440,25 @@
         "mammals": "MDD 2.5"
       },
       "common_name_review": {
-        "bird_curated": 295,
-        "bird_fallback": 2,
-        "mammal_curated": 17,
+        "bird_curated": 361,
+        "bird_fallback": 1,
+        "mammal_curated": 19,
         "mammal_fallback": 0,
-        "changed_species": 312,
-        "unchanged_species": 2,
-        "taxon_corrections": 0
+        "changed_species": 87,
+        "unchanged_species": 294,
+        "taxon_corrections": 1
       },
-      "geospatial_display_cleaned": true,
-      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
       "exact_english_fallback": [
         {
           "species_id": "gbif:2480317",
           "scientific_name": "Charadrius pecuarius",
           "english_name": "Kittlitz's Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:7937336",
+          "scientific_name": "Charadrius dubius",
+          "english_name": "Little Plover",
           "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
         },
         {
@@ -9471,136 +9474,30 @@
         "species": 0,
         "report": "taxonomy-reference-recovery.json"
       },
-      "national_source_review": "7d78886b199e504cc9ed5adb87c06970d0b322e81d4551c83f8cafd326abf9be",
       "recent_ebird": {
-        "added": 16,
-        "taxonomy": 3,
-        "overlap": 56,
+        "added": 17,
+        "taxonomy": 0,
+        "overlap": 8,
         "region": "MR",
-        "fetched": "2026-12-31",
+        "fetched": "2027-01-02",
         "received": 25
       },
-      "observation_sources": [
-        {
-          "provider": "ebird",
-          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
-          "title": "EOD – eBird Observation Dataset",
-          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
-          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
-          "represented_occurrences": 3839
-        },
-        {
-          "provider": "observation",
-          "dataset_key": "8a863029-f435-446a-821e-275f4f641165",
-          "title": "Observation.org, Nature data from around the World",
-          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
-          "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
-          "represented_occurrences": 507
-        },
-        {
-          "provider": "inaturalist",
-          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
-          "title": "iNaturalist Research-grade Observations",
-          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
-          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
-          "represented_occurrences": 505
-        },
-        {
-          "provider": "ebird_recent",
-          "title": "eBird, Cornell Lab of Ornithology",
-          "source_url": "https://ebird.org",
-          "license_url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/",
-          "represented_occurrences": 16
-        }
-      ],
-      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
       "canonical_taxonomy": {
-        "policy": "current-reference-label-review-v2",
+        "policy": "current-reference-label-review-v4",
         "reference": [
           "AviList v2026",
           "Mammal Diversity Database 2.5"
         ],
         "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+        "source_concept_sha256": "23df5aefe73b8b237bdbd5731a79206bac26cf634232f3c6f21b92de95bd47e6",
+        "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
+        "regional_checked_date": "2027-01-02",
         "blockers": 0,
         "documented_no_english": 0,
-        "report_sha256": "68873fbca901b51db7918b9b5c841b367642cfb63515b9ae4ea407745fe8d4cf"
-      },
-      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
-      "display_quality_counts": {
-        "freshwater": 195,
-        "habitat_approximation": 285,
-        "hidden_unresolved": 66,
-        "marine": 250
-      },
-      "introduced_species_review": {
-        "parser_version": 3,
-        "country_code": "MR",
-        "names": [],
-        "ambiguous_not_hidden": [
-          "Mus musculus domesticus Schwarz & Schwarz, 1943"
-        ],
-        "dataset_key": "04e4514b-76c0-48c6-8ad0-a78e1ce17415",
-        "source": "https://www.gbif.org/dataset/04e4514b-76c0-48c6-8ad0-a78e1ce17415",
-        "title": "Global Register of Introduced and Invasive Species - Mauritania",
-        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-        "fetched": "2026-12-31",
-        "native_range_conflicts_not_hidden": [],
-        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
-        "hidden_rows": 0
-      },
-      "hybrid_review": {
-        "taxa": 0,
-        "source_occurrences": 0
+        "report_sha256": "aacd1ff81cd9041e49ba1b54ab741fc5e0973cc9038d72866e4dd615047ca244"
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
       "landcover_license": "CC BY 4.0",
-      "species_photo_summary": {
-        "policy": "portrait-v2",
-        "species": 314,
-        "photos": 309,
-        "misses": 5,
-        "photo_bytes_added": 15690822,
-        "max_photo_bytes": 96000,
-        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
-        "identity_quarantines": [],
-        "preserved": 0,
-        "api_lookups": 550,
-        "preparation": {
-          "cached": 139,
-          "selected": 170,
-          "no-photo": 5,
-          "deferred": 0,
-          "not_attempted": 0
-        }
-      },
-      "portrait_coverage": {
-        "bird_species": 297,
-        "mammal_species": 17,
-        "total_species": 314,
-        "portrait_v2_count": 309,
-        "curated_count": 8,
-        "automatic_count": 301,
-        "no_acceptable_portrait": 5,
-        "retryable_unresolved": 0,
-        "unresolved_species": [],
-        "coverage_percent": 98.4,
-        "photo_payload_bytes": 15690822,
-        "licences": {
-          "cc0": 7,
-          "cc-by": 55,
-          "cc-by-sa": 6,
-          "cc-by-nc": 236,
-          "cc-by-nc-sa": 5
-        },
-        "providers": {
-          "inaturalist": 305,
-          "wikimedia": 4
-        }
-      },
-      "portrait_policy": "portrait-v2",
-      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
-      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
-      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
       "marine_family_compatibility": {
         "policy": "exact-marine-family-compatibility-v1",
         "family_aliases": {
@@ -9619,22 +9516,135 @@
         "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
       },
       "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
-      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
-      "species_photo_count": 309,
-      "species_photo_bytes": 14372254,
-      "first_observation_date": "2025-01-01",
+      "first_observation_date": "2021-04-09",
       "last_observation_date": "2026-12-18",
-      "bird_species_count": 297,
-      "mammal_species_count": 17,
-      "size_bytes": 16474497,
-      "uncompressed_size_bytes": 18845696,
-      "sha256": "2cb82ed16ac5390c2bb39eb91227592203be4eda25da56f5517abefcbda78c9c",
-      "sqlite_sha256": "f45b0f03a52539cddd682d923d42325d6a7afc285dc8418d3b3daad7d3f0056d",
-      "file_name": "mauritania_1y.sqlite3.zip",
+      "bird_species_count": 362,
+      "mammal_species_count": 19,
       "archive": "zip",
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.12.27.addmr1.mauritania_1y/mauritania_1y.sqlite3.zip"
+      "source_ebird_occurrences": 3969,
+      "geospatial_display_cleaned": true,
+      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
+      "national_source_review": "6a3839b531876c84aa3e365586e5fc275f93b64a23aa01487012e6b9176d3a30",
+      "observation_sources": [
+        {
+          "provider": "ebird",
+          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "title": "EOD – eBird Observation Dataset",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "represented_occurrences": 3969
+        },
+        {
+          "provider": "observation",
+          "dataset_key": "8a863029-f435-446a-821e-275f4f641165",
+          "title": "Observation.org, Nature data from around the World",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
+          "represented_occurrences": 542
+        },
+        {
+          "provider": "inaturalist",
+          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "title": "iNaturalist Research-grade Observations",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "represented_occurrences": 510
+        },
+        {
+          "provider": "ebird_recent",
+          "title": "eBird, Cornell Lab of Ornithology",
+          "source_url": "https://ebird.org",
+          "license_url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/",
+          "represented_occurrences": 17
+        }
+      ],
+      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
+      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
+      "display_quality_counts": {
+        "freshwater": 198,
+        "habitat_approximation": 285,
+        "hidden_unresolved": 81,
+        "marine": 266
+      },
+      "introduced_species_review": {
+        "parser_version": 3,
+        "country_code": "MR",
+        "names": [],
+        "ambiguous_not_hidden": [
+          "Mus musculus domesticus Schwarz & Schwarz, 1943"
+        ],
+        "dataset_key": "04e4514b-76c0-48c6-8ad0-a78e1ce17415",
+        "source": "https://www.gbif.org/dataset/04e4514b-76c0-48c6-8ad0-a78e1ce17415",
+        "title": "Global Register of Introduced and Invasive Species - Mauritania",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "fetched": "2027-01-02",
+        "native_range_conflicts_not_hidden": [],
+        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
+        "hidden_rows": 0
+      },
+      "hybrid_review": {
+        "taxa": 0,
+        "source_occurrences": 0
+      },
+      "species_photo_summary": {
+        "policy": "portrait-v2",
+        "species": 381,
+        "photos": 375,
+        "misses": -301,
+        "photo_bytes_added": 19268216,
+        "max_photo_bytes": 96000,
+        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+        "identity_quarantines": [],
+        "preserved": 307,
+        "api_lookups": 35,
+        "preparation": {
+          "cached": 67,
+          "selected": 1,
+          "no-photo": 6,
+          "deferred": 0,
+          "not_attempted": 0
+        }
+      },
+      "portrait_coverage": {
+        "bird_species": 362,
+        "mammal_species": 19,
+        "total_species": 381,
+        "portrait_v2_count": 375,
+        "curated_count": 10,
+        "automatic_count": 365,
+        "no_acceptable_portrait": 6,
+        "retryable_unresolved": 0,
+        "unresolved_species": [],
+        "coverage_percent": 98.4,
+        "photo_payload_bytes": 19268216,
+        "licences": {
+          "cc0": 11,
+          "cc-by": 66,
+          "cc-by-sa": 7,
+          "cc-by-nc": 286,
+          "cc-by-nc-sa": 5
+        },
+        "providers": {
+          "inaturalist": 370,
+          "wikimedia": 5
+        }
+      },
+      "portrait_policy": "portrait-v2",
+      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
+      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
+      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
+      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+      "species_photo_count": 375,
+      "species_photo_bytes": 17646760,
+      "size_bytes": 20009207,
+      "uncompressed_size_bytes": 22806528,
+      "sha256": "afce13b7a384b50d7f0b78b2dd1ad2f4565f5cac08c6dd56f205fbde69bd8aff",
+      "sqlite_sha256": "146bc7b4a722c86fd3842b61b1673ae5ad09732f573ddc536e9c5622c996aedf",
+      "file_name": "mauritania_1y.sqlite3.zip",
+      "source_gbif_backfill_download_key": "0031036-261214114630708",
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear1.mauritania_1y/mauritania_1y.sqlite3.zip"
     },
     {
       "id": "niger_1y",
