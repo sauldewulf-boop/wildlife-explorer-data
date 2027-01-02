@@ -1,5 +1,5 @@
-{"_saola_signature":"OMbESMnonZtxUQXZQdY32tpbjILdCAMnabzGF4uUgiGBw9kSyaxojjPWMcwwGOaptX1rn7IX4wzxKFbgvhUgTFdPk7PdNFyO6+YVVNgyQloIiB0fbGRoF3yrlfi20EFaoTGBx20KrSOofukRA3XAOpWYOCVnE/9LxuDI4FS62bGqjx94RYO1Qrnsid4gLwtuvOIT+bN5dDuZ2E0JlH4JIFclZRx+wmGQzgc4vCT1EQVVJLXgpMMkIqTowkmClAafrYRLvbCJTg+8GVU2U0SJFVLMNRZp32BfIEIAW+9qsOiFnXjsTO972X005mEOBazLBeN/ynedxjHdG+PDhBHlUkngi8WRQT3cijfwtwdgAyvs0jWNWA2kCU+IZ6XQnCMQhovf42cq0O68MTwa3mFE6ikLRI9cHZiPu+JZud1Sql6H9RRQrUFc8lNkh5i+kWvyEDebs9CZgeoIF4vLJvTd4+o2StUKuG1GzhCKN+FLIRWrmzjMDK9JrUblg2CB2imp",
-  "catalog_version": "2027.01.02.fiveyear4",
+{"_saola_signature":"rEobqTi6cwrrdHyCOSZuB9uZJ4OUpkm9U7sJWzWRYiim6d/CvQ/ui7WhRJiocCzNsUbENjPA8QPydT2ljSkaIAnbcvOgmZu+arbIGFVWXW7Acw63aF2BVhoW53Lecw07n3EdVMltvgyq0SO0P3z7NTIQ084Ax1BDnYBqLvvzbr9pbY3izweKgY48Ry3G93UcYjVLLKDJnPjQM4ttXBmfw99OHjUmDIoVIc6iOfaUPMbakVnjT35nc4pN/WUz3CT+H35xd1DW0R0EO29ImFnk9zLETq3O8MW57CwVvicvqv3fJYEwdVHwgxao4xni/tYClm8iEiUPmlRToILU+dbLITXlj5YMvN1VhKP5oBx1z9UG9alUYV96nsd69gSsQEoML0Sq9O6qzflgQPgXAowanuaE0AaJGrdceBqJ6aHXK4NKHYkVV91UtNgpdaG/hyBTMbvGzGCNvMBZdWisqr5rDH2lsXnZI9NrczKkCjRg75cfnP6cf/sBWLnHPRyBZ9FC",
+  "catalog_version": "2027.01.02.fiveyear6",
   "updated": "2027-01-02",
   "packs": [
     {
@@ -13095,7 +13095,7 @@
       "id": "niger_1y",
       "name": "Niger",
       "country_code": "NE",
-      "version": "2027.01.02.fiveyear4",
+      "version": "2027.01.02.fiveyear6",
       "period_start": "2021-01-02",
       "period_end": "2026-10-17",
       "observation_count": 1101,
@@ -13168,7 +13168,7 @@
         "regional_checked_date": "2027-01-02",
         "blockers": 0,
         "documented_no_english": 0,
-        "report_sha256": "9a670654f090cdde662bb514c385693795651ecd0c0abeb7aa3aa1f37dafca8b"
+        "report_sha256": "0827e990a0d08d2387f9f99760b76846a09458ee4a946ff1de76671604213e49"
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
       "landcover_license": "CC BY 4.0",
@@ -13198,11 +13198,11 @@
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
       "source_gbif_backfill_download_key": "0031040-261214114630708",
+      "history_window_policy": "history-window-v1",
       "source_ebird_occurrences": 908,
       "geospatial_display_cleaned": true,
       "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "national_source_review": "08e0de5f9e358cadf387abd9938ee47268e1b785eed72bba9586f1d3f2216621",
-      "history_window_policy": "history-window-v1",
+      "national_source_review": "c877856efe3f2a97f89430d91171609804db9d99e4f712f40d17ae0a04d3a50d",
       "observation_sources": [
         {
           "provider": "ebird",
@@ -13270,7 +13270,7 @@
         "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
         "identity_quarantines": [],
         "preserved": 195,
-        "api_lookups": 8,
+        "api_lookups": 0,
         "preparation": {
           "cached": 0,
           "selected": 0,
@@ -13310,12 +13310,12 @@
       "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
       "species_photo_count": 195,
       "species_photo_bytes": 10626142,
-      "size_bytes": 11886323,
+      "size_bytes": 11886295,
       "uncompressed_size_bytes": 13099008,
-      "sha256": "6b9331b674a9d72293e7b7e6f9730e09654786efad9d82c57cc01d7397974bec",
-      "sqlite_sha256": "5c2cb0496d2c6866540ec5aba4135ac5b249ec24c1b8b0a5d5a4f2d80dc3aac0",
+      "sha256": "b18157f60e547c1978b52ba09b36dfb9568c9bf3d4db73a9de1b12101715f557",
+      "sqlite_sha256": "c566a40c6277c4d8df6935b343003ea23fdb30a0375bf99c9ba5249904bb9d0b",
       "file_name": "niger_1y.sqlite3.zip",
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear4.niger_1y/niger_1y.sqlite3.zip"
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear6.niger_1y/niger_1y.sqlite3.zip"
     },
     {
       "id": "nigeria_1y",
