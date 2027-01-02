@@ -1,4 +1,4 @@
-{"_saola_signature":"Agsm4UM2AKtyZ6lCibCH9zh9mTc3iWDW58IlEGnjQLCQ4aVr54tvm9sAy0/NZQ4JmxVTYHUgkRWNaHiGqwY+nrZIGtkHGlmfHMijjpjTUzopT/ylBEE3srXusB1udcK44djHbAsckTiRpJ80pTuzFT2AvjBzFQHFpJEfJPwr0KCJ0BvY30LZDJ/Pj9H/Ldq9QSnWBZFTh+8eCXIV6NQ3l6au1Tbl+HD6YWj+r78aFGxKCl8S3z6Sjn/MYlIHdCAgr5pd2SoxMZmBzn19g4VfVYGN+hLHlA3mVuloVEDuz08pyAUSWyDAbxfo4RDi/I2BKHhFYUZycCVu2Q6GFBIqUNMuRk3tBBp6GLqogWWFZNYehEO15N4ChkO8sQO0fejJJf4mB3uLl9sVL11SalzAJthkYCX5t9mE9/YXMo6l6s4avk1NNKYBGOlxhB99/yk9427wlQociel/2Vd1rCxwmgTgvtXQvKCKkJv9mXjwpR5xi+i3xMy19ULz10QkmMEC",
+{"_saola_signature":"fGOdCKUjEtXflMxuNI/yDFkFgXEw9UUT3NZY+vc+ZQ2QFOGYZ5uChu5CKOegEaXyUbUdsg+fKrb6dKlWY06ciLQe1iMFEe2rzouKloAnWog/MzxKda9GchJHRyC2MgkH0US0y14B490evkjkgbP16x4Jq10OQw2bxCl6qkvFFtmOjH/yeCG+CLL0Iht9+lkL6NfsJqOvsJrOtxgdXSuf/vGhzxTU3Z2/9QZJUr56cFCNJwuS/86ObHdLOadiqTr0eXD1lmhC+wnFgXw652v7tqI8HtjlaeTnQ+9xIpP+Af0zXzJmaTZCQMTkUw5qc/9N10cYRJl65nghHFUA6NfZNX+lsrOKdETS/0LvT1vEpU897h3YQHVCaBRkAUxjiLUPbInvRNv1Okdd7aXhGBGBx1F72oMDP85lxiAdVK6CP1rpbVPNDZKWRR1TR3dUiKFGmrTQ0WK71BWLLJfIpAxgK0SaiT6gHMke5kPG0DaQ+fo4YBAhuzdHJcNFjc0GthwR",
   "catalog_version": "2027.01.02.fiveyear4",
   "updated": "2027-01-02",
   "packs": [
@@ -7149,27 +7149,27 @@
       "id": "china_gd_1y",
       "name": "China · Guangdong",
       "country_code": "CN",
-      "version": "2027.01.02.fiveyear1",
+      "version": "2027.01.02.fiveyear4",
       "period_start": "2021-01-01",
       "period_end": "2026-11-16",
-      "observation_count": 48711,
+      "observation_count": 81073,
       "south": 20.258791,
       "west": 109.701446,
-      "north": 25.267664,
+      "north": 25.481024,
       "east": 117.131561,
       "regions_enabled": false,
       "country_name": "China",
       "region_name": "Guangdong",
       "region_code": "CN-GD",
       "region_gid": "CHN.6_1",
-      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-23df5aefe73b8b23-region102-69e2481871baac71-legacy-92385d1740261766",
-      "bird_observations": 48381,
-      "mammal_observations": 330,
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-3d23cf541b3570b6-region102-69e2481871baac71-legacy-92385d1740261766",
+      "bird_observations": 80656,
+      "mammal_observations": 417,
       "species_count": 603,
       "source_counts": {
-        "ebird": 81241,
-        "inaturalist": 15099,
-        "observation": 35,
+        "ebird": 140565,
+        "inaturalist": 19179,
+        "observation": 95,
         "ebird_recent": 0
       },
       "source_gbif_sql_download_key": "0023081-261118162104854",
@@ -7188,8 +7188,8 @@
         "bird_fallback": 6,
         "mammal_curated": 44,
         "mammal_fallback": 0,
-        "changed_species": 112,
-        "unchanged_species": 491,
+        "changed_species": 46,
+        "unchanged_species": 557,
         "taxon_corrections": 1
       },
       "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
@@ -7297,6 +7297,36 @@
           "scientific_name": "Charadrius dubius",
           "english_name": "Little Plover",
           "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:10986978",
+          "scientific_name": "Charadrius dealbatus",
+          "english_name": "White-faced Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2480322",
+          "scientific_name": "Charadrius placidus",
+          "english_name": "Long-billed Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2493979",
+          "scientific_name": "Dicrurus annectans",
+          "english_name": "Crow-billed Drongo",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:5231197",
+          "scientific_name": "Passer rutilans",
+          "english_name": "Russet Sparrow",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:7937336",
+          "scientific_name": "Charadrius dubius",
+          "english_name": "Little Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
         }
       ],
       "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
@@ -7320,12 +7350,12 @@
           "Mammal Diversity Database 2.5"
         ],
         "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
-        "source_concept_sha256": "23df5aefe73b8b237bdbd5731a79206bac26cf634232f3c6f21b92de95bd47e6",
+        "source_concept_sha256": "3d23cf541b3570b6e72062962f59c4ae73ae835ab74aa735e341d58f87a06eab",
         "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
         "regional_checked_date": "2027-01-02",
         "blockers": 0,
         "documented_no_english": 0,
-        "report_sha256": "acec23e2fa3fe627e68f96e09f315e43dca2ebe80111119ac7ecca3965699d42"
+        "report_sha256": "a7d99991496cb62191ed0b6fb39e32ede6486e48313fcad9b673b0888ed6cafb"
       },
       "marine_family_compatibility": {
         "policy": "exact-marine-family-compatibility-v1",
@@ -7345,10 +7375,12 @@
         "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
       },
       "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
-      "source_ebird_occurrences": 81241,
+      "source_gbif_backfill_download_key": "0030964-261214114630708",
+      "source_ebird_occurrences": 140565,
       "geospatial_display_cleaned": true,
       "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "national_source_review": "db03bcb43da9d8f637e506aa1bdb9806c602f394d1833941034b49fbb95ae30b",
+      "national_source_review": "815da2d84d2eead34e6f8217d53a4d55edd3b52f64817309376112fe7d1375ed",
+      "history_window_policy": "history-window-v1",
       "observation_sources": [
         {
           "provider": "ebird",
@@ -7356,7 +7388,7 @@
           "title": "EOD – eBird Observation Dataset",
           "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
-          "represented_occurrences": 81241
+          "represented_occurrences": 140565
         },
         {
           "provider": "observation",
@@ -7364,7 +7396,7 @@
           "title": "Observation.org, Nature data from around the World",
           "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
-          "represented_occurrences": 35
+          "represented_occurrences": 95
         },
         {
           "provider": "inaturalist",
@@ -7372,16 +7404,16 @@
           "title": "iNaturalist Research-grade Observations",
           "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
           "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
-          "represented_occurrences": 15099
+          "represented_occurrences": 19179
         }
       ],
       "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
       "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
       "display_quality_counts": {
-        "habitat_approximation": 3377,
-        "hidden_unresolved": 943,
-        "freshwater": 915,
-        "marine": 220
+        "habitat_approximation": 5638,
+        "hidden_unresolved": 1275,
+        "freshwater": 1374,
+        "marine": 317
       },
       "introduced_species_review": {
         "parser_version": 3,
@@ -7411,7 +7443,7 @@
         "fetched": "2026-11-29",
         "native_range_conflicts_not_hidden": [],
         "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
-        "hidden_rows": 59
+        "hidden_rows": 84
       },
       "hybrid_review": {
         "taxa": 0,
@@ -7421,16 +7453,16 @@
         "policy": "portrait-v2",
         "species": 603,
         "photos": 586,
-        "misses": -506,
+        "misses": -569,
         "photo_bytes_added": 30590570,
         "max_photo_bytes": 96000,
         "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
         "identity_quarantines": [],
-        "preserved": 523,
-        "api_lookups": 160,
+        "preserved": 586,
+        "api_lookups": 40,
         "preparation": {
-          "cached": 55,
-          "selected": 8,
+          "cached": 0,
+          "selected": 0,
           "no-photo": 17,
           "deferred": 0,
           "not_attempted": 0
@@ -7467,13 +7499,12 @@
       "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
       "species_photo_count": 586,
       "species_photo_bytes": 27868250,
-      "size_bytes": 35249456,
-      "uncompressed_size_bytes": 50208768,
-      "sha256": "b0ed6b0bd436e81f6f10313e352c17e1ba69468d5aa6c56866baaf0d1ca132ff",
-      "sqlite_sha256": "d569194dd7765df8f7d13ddc7b9e116ca8ba6daf80e9e679a410f82f0d96d951",
+      "size_bytes": 38463037,
+      "uncompressed_size_bytes": 60817408,
+      "sha256": "497c39d9c15bf1ff18091c02b2f99a8b0c4aa94e96d28e2a45d5306f36dc5b94",
+      "sqlite_sha256": "a56573a54dd5d5ecaadcdff125d8a06b2d738fbeb8da23ebb6a673c3d53bf7e7",
       "file_name": "china_gd_1y.sqlite3.zip",
-      "source_gbif_backfill_download_key": "0030964-261214114630708",
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear1.china_gd_1y/china_gd_1y.sqlite3.zip"
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear4.china_gd_1y/china_gd_1y.sqlite3.zip"
     },
     {
       "id": "united_states_nv_1y",
