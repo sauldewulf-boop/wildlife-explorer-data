@@ -1,4 +1,4 @@
-{"_saola_signature":"iv8Vr4nRk5ZUm5CyogTax2TZjYBWWbLg+pOYaZFEpDdWE3Opsns5ojqHDaHI2E3aSFGUTupGs2Tgj27RpeHmo5Kck7hQC2cqWZNBC070UwtqyUF3kKnv5y4nyIVALryeohlmytSemk0VqPChTZHdyqjE3FJJn0O8jvFNum2K6+V7zo69RYVHnGbncdo5tTvaMbnGKNDyveCMEPhc4n5P3ujEYV1VXH8ilEFVI456H3FvkF1u2IoMqKIHtJehfz5dvOcM2obV2msmoASNQT3vIbYlPA7czp3MYTxBhr76sEvSuwOpNQGCxubPIrAwnYXudECZ7YB3yj4I2ljL093wh40kvbQjNaa9YBdl1X1q9joC7d5L4bZvmvNkgQXxjaMvIq65wM3ZpIitE8GB2m4UV1JSYTpRVOZu2FA1nJA3iqm/h7vuilMGQmjrfpZJaSNnJGwTJOcO7yvU+K4IgIe221PkEupqTmh6ejI2CgQODeUOqdnROqdtfJ9Z3mt2/AUo",
+{"_saola_signature":"ZuRygFxH0aqboACCRQcQ+pIK5Gcp5XT+27TECLqqVUmf/6p2/coTsZYY9CYskMSYZEjZac4KAVDTJBvxp5aT0NtGtSvW4pLHcS8bq6tw6maxyEo/+d7YoRG+BVjUhLz9TO0GEqjww8xkMGURJmq5IEy1+WTo9sgiGm2L5tovz8xs3jt92zOm+OOhTiFVj/ZVglKAXTONYvIgID+eTCcR6eYx3CCKIKCZ29yCWGQp+2adV7yzO9JT1hNrmLGEoezH0wSmi8GmqWwTHxnUT+r7096zSdI/ETo9YRhfXdI9rwfe3BvRFbSZmsqQ+spUfxwxCBBbQMUP9m9b0Ysd+NQQFgxR0Vcs2nIdy3GB0yPoy0Nt9/P3XbXbBCeuzGDuRocfCQvahL9I1A5Vdo9yl9y0VnZiWA/tHpaL2EEsxQhtOkzAIStmQOc5WY8/ynNAqKJgMf60oFjlsaB0skRZ/+eVXLk4QMKkPb2mHc0MGEs70D2GSrLbu5d0tTXxBi2hvhoX",
   "catalog_version": "2027.01.02.fiveyear2",
   "updated": "2027-01-02",
   "packs": [
@@ -4684,18 +4684,18 @@
       "name": "Thailand",
       "country_code": "TH",
       "schema_version": 1,
-      "version": "2026.10.04.portrait6",
-      "period_start": "2024-01-01",
-      "period_end": "2026-09-07",
-      "observation_count": 316701,
-      "bird_observations": 311245,
-      "mammal_observations": 5456,
-      "species_count": 1152,
+      "version": "2027.01.02.fiveyear2",
+      "period_start": "2021-01-01",
+      "period_end": "2027-01-02",
+      "observation_count": 342361,
+      "bird_observations": 336930,
+      "mammal_observations": 5431,
+      "species_count": 1180,
       "region_count": 1,
-      "first_observation_date": "2025-09-01",
-      "last_observation_date": "2026-09-01",
-      "south": 5.662314,
-      "west": 97.607112,
+      "first_observation_date": "2021-01-01",
+      "last_observation_date": "2027-01-02",
+      "south": 5.604044,
+      "west": 97.63736666666667,
       "north": 20.487579,
       "east": 105.789753,
       "archive": "zip",
@@ -4717,35 +4717,206 @@
       "thailand_inaturalist_high_uncertainty_newly_hidden": 6117,
       "thailand_inaturalist_high_uncertainty_already_hidden": 0,
       "source_counts": {
-        "ebird": 1268309,
-        "inaturalist": 77538,
-        "observation": 27100
+        "ebird": 1026859,
+        "inaturalist": 88757,
+        "observation": 30193,
+        "ebird_recent": 749
       },
-      "source_ebird_occurrences": 1268309,
-      "source_gbif_sql_download_key": "0009679-260921141020460",
-      "source_gbif_sql_doi": "10.15468/dl.kyatu8",
+      "source_gbif_sql_download_key": "0007180-261214114630708",
+      "source_gbif_sql_doi": "10.15468/dl.5wwrp3",
       "summary_resolution_degrees": 0.1,
       "ebird_summary_approximate_locations": true,
       "location_precision_note": "Approximate species/month/grid-cell display locations, not individual sighting coordinates. Habitat placement is an inference, not a verified sighting.",
-      "taxonomy_unmatched_species_count": 220,
-      "geospatial_display_cleaned": true,
-      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "geospatial_snap_for_display_count": 12187,
-      "geospatial_hidden_count": 1715,
-      "geospatial_marine_kept_count": 594,
-      "size_bytes": 85230119,
-      "uncompressed_size_bytes": 172195840,
-      "sha256": "30238e96315c9003a38221efca8614d79bf3ccfbaa35ce72864353e72d8b68a9",
-      "sqlite_sha256": "84c203c63dd66e11e7eb1078f7bb5f315f1bf9723dcb7b0ab44d45dd1b50185c",
-      "file_name": "thailand_1y.sqlite3.zip",
+      "taxonomy_unmatched_species_count": 0,
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
-      "display_quality_version": "habitat-cell-v4",
+      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
+      "landcover_license": "CC BY 4.0",
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-3d23cf541b3570b6-legacy-9f37b40caccab795",
+      "source_ebird_occurrences": 1026859,
+      "taxonomy_resolution": "Exact GBIF backbone species/synonyms, or exact current Catalogue of Life species ID/name/class with release-specific synonyms; no fuzzy matching",
+      "common_name_sources": {
+        "birds": "IOC 15.2",
+        "mammals": "MDD 2.5"
+      },
+      "common_name_review": {
+        "bird_curated": 982,
+        "bird_fallback": 25,
+        "mammal_curated": 170,
+        "mammal_fallback": 3,
+        "changed_species": 1152,
+        "unchanged_species": 28,
+        "taxon_corrections": 3
+      },
+      "geospatial_display_cleaned": true,
+      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
+      "exact_english_fallback": [
+        {
+          "species_id": "gbif:2480297",
+          "scientific_name": "Charadrius leschenaultii",
+          "english_name": "Greater Sandplover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2480309",
+          "scientific_name": "Charadrius veredus",
+          "english_name": "Oriental Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2480311",
+          "scientific_name": "Charadrius alexandrinus",
+          "english_name": "Kentish Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2480322",
+          "scientific_name": "Charadrius placidus",
+          "english_name": "Long-billed Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2481097",
+          "scientific_name": "Polihierax insignis",
+          "english_name": "White-rumped Falcon",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2486764",
+          "scientific_name": "Coracina polioptera",
+          "english_name": "Indochinese Cuckooshrike",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2486789",
+          "scientific_name": "Coracina melaschistos",
+          "english_name": "Black-winged Cuckooshrike",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2486792",
+          "scientific_name": "Coracina fimbriata",
+          "english_name": "Lesser Cuckooshrike",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:2495581",
+          "scientific_name": "Ptilinopus jambu",
+          "english_name": "Jambu Fruit Dove",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:4408780",
+          "scientific_name": "Muscicapa latirostris",
+          "english_name": "Asian Brown Flycatcher",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:4845776",
+          "scientific_name": "Lonchura oryzivora",
+          "english_name": "Java Sparrow",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:5218899",
+          "scientific_name": "Amblonyx cinereus",
+          "english_name": "Oriental Small-clawed Otter",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:5229965",
+          "scientific_name": "Hypogramma hypogrammicum",
+          "english_name": "Purple-naped Sunbird",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:5231260",
+          "scientific_name": "Luscinia sibilans",
+          "english_name": "Rufous-tailed Robin",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:5788985",
+          "scientific_name": "Yuhina torqueola",
+          "english_name": "Indochinese Yuhina",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:7818962",
+          "scientific_name": "Acrocodia indica",
+          "english_name": "Asian tapir",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        }
+      ],
+      "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
+      "taxonomy_reference_recovery": {
+        "policy": "exact-gbif-and-published-archived-xr-v1",
+        "species": 0,
+        "report": "taxonomy-reference-recovery.json"
+      },
+      "national_source_review": "6148dd60f4eb5f6ae548dd3f1fdab5a37a41599bbb850f7e3d402da91752c33f",
+      "recent_ebird": {
+        "added": 749,
+        "taxonomy": 26,
+        "overlap": 0,
+        "region": "TH",
+        "fetched": "2027-01-02",
+        "received": 775
+      },
+      "observation_sources": [
+        {
+          "provider": "ebird",
+          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "title": "EOD – eBird Observation Dataset",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "represented_occurrences": 1026859
+        },
+        {
+          "provider": "observation",
+          "dataset_key": "8a863029-f435-446a-821e-275f4f641165",
+          "title": "Observation.org, Nature data from around the World",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
+          "represented_occurrences": 30193
+        },
+        {
+          "provider": "inaturalist",
+          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "title": "iNaturalist Research-grade Observations",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "represented_occurrences": 88757
+        },
+        {
+          "provider": "ebird_recent",
+          "title": "eBird, Cornell Lab of Ornithology",
+          "source_url": "https://ebird.org",
+          "license_url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/",
+          "represented_occurrences": 749
+        }
+      ],
+      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
+      "canonical_taxonomy": {
+        "policy": "current-reference-label-review-v4",
+        "reference": [
+          "AviList v2026",
+          "Mammal Diversity Database 2.5"
+        ],
+        "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+        "source_concept_sha256": "3d23cf541b3570b6e72062962f59c4ae73ae835ab74aa735e341d58f87a06eab",
+        "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
+        "regional_checked_date": "2027-01-02",
+        "blockers": 0,
+        "documented_no_english": 0,
+        "report_sha256": "6b7b5775cdc22b956cee2f26174e155964134041bbb8c60b31fed034e52d80a7"
+      },
+      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
       "display_quality_counts": {
-        "freshwater": 7895,
-        "habitat_approximation": 21317,
-        "hidden_unresolved": 3146,
-        "marine": 2302
+        "habitat_approximation": 21320,
+        "hidden_unresolved": 3278,
+        "freshwater": 8654,
+        "marine": 2481
       },
       "introduced_species_review": {
         "parser_version": 3,
@@ -4761,68 +4932,91 @@
         "title": "Global Register of Introduced and Invasive Species - Thailand",
         "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
         "fetched": "2026-09-28",
-        "hidden_rows": 230
+        "native_range_conflicts_not_hidden": [],
+        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
+        "hidden_rows": 253
       },
-      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
-      "landcover_license": "CC BY 4.0",
       "hybrid_review": {
         "taxa": 0,
         "source_occurrences": 0
       },
       "species_photo_summary": {
         "policy": "portrait-v2",
-        "species": 1152,
-        "photos": 1063,
-        "misses": 89,
-        "photo_bytes_added": 55512402,
+        "species": 1180,
+        "photos": 1082,
+        "misses": -859,
+        "photo_bytes_added": 56031324,
         "max_photo_bytes": 96000,
-        "api_lookups": 24,
+        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+        "identity_quarantines": [],
+        "preserved": 957,
+        "api_lookups": 40,
         "preparation": {
-          "cached": 1063,
+          "cached": 125,
           "selected": 0,
-          "no-photo": 89,
+          "no-photo": 98,
           "deferred": 0,
           "not_attempted": 0
         }
       },
-      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
-      "species_photo_policy": "portrait-v2",
-      "species_photo_count": 1063,
-      "species_photo_bytes": 55512402,
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.10.04.portrait6/thailand_1y.sqlite3.zip",
-      "portrait_policy": "portrait-v2",
       "portrait_coverage": {
-        "bird_species": 993,
-        "mammal_species": 159,
-        "total_species": 1152,
-        "portrait_v2_count": 1063,
-        "curated_count": 36,
-        "automatic_count": 1027,
-        "no_acceptable_portrait": 89,
+        "bird_species": 1007,
+        "mammal_species": 173,
+        "total_species": 1180,
+        "portrait_v2_count": 1082,
+        "curated_count": 38,
+        "automatic_count": 1044,
+        "no_acceptable_portrait": 98,
         "retryable_unresolved": 0,
         "unresolved_species": [],
-        "coverage_percent": 92.3,
-        "photo_payload_bytes": 55512402,
+        "coverage_percent": 91.7,
+        "photo_payload_bytes": 56031324,
         "licences": {
-          "cc0": 19,
-          "cc-by": 164,
-          "cc-by-sa": 18,
-          "cc-by-nc": 849,
-          "cc-by-nc-sa": 13
+          "cc0": 16,
+          "cc-by": 160,
+          "cc-by-sa": 20,
+          "cc-by-nc": 874,
+          "cc-by-nc-sa": 12
         },
         "providers": {
-          "inaturalist": 1042,
-          "wikimedia": 21
+          "inaturalist": 1062,
+          "wikimedia": 20
+        }
+      },
+      "portrait_policy": "portrait-v2",
+      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
+      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
+      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
+      "marine_family_compatibility": {
+        "policy": "exact-marine-family-compatibility-v1",
+        "family_aliases": {
+          "Pelecanoididae": "Procellariidae",
+          "Hyperoodontidae": "Ziphiidae"
         },
-        "country_code": "TH",
-        "id": "thailand_1y",
-        "name": "Thailand",
-        "old_version": "2026.09.28.photos2",
-        "new_version": "2026.10.04.portrait6",
-        "final_pack_bytes": 85230119,
-        "non_photo_data_unchanged": true,
-        "unexpectedly_low_coverage": false
-      }
+        "additional_families": [
+          "Stercorariidae"
+        ],
+        "references": {
+          "Pelecanoididae": "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=174664",
+          "Hyperoodontidae": "https://www.marinespecies.org/aphia.php?id=136986&p=taxdetails",
+          "Stercorariidae": "https://www.allaboutbirds.org/guide/browse/taxonomy/Stercorariidae",
+          "pelagic_skua_evidence": "https://www.birds.cornell.edu/ccb/welcome-aboard-the-rv-jaeger/"
+        },
+        "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
+      },
+      "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
+      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+      "species_photo_count": 1082,
+      "species_photo_bytes": 51017260,
+      "bird_species_count": 1007,
+      "mammal_species_count": 173,
+      "size_bytes": 89443571,
+      "uncompressed_size_bytes": 181272576,
+      "sha256": "067a8138f56907ed1e898ad22e2dae80e3266b18ea1969373a96adc09d38d41a",
+      "sqlite_sha256": "4ace7aa3933d0775dd04a52c213244ab5394900b18e9cd976cf8d87c3993b255",
+      "file_name": "thailand_1y.sqlite3.zip",
+      "source_gbif_backfill_download_key": "0030946-261214114630708",
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear2.thailand_1y/thailand_1y.sqlite3.zip"
     },
     {
       "id": "t_rkiye_1y",
