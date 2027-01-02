@@ -1,4 +1,4 @@
-{"_saola_signature":"n9sjxdj7yD5CjRylEIK3iACLSVQb5hN0CDMCIS7EfJplS3+j62Cx/pXYQJ/6fwfPLxIUsEHVic7GrU9fUpeES/1mzpTq+UcAOEBczvL1EF86vs4xta+m5fxITUOf3jG/DbWzUJ3Y/RKI7wyirMfRHXqwE+jqMU4hXZZHsk9S/eKhtd3bJP48WEpnUIn/h74nK6FsJ/avZvGaa1hiENONjMhNqN0Q1MGh20BCk2tuAWYDIXTHPxw7p0dfmQ8j2dB++f3DJhbIn81f9qPLoTGWnjvvb6+OJPJp+/3jTBXJyByy961ckXbJ2KM6XroUK5DtIVQBfZ9QX8LSeEnjwUoBnAM53/3bS8soefX3kseytJ9LD5pGeF/T46QMP2QWMwhjkeNd/CDeRKWRQhJa0VtaXoRO2gCckuv7xHdJlVNy2oTJKym3eatyMvsn5hm8EcgNMTaTGAUODvpdTxVrl8fZzoUKucce5yATRZR7usosRN0ak5DAPlyRGAetJ8PBFUcg",
+{"_saola_signature":"AL54RWhyaHtvionMUUMv0Ec4eWx96D6u2BEF4Lhy8wQfftKu1u43a/A/G0kLo4sVwbtylKtQPKvQHGZmp+3o+ncK8RCbR04/N/bUehvKmClRko/oRSACq6Jy3ELEZ0UpjxrNjNLRXXUBbDUm8DPvJgKPTnCKnXOpl5CqFtNLpVnq9fVgq9Eb96O/4oGMQ6jGq7UQejaK2SbO4vHe322lIHwvhjlfeqyIb9Rx7atJIXCclh0tZB5rapzu6jvAdmCIBNB4Br3EljBfljUyCUBgB6Qu4fcN3U/kq4TWknI7mJpRHG8wFJC4vrTKlJV2SfOv5hol9Wl9MfGsUoS+p1T28Bl+iAA0G2cYyaqDaVgYUPZh3aHaaAP+0UXEnmB+YPasxWS4j+VBICJaY7YABIesbwKVcyWXZwiYhN4s1Jg8ylO+8La/f/ja0Q4ckGQ1tQ8iiGXbZHMrOhDvFgNcc+LAPhtzYu9tq3bSZJ3NVEr5JyfWTeDvJylo2HZyDwbr7QIk",
   "catalog_version": "2027.01.02.fiveyear2",
   "updated": "2027-01-02",
   "packs": [
@@ -3121,20 +3121,20 @@
       "id": "new_zealand_1y",
       "name": "New Zealand",
       "country_code": "NZ",
-      "version": "2026.10.04.portrait6",
-      "period_start": "2024-01-01",
-      "period_end": "2026-09-08",
-      "observation_count": 292908,
-      "south": -55.3012,
-      "west": -179.680841,
+      "version": "2027.01.02.fiveyear2",
+      "period_start": "2021-01-03",
+      "period_end": "2027-01-02",
+      "observation_count": 271187,
+      "south": -55.776187,
+      "west": -179.993068,
       "north": -27.40883,
-      "east": 179.985046,
+      "east": 179.995988,
       "regions_enabled": false,
-      "bird_observations": 288485,
-      "mammal_observations": 4423,
-      "species_count": 352,
-      "first_observation_date": "2025-02-15",
-      "last_observation_date": "2026-09-08",
+      "bird_observations": 266424,
+      "mammal_observations": 4763,
+      "species_count": 403,
+      "first_observation_date": "2021-01-03",
+      "last_observation_date": "2027-01-02",
       "region_count": 0,
       "unassigned_region_count": 96284,
       "archive": "zip",
@@ -3150,35 +3150,128 @@
       "mammal_curated_name_species": 53,
       "mammal_scientific_fallback_species": 1,
       "source_counts": {
-        "ebird": 1251656,
-        "inaturalist": 105315,
-        "observation": 1546
+        "ebird": 810196,
+        "inaturalist": 122949,
+        "observation": 1933,
+        "ebird_recent": 223
       },
-      "source_ebird_occurrences": 1251656,
-      "source_gbif_sql_download_key": "0009664-260921141020460",
-      "source_gbif_sql_doi": "10.15468/dl.jkrx2n",
+      "source_gbif_sql_download_key": "0007158-261214114630708",
+      "source_gbif_sql_doi": "10.15468/dl.ju4dyf",
       "summary_resolution_degrees": 0.1,
       "ebird_summary_approximate_locations": true,
       "location_precision_note": "Approximate species/month/grid-cell display locations, not individual sighting coordinates. Habitat placement is an inference, not a verified sighting.",
-      "taxonomy_unmatched_species_count": 44,
-      "geospatial_display_cleaned": true,
-      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
-      "geospatial_snap_for_display_count": 48373,
-      "geospatial_hidden_count": 3055,
-      "geospatial_marine_kept_count": 13511,
-      "size_bytes": 44719435,
-      "uncompressed_size_bytes": 121851904,
-      "sha256": "9964a1ececfea560790b14c1f6d9a34a07abade60ae6e784a6596e45a4fab759",
-      "sqlite_sha256": "5ceb9a7a4f9a23a54f6eeca260bbd5e374e6e286036466796a351f84901b1a6d",
-      "file_name": "new_zealand_1y.sqlite3.zip",
+      "taxonomy_unmatched_species_count": 0,
       "ebird_summary_overview": true,
       "ebird_summary_species_table": true,
-      "display_quality_version": "habitat-cell-v4",
+      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
+      "landcover_license": "CC BY 4.0",
+      "source_build_policy": "exact-col-identities-v6-current-species-concepts+no-domestic-v1+exact-gbif-and-published-archived-xr-v1+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1+national-source-review-v3-844399c9fecce514-legacy-24138fbf3ff41e51",
+      "source_ebird_occurrences": 810196,
+      "taxonomy_resolution": "Exact GBIF backbone species/synonyms, or exact current Catalogue of Life species ID/name/class with release-specific synonyms; no fuzzy matching",
+      "common_name_sources": {
+        "birds": "IOC 15.2",
+        "mammals": "MDD 2.5"
+      },
+      "common_name_review": {
+        "bird_curated": 331,
+        "bird_fallback": 7,
+        "mammal_curated": 65,
+        "mammal_fallback": 0,
+        "changed_species": 102,
+        "unchanged_species": 301,
+        "taxon_corrections": 0
+      },
+      "geospatial_display_cleaned": true,
+      "geospatial_display_method": "ESA WorldCover 2021 habitat-supported display within original summary cell; unresolved offshore points hidden; original source coordinates retained",
+      "exact_english_fallback": [
+        {
+          "species_id": "gbif:2479236",
+          "scientific_name": "Strigops habroptila",
+          "english_name": "Kakapo",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:5231391",
+          "scientific_name": "Megalurus punctatus",
+          "english_name": "Fernbird",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        },
+        {
+          "species_id": "gbif:9722670",
+          "scientific_name": "Charadrius mongolus",
+          "english_name": "Lesser Sand Plover",
+          "source": "Exact GBIF English vernacular cache; IOC/MDD preferred when available"
+        }
+      ],
+      "exact_english_fallback_policy": "exact-cached-gbif-english-v1",
+      "taxonomy_reference_recovery": {
+        "policy": "exact-gbif-and-published-archived-xr-v1",
+        "species": 0,
+        "report": "taxonomy-reference-recovery.json"
+      },
+      "national_source_review": "463a96f62682450cbd1e79dccf91a8be03cdda782eab17a680d91815bed4b7e1",
+      "recent_ebird": {
+        "added": 223,
+        "taxonomy": 7,
+        "overlap": 1,
+        "region": "NZ",
+        "fetched": "2027-01-02",
+        "received": 231
+      },
+      "observation_sources": [
+        {
+          "provider": "ebird",
+          "dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "title": "EOD – eBird Observation Dataset",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+          "represented_occurrences": 810196
+        },
+        {
+          "provider": "observation",
+          "dataset_key": "8a863029-f435-446a-821e-275f4f641165",
+          "title": "Observation.org, Nature data from around the World",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
+          "represented_occurrences": 1933
+        },
+        {
+          "provider": "inaturalist",
+          "dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "title": "iNaturalist Research-grade Observations",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+          "source_url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+          "represented_occurrences": 122949
+        },
+        {
+          "provider": "ebird_recent",
+          "title": "eBird, Cornell Lab of Ornithology",
+          "source_url": "https://ebird.org",
+          "license_url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/",
+          "represented_occurrences": 223
+        }
+      ],
+      "license_note": "Each dataset retains its own terms. Recent eBird summaries are subject to eBird Data Access Terms. Photos retain image-level rights.",
+      "canonical_taxonomy": {
+        "policy": "current-reference-label-review-v4",
+        "reference": [
+          "AviList v2026",
+          "Mammal Diversity Database 2.5"
+        ],
+        "reference_sha256": "cab9b06c19d1be13a7cfb05f7bed2a6639e90e09e6ec6504bf3940a860f4ac49",
+        "source_concept_sha256": "844399c9fecce514a49a57b0a4b0f4f4880c80ace023b96eeccd969c6f78ba5e",
+        "regional_review_sha256": "769661d63c2dd28cd20fdd73ece6378d5f1abbd57ee871440914048ed918d5cd",
+        "regional_checked_date": "2027-01-02",
+        "blockers": 0,
+        "documented_no_english": 0,
+        "report_sha256": "5efc346e561fcd5196c2a20a8790a2f5aeb8e7e614f584c4e79a39733c152a92"
+      },
+      "display_quality_version": "habitat-cell-v7-exclusive-native-range-conflicts+exact-marine-family-compatibility-v1+documented-introduced-scope-contained-cell-v1",
       "display_quality_counts": {
-        "habitat_approximation": 16258,
-        "marine": 32345,
-        "freshwater": 12095,
-        "hidden_unresolved": 1997
+        "marine": 32000,
+        "habitat_approximation": 16045,
+        "freshwater": 11743,
+        "hidden_unresolved": 1440
       },
       "introduced_species_review": {
         "parser_version": 3,
@@ -3261,68 +3354,91 @@
         "title": "Global Register of Introduced and Invasive Species - New Zealand",
         "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
         "fetched": "2026-09-28",
-        "hidden_rows": 92968
+        "native_range_conflicts_not_hidden": [],
+        "native_conflict_policy": "Exact IOC unambiguous country-exclusive breeding-range evidence prevents national hiding of internally translocated species; broad presence lists and subnational ranges are not inferred.",
+        "hidden_rows": 82114
       },
-      "landcover_source": "https://doi.org/10.5281/zenodo.7254221",
-      "landcover_license": "CC BY 4.0",
       "hybrid_review": {
         "taxa": 0,
         "source_occurrences": 0
       },
       "species_photo_summary": {
         "policy": "portrait-v2",
-        "species": 352,
-        "photos": 330,
-        "misses": 22,
-        "photo_bytes_added": 17910656,
+        "species": 403,
+        "photos": 371,
+        "misses": -273,
+        "photo_bytes_added": 19902460,
         "max_photo_bytes": 96000,
-        "api_lookups": 0,
+        "identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+        "identity_quarantines": [],
+        "preserved": 305,
+        "api_lookups": 8,
         "preparation": {
-          "cached": 330,
+          "cached": 66,
           "selected": 0,
-          "no-photo": 22,
+          "no-photo": 32,
           "deferred": 0,
           "not_attempted": 0
         }
       },
-      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
-      "species_photo_policy": "portrait-v2",
-      "species_photo_count": 330,
-      "species_photo_bytes": 17910656,
-      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2026.10.04.portrait6/new_zealand_1y.sqlite3.zip",
-      "portrait_policy": "portrait-v2",
       "portrait_coverage": {
-        "bird_species": 295,
-        "mammal_species": 57,
-        "total_species": 352,
-        "portrait_v2_count": 330,
+        "bird_species": 338,
+        "mammal_species": 65,
+        "total_species": 403,
+        "portrait_v2_count": 371,
         "curated_count": 18,
-        "automatic_count": 312,
-        "no_acceptable_portrait": 22,
+        "automatic_count": 353,
+        "no_acceptable_portrait": 32,
         "retryable_unresolved": 0,
         "unresolved_species": [],
-        "coverage_percent": 93.8,
-        "photo_payload_bytes": 17910656,
+        "coverage_percent": 92.1,
+        "photo_payload_bytes": 19902460,
         "licences": {
           "cc0": 22,
-          "cc-by": 67,
-          "cc-by-sa": 28,
-          "cc-by-nc": 209,
+          "cc-by": 74,
+          "cc-by-sa": 27,
+          "cc-by-nc": 244,
           "cc-by-nc-sa": 4
         },
         "providers": {
-          "inaturalist": 325,
+          "inaturalist": 366,
           "wikimedia": 5
+        }
+      },
+      "portrait_policy": "portrait-v2",
+      "portrait_review_rules_sha256": "2a266a037427e3b5cab56ec69d1ec32338ca374d020d71de8a443b0bbacdce97",
+      "species_photo_source": "iNaturalist and individually curated Wikimedia Commons",
+      "species_photo_policy": "portrait-v2: licensed, taxon-matched living portraits; local subject/focus QA, manual overrides, 192px thumbnails and up to 768px WebP portraits; quality before licence preference; CC0/BY/BY-SA/BY-NC/BY-NC-SA with individual attribution and exact licence URLs. Automated review is not a biological identification guarantee.",
+      "marine_family_compatibility": {
+        "policy": "exact-marine-family-compatibility-v1",
+        "family_aliases": {
+          "Pelecanoididae": "Procellariidae",
+          "Hyperoodontidae": "Ziphiidae"
         },
-        "country_code": "NZ",
-        "id": "new_zealand_1y",
-        "name": "New Zealand",
-        "old_version": "2026.10.04.portrait4",
-        "new_version": "2026.10.04.portrait6",
-        "final_pack_bytes": 44719435,
-        "non_photo_data_unchanged": true,
-        "unexpectedly_low_coverage": false
-      }
+        "additional_families": [
+          "Stercorariidae"
+        ],
+        "references": {
+          "Pelecanoididae": "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=174664",
+          "Hyperoodontidae": "https://www.marinespecies.org/aphia.php?id=136986&p=taxdetails",
+          "Stercorariidae": "https://www.allaboutbirds.org/guide/browse/taxonomy/Stercorariidae",
+          "pelagic_skua_evidence": "https://www.birds.cornell.edu/ccb/welcome-aboard-the-rv-jaeger/"
+        },
+        "limitation": "Exact family classification permits offshore display; it does not validate any individual observation or grant access to a wildlife site."
+      },
+      "introduced_scope_policy": "documented-introduced-scope-contained-cell-v1",
+      "portrait_identity_guard_policy": "automatic-cross-species-image-quarantine-v1",
+      "species_photo_count": 371,
+      "species_photo_bytes": 18194166,
+      "bird_species_count": 338,
+      "mammal_species_count": 65,
+      "size_bytes": 44775460,
+      "uncompressed_size_bytes": 116576256,
+      "sha256": "23eb1d1c87a62ae050eaad675b34c8a09addabfde4bbc43939c5c95d3ddc76a3",
+      "sqlite_sha256": "7e8e919cc245357ee103bc6f83f96746763f5a9c179a3d20c8162759f9dd65a9",
+      "file_name": "new_zealand_1y.sqlite3.zip",
+      "source_gbif_backfill_download_key": "0030934-261214114630708",
+      "download_url": "https://github.com/sauldewulf-boop/wildlife-explorer-data/releases/download/v2027.01.02.fiveyear2.new_zealand_1y/new_zealand_1y.sqlite3.zip"
     },
     {
       "id": "portugal_1y",
